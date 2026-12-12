@@ -12,8 +12,11 @@ Handoff. Read the relevant deck README and `DESIGN.md` before changing a demo.
 - `decisions\demos\decisions-api\` and `decisions\demos\agent-obo-tools\`:
   standalone Python examples imported by the Decisions adapter. Keep these
   sibling directories intact.
+- `open-model-to-agent\`: draft Slidev deck for the December 14, 2026 show
+  (hf-azure, Freehand, SDK desk) and its Azure build-out runbook README. It has
+  no components, adapter, or tests yet.
 - `shared\handoff-theme.css`: shared design tokens and semantic classes,
-  imported by both decks' `style.css`.
+  imported by each deck's `style.css`.
 - Within each deck, edit `slides.md` for content and presenter notes,
   `components\*.vue` for live interactions, `setup\` for Slidev integration,
   and `vite.config.ts` for the loopback adapter proxy.
@@ -21,7 +24,7 @@ Handoff. Read the relevant deck README and `DESIGN.md` before changing a demo.
   Preserve these when reusing assets.
 
 There is no root npm project. Each deck has its own `package.json` and
-`package-lock.json`; both pin `@slidev/cli` to `53.0.0`. Use npm and the existing
+`package-lock.json`; all pin `@slidev/cli` to `53.0.0`. Use npm and the existing
 lockfiles, not a new package manager or a global Slidev installation. Use a
 supported Node.js LTS release >=22.12.0. Python examples use Python 3.13 and `uv`;
 their setup is separate from running the slides.
@@ -48,21 +51,30 @@ npm ci --registry=https://packagefeedproxy.microsoft.io/npm/
 npm run dev
 ```
 
+```powershell
+# Open model to working agent (Dec 14 draft)
+Set-Location open-model-to-agent
+npm ci --registry=https://packagefeedproxy.microsoft.io/npm/
+npm run dev
+```
+
 | Deck | Actual `dev` script | HTTP MCP URL, only if enabled |
 | --- | --- | --- |
 | Decisions | `slidev slides.md --port 3030 --bind 127.0.0.1` | `http://localhost:3030/__mcp` |
 | Copilot harness | `slidev slides.md --port 3070 --bind 127.0.0.1` | `http://localhost:3070/__mcp` |
+| Open model to working agent | `slidev slides.md --port 3140 --bind 127.0.0.1` | `http://localhost:3140/__mcp` |
 
 Use the presentation URL printed by Slidev; add `/presenter` for notes.
 On Windows, `localhost` can bind to IPv6 `::1` even with these scripts, so do not
 assume the README's `127.0.0.1` URL is reachable. Slidev documents `--bind` as a
 remote-mode option; do not enable `--remote` to work around address selection.
-Both Vite configurations use `strictPort: true`. Do not stop an unrelated process
+All three Vite configurations use `strictPort: true`. Do not stop an unrelated process
 to take its port. Stop servers started for a check when the check is complete.
 
 Starting Slidev alone does not require Python or cloud credentials. Harness
 defaults to explicitly synthetic replay; Decisions live panels report a missing
 backend. Optional Python adapters use ports 3071 (harness) and 8765 (Decisions).
+The open-model deck has no adapter; its Azure steps are a manual runbook.
 Do not start credentialed adapters just to edit or inspect slides.
 
 ## Slidev AI documentation and skill
@@ -97,8 +109,10 @@ After installing that deck's dependencies, use its local CLI:
 | --- | --- |
 | `decisions\demos\livestream-updates` | `npm run --silent mcp` |
 | `copilot-harness` | `npx --no-install slidev mcp slides.md` |
+| `open-model-to-agent` | `npm run --silent mcp` |
 
-Decisions already has `npm run mcp`, which expands to `slidev mcp slides.md`.
+Decisions and the open-model deck have `npm run mcp`, which expands to
+`slidev mcp slides.md`.
 Use `--silent` when launching it from an MCP client so npm's script banner does
 not enter protocol stdout. Harness has no `mcp` npm script; its command above
 resolves the installed binary without downloading a package named `slidev`.
@@ -111,7 +125,7 @@ navigation tool. The deck's `mcp: false` HTTP setting does not block stdio.
 
 ### Streamable HTTP: opt in explicitly
 
-**Both committed decks set `mcp: false` in their headmatter.** Keep this default;
+**All committed decks set `mcp: false` in their headmatter.** Keep this default;
 do not claim that `npm run dev` alone enables MCP. An `initialize` POST to the
 unchanged Decisions deck returns HTTP 403 with:
 
@@ -173,12 +187,13 @@ visual system.
 - Put dated source citations and supporting detail in presenter-note HTML
   comments. Navigational catalog/demo links may remain on slides.
 - Check light and dark modes at 1920x1080 and 1280x720 without overflow. Changes
-  to shared styling affect both decks.
+  to shared styling affect every deck.
 
 ## Validation
 
-Run checks from the affected deck directory. Both decks have `npm run typecheck`
-and `npm run build`; neither defines a lint or npm test script.
+Run checks from the affected deck directory. All three decks have
+`npm run typecheck` and `npm run build`; none defines a lint or npm test script.
+The open-model deck has no focused tests.
 
 | Scope | Existing focused checks |
 | --- | --- |

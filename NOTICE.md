@@ -23,6 +23,16 @@ those materials.
   Original recordings were excluded and replaced with labeled synthetic fixtures.
 - Source Git histories, credentials, deployment state, and runtime records were
   not imported.
+- Open model to working agent (Dec 14, 2026): new draft deck written in this
+  repository. Its code slides quote short, attributed excerpts from
+  [huggingface/hf-azure](https://github.com/huggingface/hf-azure),
+  [microsoft/agent-framework](https://github.com/microsoft/agent-framework)
+  (Python commit `70243ae1fd36da432cd62a6885abfabeb4cac40b`, .NET commit
+  `334885d2aa6cd94f3ab546df1edcd072417a5908`), and
+  [Azure/azure-sdk-for-python](https://github.com/Azure/azure-sdk-for-python)
+  (`azure-ai-projects_2.12.0`). Each is MIT licensed by its own copyright
+  holder; the excerpts retain those terms. No recordings, captures, or
+  deployment output are included.
 
 ## Artwork and dependencies
 
@@ -38,7 +48,7 @@ those materials.
   and corporate logos were not imported.
 - Dependencies retain their own licenses. Package installation does not grant
   rights to Microsoft brands or imply endorsement.
-- Both decks self-host IBM Plex Sans and IBM Plex Mono through Fontsource
+- All three decks self-host IBM Plex Sans and IBM Plex Mono through Fontsource
   packages. These fonts retain their SIL Open Font License 1.1; the license
   files ship with `@fontsource-variable/ibm-plex-sans` and
   `@fontsource/ibm-plex-mono`. They are not relicensed under this repository's MIT

@@ -1,0 +1,39 @@
+@import '../shared/handoff-theme.css';
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+:root { --slidev-font-sans: var(--font-sans); --slidev-font-mono: var(--font-mono); }
+body { font-family: var(--font-sans); }
+.slidev-layout code, .slidev-layout pre { font-family: var(--font-mono); }
+
+.slidev-layout.code-slide h1 { margin-bottom: 14px; }
+.slidev-layout.code-slide pre { margin: 0; }
+.slidev-layout.code-slide .caption { margin-top: var(--space-2); }
+
+.slidev-layout .flow { display: flex; gap: 24px; align-items: center; margin: 40px 0; }
+.slidev-layout .flow-node { border: 1px solid var(--rule); border-radius: var(--radius-panel); padding: 26px; flex: 1; background: var(--surface-raised); }
+.slidev-layout .flow-node strong { display: block; font-size: 26px; margin-bottom: 12px; }
+.slidev-layout .flow-node small { display: block; font-size: 21px; line-height: 1.4; color: var(--ink-soft); }
+.slidev-layout .flow-node code { font-size: 17px; }
+.slidev-layout .arrow { border-top: 2px solid var(--accent); position: relative; width: 35px; flex: none; }
+.slidev-layout .arrow::after { content: ''; position: absolute; right: 0; top: -6px; width: 10px; height: 10px; border-right: 2px solid var(--accent); border-top: 2px solid var(--accent); transform: rotate(45deg); }
+
+.slidev-layout .triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: start; }
+.slidev-layout .triple p, .slidev-layout .split p { font-size: 21px; }
+.slidev-layout .triple code, .slidev-layout .split code { font-size: 17px; }
+
+.slidev-layout .ledger { font-size: 21px; }
+.slidev-layout .ledger :is(th, td) { padding: 13px 12px; vertical-align: top; }
+.slidev-layout .ledger code { font-size: 17px; }
+.slidev-layout .badge { display: inline-block; border: 1px solid var(--accent); padding: 5px 10px; font-size: 16px; border-radius: 5px; margin-bottom: var(--space-2); }
+.slidev-layout .tbd { font-family: var(--font-mono); color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+
+.slidev-layout .check-list { list-style: none; margin: 0; padding: 0; }
+.slidev-layout .check-list li { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; padding: 18px 0; margin: 0; border-bottom: 1px solid var(--rule); }
+.slidev-layout .check-list strong { font-size: 30px; }

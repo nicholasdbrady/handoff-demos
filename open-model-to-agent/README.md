@@ -1,0 +1,203 @@
+# Open model to working agent
+
+**DRAFT for The Handoff, Monday, December 14, 2026, 8:00–9:00 AM PT.**
+A 28-slide deck with three demo segments: Hugging Face's hf-azure on Microsoft
+Foundry, Freehand in Microsoft Agent Framework, and this week's SDK and sample
+updates.
+
+No demo has been rehearsed, no Azure resource provisioned, and no recording
+made. Every live value on a slide is a labeled placeholder. Presenter notes mark
+each one with `TODO (live result)` or `TODO (prep)`.
+
+## Present the slides
+
+From the repository root, use Node.js 22.12 or later:
+
+```powershell
+Set-Location open-model-to-agent
+npm ci --registry=https://packagefeedproxy.microsoft.io/npm/
+npm run dev
+```
+
+Open the URL that Slidev prints, normally <http://localhost:3140/>. Add
+`/presenter` for notes. On Windows the server can bind to IPv6 `::1`, so use
+`localhost`, not `127.0.0.1`. Stop with Ctrl+C. Presenting needs no Python,
+Azure sign-in, or adapter.
+
+| Slides | Segment | Show time (PT) | Slides with a live dependency |
+| --- | --- | --- | --- |
+| 1 | Cold open | 08:00–08:03 | None |
+| 2–11 | hf-azure to Foundry (lead demo) | 08:03–08:21 | 4–11 |
+| 12–22 | Freehand in Agent Framework | 08:21–08:33 | 17, 18, 20, 21 |
+| 23–27 | SDK and sample desk | 08:33–08:45 | 23, 26 (source checks only) |
+| 28 | Close | 08:58–09:00 | None |
+
+The 08:45–08:58 audience-question and Q&A segments are not in this deck.
+
+## Build-out runbook
+
+Do these steps in order on the work laptop, with your own subscription. Keep
+every identifier off screen and out of Git. Replace each `<PLACEHOLDER>` in your
+local `.env` or shell only. Deployments, model calls, and Docker runs can incur
+charges.
+
+```powershell
+# Run inside open-model-to-agent
+Copy-Item .env.example .env
+```
+
+| Placeholder | Meaning |
+| --- | --- |
+| `<SUBSCRIPTION_ID>` | Azure subscription for the show |
+| `<REGION>` | Region with quota for the chosen template and the Freehand model |
+| `<RESOURCE_GROUP>` | Resource group for show resources |
+| `<FOUNDRY_ACCOUNT_NAME>` | Foundry resource used by hf-azure and the project |
+| `<FOUNDRY_PROJECT_NAME>` | Foundry project for the Freehand model deployment |
+| `<HF_MODEL_ID>` | Hugging Face model in the Foundry collection |
+| `<DEPLOYMENT_NAME>` | hf-azure deployment name; replaces `my-gemma-4` on slides 8–11 |
+| `<FREEHAND_MODEL>` | Model deployment name for the Freehand samples |
+
+### 1. Subscription, resource group, and region
+
+- [ ] Sign in off screen: `az login`, then `az account set --subscription <SUBSCRIPTION_ID>`.
+- [ ] Choose `<REGION>`. It must have managed compute quota for the chosen
+      template's accelerator and offer a suitable Freehand model.
+- [ ] Use an existing resource group or create one:
+      `az group create --name <RESOURCE_GROUP> --location <REGION>`.
+
+### 2. Foundry account and project
+
+- [ ] Use an existing Foundry resource, or create one with hf-azure:
+      `hf azure microsoft-foundry accounts create <FOUNDRY_ACCOUNT_NAME> --resource-group <RESOURCE_GROUP> --location <REGION>`.
+- [ ] Create or select `<FOUNDRY_PROJECT_NAME>` in that resource. Confirm the
+      current portal or CLI steps and required role assignments in Microsoft
+      Learn (Learn MCP) before you run them.
+- [ ] In `.env`, set `AZURE_SUBSCRIPTION_ID`, `FOUNDRY_ACCOUNT_NAME`, and
+      `FOUNDRY_PROJECT_ENDPOINT`
+      (`https://<FOUNDRY_ACCOUNT_NAME>.services.ai.azure.com/api/projects/<FOUNDRY_PROJECT_NAME>`).
+
+### 3. hf-azure model, template, and quota
+
+- [ ] Install the `hf` CLI, then the extension:
+      `hf extensions install huggingface/hf-azure`. Confirm that
+      `hf azure --help` lists `models`, `deploy`, `deployments`, `quota`, and `capacity`.
+- [ ] Disable telemetry in every demo shell: `$env:HF_HUB_DISABLE_TELEMETRY = "1"`.
+- [ ] Browse and compare: `hf azure microsoft-foundry models list --search "<family>"`,
+      then `hf azure microsoft-foundry models <HF_MODEL_ID> deployment-templates`.
+- [ ] Check `hf azure microsoft-foundry quota` and `capacity` (confirm arguments
+      with `--help`). If their output shows subscription or tenant IDs, run them
+      off screen. Request quota or choose another template or region if needed.
+- [ ] If slide 10 stays in, choose a model that supports tool calling.
+- [ ] Record model, template, accelerator, context length, estimated hourly
+      price, and region. Fill slide 7. Replace the authors' example model and
+      `my-gemma-4` on slides 5 and 8–11.
+
+### 4. Rehearsal and recording fallback (Sunday, December 13)
+
+- [ ] Deploy: `hf azure microsoft-foundry deploy <HF_MODEL_ID> --name <DEPLOYMENT_NAME>`.
+      Time it. The authors estimate about 20 minutes; it can vary.
+- [ ] Record a short, sanitized provisioning clip for slide 8. No IDs, keys,
+      or terminal history. Save under `recordings\` (git-ignored).
+- [ ] Off screen, set the client variables. This is a PowerShell form of the
+      README's `jq` commands; check it once before relying on it. **Never show
+      these commands or their output.**
+
+      ```powershell
+      $env:OPENAI_BASE_URL = (hf azure microsoft-foundry accounts info -o json | ConvertFrom-Json).openai_base_url
+      $env:OPENAI_API_KEY = (hf azure microsoft-foundry accounts keys -o json | ConvertFrom-Json).key1
+      ```
+
+- [ ] Run the slide 9 request with a harmless prompt. Optionally launch a coding
+      agent on a disposable toy project (slide 10). Never use this repository or
+      a work account.
+- [ ] Delete after rehearsal unless you accept overnight billing:
+      `hf azure microsoft-foundry deployments delete <DEPLOYMENT_NAME> --wait`.
+
+### 5. Pre-provisioning on Monday
+
+Billing runs from deployment until deletion. Budget about 2.5 hours of the
+template's estimated hourly price.
+
+- [ ] **By 06:45 PT:** start the deployment. Start earlier if the rehearsal took
+      much longer than 20 minutes.
+- [ ] **By 07:30 PT:** smoke-test the slide 9 request off screen.
+- [ ] **07:40 PT gate:** if it is not ready, plan to use the recording and the
+      static walkthrough, and say "I'll walk through" in the cold open.
+- [ ] **On air, 08:08 PT:** switch to the prepared endpoint or static
+      walkthrough. Hard out 08:21.
+
+### 6. Freehand model deployment, pricing, and runs
+
+- [ ] Deploy `<FREEHAND_MODEL>` in `<FOUNDRY_PROJECT_NAME>`, then set
+      `FOUNDRY_MODEL` in `.env`.
+- [ ] Set the meter's pricing constants from current Azure pricing for that
+      deployment type and region. Record the source and date. Meter dollars are
+      list-price estimates, not an invoice.
+
+      | Sample | Where | Keys |
+      | --- | --- | --- |
+      | Python | `DEFAULT_COSTS_PER_MILLION` in `freehand_harness.py` | `default`, `input_token_count`, `output_token_count`, `cache_creation_input_token_count`, `cache_read_input_token_count`, `reasoning_output_token_count` |
+      | .NET | `ModelPricing.Default` in `UsageMeterChatClient.cs` | Per the sample source |
+
+- [ ] **Python path (WSL with Docker):** Python 3.11+ and `uv`. First reconcile
+      the Agent Framework repository advisory, which still says to pin
+      `agent-framework==1.26.0`, with `python-1.27.0`, which contains the
+      sample. Then, from `python/` in a clone of `microsoft/agent-framework`:
+      `uv run samples/02-agents/harness/freehand_harness.py`.
+- [ ] **.NET path (Windows):** Docker Desktop with Linux containers, the .NET 11
+      SDK, and the .NET 10 runtime. From
+      `dotnet/samples/02-agents/Harness/Harness_Step06_Freehand`: `dotnet run --tl:off`.
+- [ ] Use the `agent-framework-builder-python` or `agent-framework-builder-dotnet`
+      skill with Microsoft Learn MCP to verify APIs. In particular, confirm
+      `DockerShellTool` default container flags before slide 18 calls them
+      framework defaults.
+- [ ] **Acceptance check (slide 21):** Did the model edit `transcript.jsonl`?
+      Did the ledger tests pass? What did it cost? The .NET sample prints
+      `Transcript edits: N (reverted: M)`. For Python, inspect the bash commands
+      that touch the transcript. Record model, date, and prices.
+- [ ] Optionally record one run as a fallback. Label it as recorded.
+
+### 7. SDK desk source checks
+
+- [ ] On Sunday or Monday, recheck the registries and official feeds named in
+      the editorial brief. Add only verified material changes.
+- [ ] Find Microsoft Learn pages for preview connection authorization and
+      hosted-agent egress rules; add them to slide 26's notes.
+- [ ] Decide whether to add the Agent Framework migration ledger and the .NET
+      Foundry Local sample (microsoft/agent-framework#10644) to slides 23–27.
+
+### 8. Cleanup after the show
+
+- [ ] `hf azure microsoft-foundry deployments delete <DEPLOYMENT_NAME> --wait`.
+      Verify the exact name off screen first. Closing the terminal is not cleanup.
+- [ ] List deployments again to confirm deletion (check syntax with `--help`).
+- [ ] Review whether `<FREEHAND_MODEL>` should stay deployed.
+- [ ] Remove leftover sandbox containers: `docker ps --filter name=af-shell-`,
+      then `docker rm -f <id>`. Delete the temporary `freehand-*` workspaces;
+      treat their contents as model-written.
+- [ ] Delete `<RESOURCE_GROUP>` only if it was created for this show, after
+      verifying its name.
+- [ ] Keep `.env`, recordings, and captures out of Git.
+
+## Checks
+
+```powershell
+npm run typecheck
+npm run build
+```
+
+This deck has no components or tests yet. Slidev 53 logs a known Twoslash/
+FloatingVue `Popper` error in development; other console errors are failures.
+
+## Sources
+
+- [hf-azure](https://github.com/huggingface/hf-azure) and the
+  [author walkthrough](https://huggingface.co/blog/alvarobartt/hf-azure-cli) (Dec 2, 2026)
+- [Freehand with Agent Framework](https://devblogs.microsoft.com/agent-framework/freehand-with-maf/) (Dec 10, 2026)
+- [Python Freehand sample](https://github.com/microsoft/agent-framework/blob/70243ae1fd36da432cd62a6885abfabeb4cac40b/python/samples/02-agents/harness/freehand_harness.py)
+  and [.NET Freehand sample](https://github.com/microsoft/agent-framework/blob/334885d2aa6cd94f3ab546df1edcd072417a5908/dotnet/samples/02-agents/Harness/Harness_Step06_Freehand/README.md)
+- [azure-ai-projects 2.12.0 changelog](https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md)
+- [foundry-samples#1226](https://github.com/microsoft-foundry/foundry-samples/pull/1226)
+  and [foundry-samples#1234](https://github.com/microsoft-foundry/foundry-samples/pull/1234)
+
+Each slide's presenter notes carry its dated sources and qualifiers.

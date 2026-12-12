@@ -12,6 +12,11 @@ one assertion headline per slide, text and code at 33 canvas px (36px at 1080p
 in the Side-by-side scene), and 6–10 code lines. Notes run `SAY:`, `DEMO:`,
 `FALLBACK:`, `SCENE:`, then caveats, TODOs, and dated sources.
 
+That floor is a house target for the landscape 1080p stream, not a phone
+guarantee: on a 360px-wide portrait view, code renders at about 7px. Phone
+viewers need landscape or full screen; the full runnable files are in
+`snippets\`.
+
 No demo has been rehearsed, no Azure resource provisioned, and no recording
 made. Every live value on a slide is a labeled placeholder. Presenter notes mark
 each one with `TODO (live result)` or `TODO (prep)`.
@@ -248,6 +253,10 @@ automated tests. `vite.config.ts` adds one local plugin that fails dev and build
 start if slide 15's inline diff shows a line that is not in the snippet files.
 Slidev 53 logs a known Twoslash/FloatingVue `Popper` error in development; other
 console errors are failures.
+
+Slide 15's diff is read-only: a click or Tab into it returns focus to the slide
+(`setup\monaco.ts`), so arrow keys, PageDown, and Space keep navigating.
+Editable Monaco editors keep focus as usual.
 
 If Monaco on slide 15 shows the wrong colours after you add or change a file in
 `setup\`, your browser has cached an old module: hard-reload the page (Ctrl+F5).

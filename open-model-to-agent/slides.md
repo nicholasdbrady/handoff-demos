@@ -888,7 +888,14 @@ to `project.skills`. In Java 2.11.0, `BetaSkillsClient` becomes `SkillsClient`."
 DEMO: open snippets/skills.py and snippets/skills.ts in the editor to show
 the full runnable files (imports, credential, client setup).
 
+FALLBACK: if the diff doesn't render, say the change: `project.beta.skills`
+becomes `project.skills`. Open snippets/skills_beta.py and snippets/skills.py
+side by side; Scenario and Benefit carry the point.
+
 SCENE: Side-by-side.
+
+Polish pass: the diff is read-only, so a click or Tab returns focus to the
+slide (setup/monaco.ts); arrow keys, PageDown and Space keep navigating.
 
 Broadcast pass: the diff renders inline at 33px and shows a focused excerpt,
 the version pin and the `create` call. Removed text is struck through; added
@@ -967,19 +974,25 @@ flowchart LR
 
 <!--
 SAY: "You can now check, grant, and revoke a user's authorization for an
-agent's OAuth connection, in preview, in Python and JavaScript. Sign in as
-the user, ask for the status, and if consent is needed, open the grant link
-in their browser. We never print that link."
-
-SAY (moved from screen): "In Python and JavaScript, you can now get, grant,
-and revoke a user's authorization for an agent's OAuth connection. It requires
-a user token issued for the agent's Blueprint. A stable package can contain
-preview features."
+agent's OAuth connection, in preview, in Python and JavaScript. A stable
+package can contain preview features. Sign in as the user with a token issued
+for the agent's Blueprint, ask for the status, and if consent is needed, open
+the grant link in their browser. We never print that link."
 
 DEMO: open snippets/connection_authorization.py in the editor; the slide shows
 its `authorize` region. Click once to switch the code to the flow.
 
+FALLBACK: if the editor or diagram doesn't render, stay on the code and say
+the three steps: get the status, grant if required, the user consents in the
+browser. No live OAuth flow in any case.
+
 SCENE: Side-by-side.
+
+Polish pass: the two SAY blocks are merged into one passage above. The
+trim-pass wording it came from, kept for the record (not a second read):
+"In Python and JavaScript, you can now get, grant, and revoke a user's
+authorization for an agent's OAuth connection. It requires a user token issued
+for the agent's Blueprint. A stable package can contain preview features."
 
 Moved from screen (broadcast pass): the old title "Connection authorization.",
 the file label `snippets/connection_authorization.py#authorize`, and the
@@ -1050,19 +1063,29 @@ flowchart LR
 <!--
 SAY: "You can now attach credentials to a hosted agent's outbound requests by
 rule, in preview. In mask mode, your code only gets a placeholder. Foundry
-attaches the real Graph token at egress, and only for graph.microsoft.com."
-
-SAY (moved from screen): "Hosted agents can attach credentials to outbound
-requests by rule. Mask keeps credentials out of sandbox code; real passes the
-token. Both are in preview."
-
-SAY (moved from screen, broadcast pass): "To opt in, create the client with
-allow_preview=True."
+attaches the real Graph token at egress, and only for graph.microsoft.com.
+Real mode passes the token itself. To opt in, create the client with
+allow_preview=True, then attach the rule to the hosted agent through an
+egress policy."
 
 DEMO: open snippets/egress_rules.py in the editor; the slide shows its `rule`
 region. Click once to switch the code to the flow.
 
+FALLBACK: if the editor or diagram doesn't render, stay on the code and say
+the flow: code gets a placeholder; Foundry egress adds the token for
+graph.microsoft.com only. No hosted-agent deploy on air.
+
 SCENE: Side-by-side.
+
+Polish pass: the three SAY blocks are merged into one passage above. The
+slide shows the `rule` region only, not a whole program. The runnable file
+attaches it with `policy = EgressPolicy(credential_rules=[graph])` (line 30)
+and `egress_policy=policy` (line 39), and opts in with
+`AIProjectClient(endpoint, credential, allow_preview=True)` (line 44).
+Trim-pass wording it came from, kept for the record (not a second read):
+"Hosted agents can attach credentials to outbound requests by rule. Mask keeps
+credentials out of sandbox code; real passes the token. Both are in preview."
+and "To opt in, create the client with allow_preview=True."
 
 Moved from screen (broadcast pass): the old title "Egress credential rules.",
 the file label `snippets/egress_rules.py#rule`, the caption "Opt in:
@@ -1116,7 +1139,7 @@ https://learn.microsoft.com/azure/foundry/agents/how-to/troubleshoot-hosted-agen
 
 ---
 layout: release-note
-status: "New sample #1226 · preview feature"
+status: "New sample · preview feature"
 scenario: A hosted agent restores from a memory snapshot.
 benefit: Fresh clients after every restore.
 ---
@@ -1145,7 +1168,14 @@ snapshot feature is in preview, and the sample doesn't enable it by default."
 DEMO: open snippets/snapshot_hooks.py in the editor; the slide shows its
 `hooks` region. Click once to switch the code to the lifecycle.
 
+FALLBACK: if the editor or diagram doesn't render, stay on the code and say
+the order: warm up, close clients, snapshot, reopen clients after restore. No
+hosted-agent deploy on air.
+
 SCENE: Side-by-side.
+
+Polish pass: the PR number moved from the status badge to here:
+foundry-samples #1226 (source link below).
 
 Moved from screen (broadcast pass): the old title "Memory-snapshot hooks.",
 the file label `snippets/snapshot_hooks.py#hooks`, and the lifecycle's final
@@ -1197,7 +1227,7 @@ https://learn.microsoft.com/azure/foundry/agents/how-to/use-hosted-agent-memory-
 
 ---
 layout: release-note
-status: "Updated sample #1234 · preview API"
+status: "Updated sample · preview API"
 scenario: Schedule reminders from Teams channel threads.
 benefit: Acts only when @mentioned; replies in place.
 ---
@@ -1214,7 +1244,7 @@ benefit: Acts only when @mentioned; replies in place.
 flowchart LR
   M[Teams message] --> Q["Personal, or<br>@mentioned?"]
   Q -->|yes| R[Routines agent]:::focus
-  Q -->|no| N["Chat: guidance<br>Channel: ignored"]
+  Q -->|no| N[Not routed]
 ```
 
 <!--
@@ -1226,7 +1256,18 @@ Routines API; we're showing source, not connecting to work data."
 DEMO: open snippets/routines_mention.py in the editor; the slide shows its
 `route` region. Click once to switch the code to the routing flow.
 
+FALLBACK: if the editor or diagram doesn't render, stay on the code and say
+the rule: personal chats always route; group chats and channels route only
+on an @mention. No Teams connection on air.
+
 SCENE: Side-by-side.
+
+Polish pass: the PR number moved from the status badge to here:
+foundry-samples #1234 (source link below). The diagram's "no" branch now
+reads "Not routed", which is what `routes_to_routines` returns (False). What
+happens next is the full sample's behaviour, per its README, not this
+function: unmentioned group-chat messages get guidance; unmentioned channel
+messages are ignored. Old branch label: "Chat: guidance / Channel: ignored".
 
 Moved from screen (broadcast pass): the old title "Routines in group chats.",
 the file label `snippets/routines_mention.py#route`, and the

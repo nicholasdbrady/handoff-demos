@@ -21,18 +21,19 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .slidev-layout { --slidev-code-font-size: var(--bf-text); --slidev-code-line-height: 44px; --slidev-code-margin: 0; }
 
 .slidev-page .slidev-layout { padding: 40px 64px; font-size: var(--bf-text); line-height: 1.3; }
-.slidev-layout h1 { margin: 0 0 var(--bf-gap); }
-.slidev-page .slidev-layout h1 { margin-left: 0; }
+/* theme-default's h1 (2.25rem/2.5rem, mb-4) loads after the shared theme; restore
+   the DESIGN.md headline so the assertion stays the first stop on every slide. */
+.slidev-page .slidev-layout h1 { font-size: 52px; line-height: 1.12; margin: 0 0 8px; }
 .slidev-page .slidev-layout h1 + p { opacity: 1; margin-top: 0; }
 .slidev-layout :is(p, li, dt, dd, td, th) { font-size: var(--bf-text); line-height: 1.3; margin: 0; }
 .slidev-page .slidev-layout :not(pre) > code { font-size: 1em; }
 .slidev-layout :is(p, .lede, .caption) + :is(p, .lede, .caption) { margin-top: var(--bf-gap); }
 .slidev-layout .lede { font-size: var(--bf-text); line-height: 1.3; max-width: none; color: var(--ink); }
 .slidev-layout .caption { font-size: var(--bf-text); line-height: 1.3; color: var(--ink-soft); }
-.slidev-layout .badge { display: inline-block; border: 1px solid var(--accent); padding: 2px 14px; font-size: var(--bf-text); line-height: 1.3; border-radius: 5px; margin: 0; }
+.slidev-layout .badge { display: inline-block; border: 1px solid var(--accent); padding: 6px 14px; font-size: var(--bf-text); line-height: 1.3; border-radius: 5px; margin: 0; }
 .slidev-layout .kicker { margin: 0 0 var(--bf-gap); }
 
-.slidev-page .slidev-layout pre { font-size: var(--bf-text) !important; line-height: 44px !important; padding: 12px 20px !important; margin: 0; border: 1px solid var(--rule); }
+.slidev-page .slidev-layout pre { font-size: var(--bf-text) !important; line-height: 44px !important; padding: 8px 20px !important; margin: 0; border: 1px solid var(--rule); }
 .slidev-layout .slidev-code-wrapper + :is(p, .lede, .caption) { margin-top: var(--bf-gap); }
 .slidev-layout .slidev-code-wrapper { margin: 0; }
 
@@ -46,8 +47,8 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .slidev-layout .check-list li { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; padding: 12px 0; margin: 0; border-bottom: 1px solid var(--rule); }
 .slidev-layout .check-list strong { font-size: var(--bf-text); }
 
-.slidev-layout.release-note .badge { margin-bottom: 12px; }
-.slidev-layout.release-note .rn-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 24px; row-gap: 4px; margin: 0 0 12px; }
+.slidev-layout.release-note .badge { margin-bottom: 8px; }
+.slidev-layout.release-note .rn-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 24px; row-gap: 4px; margin: 0 0 8px; }
 .slidev-layout.release-note .rn-facts dt { font-family: var(--font-mono); color: var(--ink-soft); }
 .slidev-layout.release-note .rn-facts dd { color: var(--ink); }
 .slidev-layout.release-note .rn-diagram { margin: 0; }

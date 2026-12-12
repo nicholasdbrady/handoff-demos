@@ -1,9 +1,11 @@
 # Open model to working agent
 
 **DRAFT for The Handoff, Monday, December 14, 2026, 8:00–9:00 AM PT.**
-An 18-slide deck, plus two hidden slides, with three demo segments: Hugging
+A 20-slide deck, plus two hidden slides, with three demo segments: Hugging
 Face's hf-azure on Microsoft Foundry, Freehand in Microsoft Agent Framework, and
-this week's SDK and sample updates.
+this week's SDK and sample updates. The SDK desk reads like release notes: each
+item shows a status badge, a scenario, a benefit, runnable code from
+`snippets\`, and a diagram.
 
 Slides carry one idea each, with 25 words or fewer on non-code slides. Spoken
 lines (`SAY:`), caveats, TODOs, and dated sources are in the presenter notes.
@@ -32,8 +34,8 @@ Azure sign-in, or adapter.
 | 1 | Cold open | 08:00–08:03 | None |
 | 2–7 | hf-azure to Foundry (lead demo) | 08:03–08:21 | 3–7, hidden coding-agent slide |
 | 8–13 | Freehand in Agent Framework | 08:21–08:33 | 11, 12, 13, hidden acceptance-check slide |
-| 14–17 | SDK and sample desk | 08:33–08:45 | 14, 16 (source checks only) |
-| 18 | Close | 08:58–09:00 | None |
+| 14–19 | SDK and sample desk | 08:33–08:45 | 14, 15–19 (snippets checked offline only) |
+| 20 | Close | 08:58–09:00 | None |
 
 The 08:45–08:58 audience-question and Q&A segments are not in this deck.
 
@@ -171,14 +173,45 @@ template's estimated hourly price.
       then set it to `hide: false`.
 - [ ] Optionally record one run as a fallback. Label it as recorded.
 
-### 7. SDK desk source checks
+### 7. SDK desk: sources and snippets
 
 - [ ] On Sunday or Monday, recheck the registries and official feeds named in
       the editorial brief. Add only verified material changes.
 - [ ] Find Microsoft Learn pages for preview connection authorization and
-      hosted-agent egress rules; add them to slide 16's notes.
+      hosted-agent egress credential rules; add them to the notes of slides 16
+      and 17. On December 12, only the AgentBlueprint endpoint page (default
+      scope `api://<agent-blueprint-client-id>/access_agent`) and adjacent
+      RAI-policy egress pages were found. Slide 16's scope is an inference from
+      the SDK wording; verify it.
 - [ ] Decide whether to add the Agent Framework migration ledger and the .NET
-      Foundry Local sample (microsoft/agent-framework#10644) to slides 14–17.
+      Foundry Local sample (microsoft/agent-framework#10644) to slides 14–19.
+- [ ] Run each snippet below against your subscription, off stream. Each has
+      been checked offline only: no snippet has called Azure.
+
+Each snippet reads placeholders from environment variables and signs in with
+`DefaultAzureCredential` (or `InteractiveBrowserCredential` for the user in
+slide 16). Set the variables in your shell or `.env`, never on a slide. From
+this folder, `uv run` builds a temporary environment with the pins shown, so
+nothing is installed into the repository:
+
+| Slide | Snippet | Run | Also needs | Creates (clean up) |
+| --- | --- | --- | --- | --- |
+| 15 | `snippets\skills.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\skills.py` | `FOUNDRY_PROJECT_ENDPOINT` | Skill `product-support`: `project.skills.delete("product-support")` |
+| 15 | `snippets\skills_beta.py` (the "before") | Same, with `azure-ai-projects==2.11.0` | Same | Same skill |
+| 15 | `snippets\skills.ts` | In a temporary folder outside the repo: `npm init -y`, set `"type": "module"`, `npm install @azure/ai-projects@2.12.0 @azure/identity`, copy the file, then `node skills.ts` (Node.js 23.6 or later strips the types) | Same | Same skill |
+| 16 | `snippets\connection_authorization.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\connection_authorization.py` | `FOUNDRY_AGENT_NAME`, `FOUNDRY_OAUTH_CONNECTION_NAME`, `AGENT_BLUEPRINT_CLIENT_ID`, `AZURE_TENANT_ID`, `CLIENT_APP_ID`; a test user and a test OAuth connection | A user grant: `project.agents.revoke_authorization(agent, connection)` |
+| 17 | `snippets\egress_rules.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\egress_rules.py` | `FOUNDRY_HOSTED_AGENT_NAME`, `FOUNDRY_AGENT_CONTAINER_IMAGE`; a test hosted-agent image | An agent version: `project.agents.delete_version(agent, version)` |
+| 18 | `snippets\snapshot_hooks.py` | `uv run --no-project --python 3.13 --with azure-ai-agentserver-responses==2.4.0 --with azure-ai-agentserver-core==2.3.0 --with azure-ai-projects==2.11.0 --with azure-identity snippets\snapshot_hooks.py`, then POST to `http://localhost:8088/responses` | `FOUNDRY_PROJECT_ENDPOINT`. To test the hooks for real, deploy with snapshots enabled as the foundry-samples #1226 README describes | A local server; stop it. Delete any hosted agent you deploy |
+| 19 | `snippets\routines_mention.py` | `uv run --no-project --python 3.13 --with microsoft-agents-activity==1.10.0 --with pyjwt snippets\routines_mention.py` (1.10.0 imports `jwt` without declaring PyJWT; the sample gets it through azure-identity) | Nothing; it prints the routing table offline | Nothing |
+
+- [ ] Record each result (pass or the exact error) in the slide's notes, and
+      remove that slide's `TODO (work laptop)` line only after a real run.
+- [ ] Slide 15's Monaco diff is an inline copy of `skills_beta.py` and
+      `skills.py`. If you edit either file, copy it into the diff in
+      `slides.md`; `npm run dev` and `npm run build` stop with an error until
+      the copies match.
+- [ ] `snippets\egress_rules.py` omits the `enableVnextExperience` metadata that
+      the 2.12.0 from-image sample passes. Check whether the service needs it.
 
 ### 8. Cleanup after the show
 
@@ -191,6 +224,8 @@ template's estimated hourly price.
       treat their contents as model-written.
 - [ ] Delete `<RESOURCE_GROUP>` only if it was created for this show, after
       verifying its name.
+- [ ] Delete the test skill, test agent versions, and any snapshot test agent
+      from step 7, and revoke test user grants.
 - [ ] Keep `.env`, recordings, and captures out of Git.
 
 ## Checks
@@ -200,8 +235,12 @@ npm run typecheck
 npm run build
 ```
 
-This deck has no components or tests yet. Slidev 53 logs a known Twoslash/
-FloatingVue `Popper` error in development; other console errors are failures.
+The deck has one layout (`layouts\release-note.vue`), Monaco and Mermaid setup
+files in `setup\`, and runnable snippets in `snippets\`. It has no automated
+tests. `vite.config.ts` adds one local plugin that fails dev and build start if
+slide 15's inline diff drifts from the snippet files. Slidev 53 logs a known
+Twoslash/FloatingVue `Popper` error in development; other console errors are
+failures.
 
 ## Sources
 

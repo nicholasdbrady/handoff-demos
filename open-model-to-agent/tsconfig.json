@@ -9,5 +9,5 @@
     "types": ["vite/client", "node"],
     "noEmit": true
   },
-  "include": ["components/**/*.vue", "*.ts", "setup/**/*.ts"]
+  "include": ["components/**/*.vue", "layouts/**/*.vue", "*.ts", "setup/**/*.ts"]
 }

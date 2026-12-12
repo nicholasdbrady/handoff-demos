@@ -724,39 +724,97 @@ https://repo1.maven.org/maven2/com/azure/azure-ai-agents/2.11.0/azure-ai-agents-
 -->
 
 ---
-class: code-slide
+layout: release-note
+status: Generally available
+scenario: Version a support skill from code.
+benefit: Stable API, no preview opt-in.
 ---
 
-# Skills move to `.skills`.
+# Skills leave beta.
 
-```python
-# Before 2.12.0: beta surface
-project_client.beta.skills.create(name=skill_name, inline_content=content)
+::code::
 
-# azure-ai-projects 2.12.0: generally available
-project_client.skills.create(name=skill_name, inline_content=content)
+```python {monaco-diff} {readonly: true, lineNumbers: 'off'}
+# azure-ai-projects==2.11.0
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import SkillInlineContent
+from azure.identity import DefaultAzureCredential
+
+endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
+content = SkillInlineContent(
+    description="Answer product support questions.",
+    instructions="Answer briefly and cite the article.",
+)
+
+with (
+    DefaultAzureCredential() as credential,
+    AIProjectClient(endpoint, credential) as project,
+):
+    skill = project.beta.skills.create(
+        name="product-support", inline_content=content
+    )
+    print(skill.name, skill.version)
+~~~
+# azure-ai-projects==2.12.0
+import os
+
+from azure.ai.projects import AIProjectClient
+from azure.ai.projects.models import SkillInlineContent
+from azure.identity import DefaultAzureCredential
+
+endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
+content = SkillInlineContent(
+    description="Answer product support questions.",
+    instructions="Answer briefly and cite the article.",
+)
+
+with (
+    DefaultAzureCredential() as credential,
+    AIProjectClient(endpoint, credential) as project,
+):
+    skill = project.skills.create(
+        name="product-support", inline_content=content
+    )
+    print(skill.name, skill.version)
 ```
 
-<div class="split mt-4">
-<div class="rule"><h2>JavaScript 2.12.0</h2><p><code>project.beta.skills</code> → <code>project.skills</code></p></div>
-<div class="rule"><h2>Java 2.11.0</h2><p><code>BetaSkillsClient</code> → <code>SkillsClient</code></p></div>
-</div>
+::caption::
 
-<p class="caption">Attaching skills to agents still requires the preview opt-in.</p>
+<p class="caption">JS 2.12.0 · Java 2.11.0 · Agent attachment: preview</p>
 
 <!--
-SAY: "We've moved skills management to the GA SDK surface in this week's
-Python, JavaScript and Java releases. Agent attachment is still
-preview-gated."
+SAY: "We've made skills management generally available in AI Projects 2.12.0.
+Here's the whole migration: drop `.beta`. Attaching skills to agents still
+needs the preview opt-in."
+
+SAY (optional): "In JavaScript 2.12.0 it's the same move, `project.beta.skills`
+to `project.skills`. In Java 2.11.0, `BetaSkillsClient` becomes `SkillsClient`."
+
+Moved from screen (old slide "Skills move to `.skills`."): "Before 2.12.0:
+beta surface" / "azure-ai-projects 2.12.0: generally available";
+"JavaScript 2.12.0: `project.beta.skills` → `project.skills`"; "Java 2.11.0:
+`BetaSkillsClient` → `SkillsClient`"; "Attaching skills to agents still
+requires the preview opt-in."
+
+Monaco diff, read-only: left is snippets/skills_beta.py (pinned 2.11.0), right
+is snippets/skills.py (pinned 2.12.0). The two files are identical except the
+pin comment and `.beta`. vite.config.ts fails dev/build start if this inline
+diff drifts from those files.
 
 Python 2.12.0 changelog: "Skills are generally available through `.skills`."
 Breaking change in beta methods: "Moved `.beta.skills` to `.skills`, and
 renamed `BetaSkillsOperations` to `SkillsOperations`." Skills samples, and
 toolbox samples that create skills, were updated (not new).
+`SkillsOperations.create(name, body=..., *, inline_content=None, default=None)`
+has the same signature as 2.11.0 `BetaSkillsOperations.create`.
 
 JS 2.12.0: "Move Skills operations from `project.beta.skills` to
 `project.skills`. These operations no longer send the `Skills=V1Preview`
 header; attaching skills to agents still requires the preview opt-in."
+JS 2.12.0 also removed `allowed_tools` from `SkillInlineContent`.
+snippets/skills.ts is the JS 2.12.0 equivalent (not shown on screen).
 
 Java 2.11.0: skill management promoted to GA through SkillsClient /
 SkillsAsyncClient (AIProjectClientBuilder.buildSkillsClient()); removed
@@ -764,6 +822,17 @@ BetaSkillsClient; allowPreview(true) not needed for skill operations.
 
 Scope: skills-management SDK surface, not every agent skill feature or a
 service/region rollout.
+
+Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted):
+- skills_beta.py on azure-ai-projects 2.11.0: POST
+  /skills/product-support/versions with Foundry-Features: Skills=V1Preview.
+- skills.py on 2.12.0: same POST and body, no Foundry-Features header.
+- 2.12.0 has `project.skills` and no `project.beta.skills`; 2.11.0 is the
+  reverse.
+- skills.ts: `tsc --noEmit` passes against @azure/ai-projects 2.12.0 types;
+  the same file with `project.beta.skills` fails (TS2339).
+TODO (work laptop): run snippets/skills.py and snippets/skills.ts against your
+subscription; see README "SDK snippets". Delete the test skill afterwards.
 
 Sources:
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
@@ -773,74 +842,291 @@ https://github.com/Azure/azure-sdk-for-java/blob/54e8637980f647ebcd9b3d7700e7554
 -->
 
 ---
+layout: release-note
+status: Preview · Python & JS 2.12.0
+scenario: Your agent's OAuth connection needs a user's consent.
+benefit: Check, grant, or revoke it from code.
+file: snippets/connection_authorization.py#authorize
+---
 
-# New, and in preview.
+# Connection authorization.
 
-<div class="split">
-<div class="rule"><span class="badge">Preview</span><h2>Connection authorization</h2><p>Python and JS: manage a user's OAuth grant.</p></div>
-<div class="rule"><span class="badge">Preview</span><h2>Egress credential rules</h2><p>Credentials for hosted-agent outbound requests.</p></div>
-</div>
+::code::
+
+<<< @/snippets/connection_authorization.py#authorize python
+
+::diagram::
+
+```mermaid {theme: 'base'}
+flowchart TD
+  G[get_authorization] -->|authorized| U[Agent uses the connection]
+  G -->|authorization_required| R[grant_authorization]
+  R -->|user consents| U
+```
 
 <!--
+SAY: "You can now check, grant, and revoke a user's authorization for an
+agent's OAuth connection, in preview, in Python and JavaScript. Sign in as
+the user, ask for the status, and if consent is needed, open the grant link
+in their browser. We never print that link."
+
 SAY (moved from screen): "In Python and JavaScript, you can now get, grant,
 and revoke a user's authorization for an agent's OAuth connection. It requires
-a user token issued for the agent's Blueprint. And hosted agents can attach
-credentials to outbound requests by rule. Mask keeps credentials out of sandbox
-code; real passes the token. Both are in preview. A stable package can contain
+a user token issued for the agent's Blueprint. A stable package can contain
 preview features."
+Moved from screen (old slide "New, and in preview."): "Connection
+authorization: Python and JS: manage a user's OAuth grant."
 
 Python 2.12.0: preview .agents.get_authorization(), .grant_authorization(),
 .revoke_authorization(); sends Foundry-Features:
 ConnectionAuthorizations=V1Preview; "the service accepts only a user token
 issued for the agent's Blueprint". JS 2.12.0 adds the same preview operations.
 Do not infer this flow exists in Java 2.11.0 from parity alone.
+The Blueprint client ID is `AgentDetails.blueprint.client_id`.
+`get_authorization(agent_name, connection)` returns ConnectionAuthorization
+(connection, status authorized | authorization_required, expires_at).
+`grant_authorization` adds `url`; the SDK says to treat it as a secret and
+never log it. `revoke_authorization` returns None and succeeds even when no
+authorization exists.
+
+The scope `api://<blueprint-client-id>/access_agent` is the Learn default for
+the AgentBlueprint endpoint scheme (preview), and matches
+decisions/demos/agent-obo-tools/obo_client.py in this repo. Using it for
+connection authorization is an inference from the SDK wording.
+TODO (prep): verify the Blueprint scope for connection authorization on Learn;
+no Learn page specific to connection authorization was found on Dec 12.
+
+Explain the methods; do not start an OAuth flow on air.
+TODO (prep): confirm Learn docs for both features before air; cite them here.
+
+Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted;
+webbrowser.open patched): GET .../agents/<agent>/endpoint/authorizations/<conn>
+then POST ...:grant, both with Foundry-Features:
+ConnectionAuthorizations=V1Preview; token requested for
+api://<blueprint>/access_agent; browser opened once; link not printed.
+TODO (work laptop): run snippets/connection_authorization.py against your
+subscription with a test user and a test OAuth connection, off stream.
+
+Sources:
+https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
+https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/azure/ai/projects/operations/_patch_agents.py
+https://github.com/Azure/azure-sdk-for-js/blob/893c3337eac8ede4f1abd09dec623bce57b56181/sdk/ai/ai-projects/CHANGELOG.md
+https://learn.microsoft.com/azure/foundry/agents/concepts/agent-endpoint-authorization
+-->
+
+---
+layout: release-note
+status: Preview · Python & JS 2.12.0
+scenario: A hosted agent calls Microsoft Graph.
+benefit: Code sees a placeholder, not the token.
+file: snippets/egress_rules.py#rule
+---
+
+# Egress credential rules.
+
+::code::
+
+<<< @/snippets/egress_rules.py#rule python
+
+::caption::
+
+<p class="caption">Opt in: <code>allow_preview=True</code></p>
+
+::diagram::
+
+```mermaid {theme: 'base'}
+flowchart TD
+  S[Sandbox token endpoint] -->|placeholder| C[Agent code]
+  C --> E[Foundry egress]
+  E -->|real token, matching host only| G[graph.microsoft.com]
+```
+
+<!--
+SAY: "You can now attach credentials to a hosted agent's outbound requests by
+rule, in preview. In mask mode, your code only gets a placeholder. Foundry
+attaches the real Graph token at egress, and only for graph.microsoft.com."
+
+SAY (moved from screen): "Hosted agents can attach credentials to outbound
+requests by rule. Mask keeps credentials out of sandbox code; real passes the
+token. Both are in preview."
+Moved from screen (old slide "New, and in preview."): "Egress credential
+rules: Credentials for hosted-agent outbound requests."
 
 Egress: preview HostedAgentDefinition.egress_policy / EgressPolicy with
 Entra, Entra wildcard, and connection credential rules (Python, JS); Java
 azure-ai-agents 2.11.0 adds preview hosted-agent egress rules.
 Neither mode is a blanket isolation claim.
 
-Explain the methods; do not start an OAuth flow on air.
+From the 2.12.0 source: `EntraCredentialRule(name, resource, identity, mode,
+destinations, scopes)`; `resource` cannot be `*`; `identity` is `agent` or
+`agent_on_behalf_of_user`; `mode` is `mask` or `real`; `scopes` only with
+on-behalf-of; destinations are required for mask. `CredentialMatch(host,
+path, methods)`; host is exact, `*.suffix`, or `*` for wildcard rules. All
+rules together allow at most 100 matches. When credential rules are present,
+the sandbox token endpoint serves only resources covered by a rule or a
+platform audience. `create_version` sends Foundry-Features with
+EgressCredentialRules=V1Preview only when the client has allow_preview=True.
+The file's full HostedAgentDefinition (cpu, memory, image, responses
+protocol) is below the region; the 2.12.0 from-image sample also passes
+metadata {"enableVnextExperience": "true"}, which the snippet omits.
+TODO (prep): confirm whether enableVnextExperience metadata is required.
+
+Related Learn pages describe RAI-policy network egress controls (GA, except
+preview Transform rules) and preview secretRef header injection. They are
+separate from SDK egress credential rules; don't conflate them on air.
 TODO (prep): confirm Learn docs for both features before air; cite them here.
+No Learn page for HostedAgentDefinition.egress_policy was found on Dec 12.
+
+Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted): POST
+.../agents/<agent>/versions with Foundry-Features including
+EgressCredentialRules=V1Preview; body egress_policy.credential_rules[0] is
+{"type": "entra", "mode": "mask", "identity": "agent",
+"resource": "https://graph.microsoft.com", destinations host
+graph.microsoft.com}.
+TODO (work laptop): run snippets/egress_rules.py against your subscription
+with a test hosted-agent image; delete the test agent version afterwards.
+
+Sources:
+https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
+https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/azure/ai/projects/models/_models.py
+https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/azure/ai/projects/operations/_patch_agents.py
+Related, separate features:
+https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails#network-egress-controls
+https://learn.microsoft.com/azure/foundry/agents/how-to/configure-hosted-agent-secret-references
+https://learn.microsoft.com/azure/foundry/agents/how-to/troubleshoot-hosted-agent-egress
 -->
 
 ---
+layout: release-note
+status: "New sample #1226 · preview feature"
+scenario: A hosted agent restores from a memory snapshot.
+benefit: Fresh clients after every restore.
+file: snippets/snapshot_hooks.py#hooks
+---
 
-# From foundry-samples.
+# Memory-snapshot hooks.
 
-<div class="split">
-<div class="rule"><span class="badge">New sample · preview feature</span><h2>Memory-snapshot hooks</h2><p>Rebuild app clients around snapshots.</p></div>
-<div class="rule"><span class="badge">Updated sample · preview API</span><h2>Routines Autopilot</h2><p>Adds group chats and channel threads.</p></div>
-</div>
+::code::
+
+<<< @/snippets/snapshot_hooks.py#hooks python
+
+::diagram::
+
+```mermaid {theme: 'base'}
+flowchart TD
+  W[Start and warm up] --> B["before_snapshot<br>close clients"]
+  B --> S[Memory snapshot]
+  S --> A["after_restore<br>reopen clients"]
+  A --> V[Serve requests]
+```
 
 <!--
 SAY: "We've added a sample showing how to release and rebuild
-application-owned state around a startup memory snapshot. The snapshot
-feature is in preview, and the sample doesn't enable it by default."
-"We've updated the existing Routines Autopilot sample for Teams group chats
-and channel threads. It uses the preview Routines API; we're showing source,
-not connecting to work data."
+application-owned state around a startup memory snapshot. Close the clients
+your app owns before the snapshot, and reopen them after each restore. The
+snapshot feature is in preview, and the sample doesn't enable it by default."
 
 Moved from screen: "Release and rebuild app-owned clients around a startup
 memory snapshot. Snapshots are in preview. The sample defaults to the
-cold-start path. foundry-samples #1226." "Adds Teams group chats and channel
-threads, with @mention routing. Uses the preview Routines API.
-foundry-samples #1234." The old heading was "New and updated samples."
+cold-start path. foundry-samples #1226." The old heading was "New and updated
+samples." Old card: "New sample · preview feature. Memory-snapshot hooks.
+Rebuild app clients around snapshots."
 
 #1226: new Python Responses sample, merged Dec 7 02:45:52 PT, after the Dec 7
 brief cutoff but before that show. Covers application-owned resources, not
 whole-process freshness or a new snapshots launch. README: committed
 azure.yaml is the cold-start compatibility path; enabling snapshots with azd
 needs azd 1.37.0+ and azure.ai.agents 1.0.0-beta.23+.
-#1234: update to the existing sample, merged Dec 11 07:57:56 PT. Per-person /
-per-conversation ownership. Creation/status is not proof of delivery. No
-Teams or work-account data on stream.
+To enable: enableMemorySnapshot: true plus
+AZD_ALPHA_ENABLE_AGENTS_MEMORY_SNAPSHOT=true; the REST route uses
+"enable_memory_snapshot": true (HostedAgentDefinition.enable_memory_snapshot
+in azure-ai-projects 2.12.0, default false).
+Hook limits from the sample: before_snapshot must return within 60 s;
+after_restore gets up to 30 s per attempt and up to 3 attempts, so both hooks
+must be safe to retry.
+Learn: snapshots can reduce startup latency but don't remove request-time
+work; snapshot-enabled sessions don't preserve $HOME or other local files
+across idle suspension and resumption.
+
+snippets/snapshot_hooks.py condenses the sample's main.py, resources.py and
+hooks.py into one file with the same pins (azure-ai-agentserver-responses
+2.4.0, -core 2.3.0, azure-ai-projects 2.11.0): an echo response handler,
+DefaultAzureCredential -> AIProjectClient -> get_openai_client().
+
+Offline check, Dec 12 (no Azure): with a fake credential, open_clients() built
+3 clients, before_snapshot() closed and cleared them, after_restore() rebuilt
+3, and no HTTP request left the process. Running the file locally served
+GET /readiness -> 200 {"status":"healthy"} and POST /responses -> 200
+completed (echo) on localhost:8088; the server was stopped afterwards.
+TODO (work laptop): deploy the snippet or the sample as a hosted agent with
+snapshots enabled, off stream, and confirm both hooks run.
 
 Sources:
 https://github.com/microsoft-foundry/foundry-samples/pull/1226
 https://github.com/microsoft-foundry/foundry-samples/blob/34a6cdbc803d7da90596064baec149593669a427/samples/python/hosted-agents/bring-your-own/responses/memory-snapshot-hooks/README.md
+https://github.com/microsoft-foundry/foundry-samples/blob/34a6cdbc803d7da90596064baec149593669a427/samples/python/hosted-agents/bring-your-own/responses/memory-snapshot-hooks/src/memory-snapshot-hooks-python-responses/hooks.py
+https://learn.microsoft.com/azure/foundry/agents/how-to/use-hosted-agent-memory-snapshots
+-->
+
+---
+layout: release-note
+status: "Updated sample #1234 · preview API"
+scenario: Schedule reminders from Teams channel threads.
+benefit: Acts only when @mentioned; replies in place.
+file: snippets/routines_mention.py#route
+---
+
+# Routines in group chats.
+
+::code::
+
+<<< @/snippets/routines_mention.py#route python
+
+::diagram::
+
+```mermaid {theme: 'base'}
+flowchart TD
+  M[Teams message] --> Q["Personal chat, or @mentioned?"]
+  Q -->|yes| R[Routines agent]
+  Q -->|no| N["Chat: guidance<br>Channel: ignored"]
+```
+
+<!--
+SAY: "We've updated the existing Routines Autopilot sample for Teams group
+chats and channel threads. In a shared conversation it acts only when you
+@mention it, and reminders post back where you asked. It uses the preview
+Routines API; we're showing source, not connecting to work data."
+
+Moved from screen: "Adds Teams group chats and channel threads, with @mention
+routing. Uses the preview Routines API. foundry-samples #1234." Old card:
+"Updated sample · preview API. Routines Autopilot. Adds group chats and
+channel threads."
+
+#1234: update to the existing sample, merged Dec 11 07:57:56 PT. Per-person /
+per-conversation ownership. Creation/status is not proof of delivery. No
+Teams or work-account data on stream.
+README: one active routine per person per conversation (a pending one-shot
+counts as active); a channel holds one routine per member per thread. In
+group chats and channels the bot acts only when @mentioned, and the mention is
+removed before the model sees the text. Unmentioned group-chat messages get
+guidance; unmentioned channel messages are ignored. Reminders post into the
+same conversation.
+The sample uses microsoft-agents-activity and pins azure-ai-projects 2.5.0;
+its Routines calls are preview (`project_client.beta.routines`).
+
+snippets/routines_mention.py condenses agent/activity_routing.py to the
+routing decision, with synthetic Activity objects and no Teams connection.
+
+Offline check, Dec 12 (microsoft-agents-activity 1.10.0; no network):
+personal -> routed with or without a mention; groupChat and channel -> routed
+only when the bot is @mentioned.
+TODO (work laptop): if you show the full sample, run it in a test tenant off
+stream; never on work data.
+
+Sources:
 https://github.com/microsoft-foundry/foundry-samples/pull/1234
 https://github.com/microsoft-foundry/foundry-samples/blob/ccdca55ace2625801e60eb3ecc9f699895aa6f19/samples/python/autopilot-agents/routines/README.md
+https://github.com/microsoft-foundry/foundry-samples/blob/ccdca55ace2625801e60eb3ecc9f699895aa6f19/samples/python/autopilot-agents/routines/agent/activity_routing.py
 -->
 
 ---

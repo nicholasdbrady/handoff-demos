@@ -1,9 +1,12 @@
 # Open model to working agent
 
 **DRAFT for The Handoff, Monday, December 14, 2026, 8:00–9:00 AM PT.**
-A 28-slide deck with three demo segments: Hugging Face's hf-azure on Microsoft
-Foundry, Freehand in Microsoft Agent Framework, and this week's SDK and sample
-updates.
+An 18-slide deck, plus two hidden slides, with three demo segments: Hugging
+Face's hf-azure on Microsoft Foundry, Freehand in Microsoft Agent Framework, and
+this week's SDK and sample updates.
+
+Slides carry one idea each, with 25 words or fewer on non-code slides. Spoken
+lines (`SAY:`), caveats, TODOs, and dated sources are in the presenter notes.
 
 No demo has been rehearsed, no Azure resource provisioned, and no recording
 made. Every live value on a slide is a labeled placeholder. Presenter notes mark
@@ -27,12 +30,22 @@ Azure sign-in, or adapter.
 | Slides | Segment | Show time (PT) | Slides with a live dependency |
 | --- | --- | --- | --- |
 | 1 | Cold open | 08:00–08:03 | None |
-| 2–11 | hf-azure to Foundry (lead demo) | 08:03–08:21 | 4–11 |
-| 12–22 | Freehand in Agent Framework | 08:21–08:33 | 17, 18, 20, 21 |
-| 23–27 | SDK and sample desk | 08:33–08:45 | 23, 26 (source checks only) |
-| 28 | Close | 08:58–09:00 | None |
+| 2–7 | hf-azure to Foundry (lead demo) | 08:03–08:21 | 3–7, hidden coding-agent slide |
+| 8–13 | Freehand in Agent Framework | 08:21–08:33 | 11, 12, 13, hidden acceptance-check slide |
+| 14–17 | SDK and sample desk | 08:33–08:45 | 14, 16 (source checks only) |
+| 18 | Close | 08:58–09:00 | None |
 
 The 08:45–08:58 audience-question and Q&A segments are not in this deck.
+
+Two slides use `hide: true` and do not appear in the presentation or presenter
+view until you change them to `hide: false`:
+
+- **Optional: put a coding agent on it** (after slide 6). Show it only if
+  rehearsal confirms a tool-calling model works with the chosen harness.
+- **Our acceptance check** (after slide 13). Show it only with values from a
+  real rehearsal run.
+
+Slide numbers after a hidden slide increase by one when you show it.
 
 ## Build-out runbook
 
@@ -54,7 +67,7 @@ Copy-Item .env.example .env
 | `<FOUNDRY_ACCOUNT_NAME>` | Foundry resource used by hf-azure and the project |
 | `<FOUNDRY_PROJECT_NAME>` | Foundry project for the Freehand model deployment |
 | `<HF_MODEL_ID>` | Hugging Face model in the Foundry collection |
-| `<DEPLOYMENT_NAME>` | hf-azure deployment name; replaces `my-gemma-4` on slides 8–11 |
+| `<DEPLOYMENT_NAME>` | hf-azure deployment name; replaces `my-gemma-4` on slides 4–7 and the hidden coding-agent slide |
 | `<FREEHAND_MODEL>` | Model deployment name for the Freehand samples |
 
 ### 1. Subscription, resource group, and region
@@ -87,16 +100,16 @@ Copy-Item .env.example .env
 - [ ] Check `hf azure microsoft-foundry quota` and `capacity` (confirm arguments
       with `--help`). If their output shows subscription or tenant IDs, run them
       off screen. Request quota or choose another template or region if needed.
-- [ ] If slide 10 stays in, choose a model that supports tool calling.
+- [ ] If you plan to show the hidden coding-agent slide, choose a model that supports tool calling.
 - [ ] Record model, template, accelerator, context length, estimated hourly
-      price, and region. Fill slide 7. Replace the authors' example model and
-      `my-gemma-4` on slides 5 and 8–11.
+      price, and region in slide 4's notes. Replace the authors' example model
+      and `my-gemma-4` on slides 4–7 and the hidden coding-agent slide.
 
 ### 4. Rehearsal and recording fallback (Sunday, December 13)
 
 - [ ] Deploy: `hf azure microsoft-foundry deploy <HF_MODEL_ID> --name <DEPLOYMENT_NAME>`.
       Time it. The authors estimate about 20 minutes; it can vary.
-- [ ] Record a short, sanitized provisioning clip for slide 8. No IDs, keys,
+- [ ] Record a short, sanitized provisioning clip for slide 5. No IDs, keys,
       or terminal history. Save under `recordings\` (git-ignored).
 - [ ] Off screen, set the client variables. This is a PowerShell form of the
       README's `jq` commands; check it once before relying on it. **Never show
@@ -107,9 +120,9 @@ Copy-Item .env.example .env
       $env:OPENAI_API_KEY = (hf azure microsoft-foundry accounts keys -o json | ConvertFrom-Json).key1
       ```
 
-- [ ] Run the slide 9 request with a harmless prompt. Optionally launch a coding
-      agent on a disposable toy project (slide 10). Never use this repository or
-      a work account.
+- [ ] Run the slide 6 request with a harmless prompt. Optionally launch a coding
+      agent on a disposable toy project. If it works, set the coding-agent slide
+      to `hide: false`. Never use this repository or a work account.
 - [ ] Delete after rehearsal unless you accept overnight billing:
       `hf azure microsoft-foundry deployments delete <DEPLOYMENT_NAME> --wait`.
 
@@ -120,7 +133,7 @@ template's estimated hourly price.
 
 - [ ] **By 06:45 PT:** start the deployment. Start earlier if the rehearsal took
       much longer than 20 minutes.
-- [ ] **By 07:30 PT:** smoke-test the slide 9 request off screen.
+- [ ] **By 07:30 PT:** smoke-test the slide 6 request off screen.
 - [ ] **07:40 PT gate:** if it is not ready, plan to use the recording and the
       static walkthrough, and say "I'll walk through" in the cold open.
 - [ ] **On air, 08:08 PT:** switch to the prepared endpoint or static
@@ -149,12 +162,13 @@ template's estimated hourly price.
       `dotnet/samples/02-agents/Harness/Harness_Step06_Freehand`: `dotnet run --tl:off`.
 - [ ] Use the `agent-framework-builder-python` or `agent-framework-builder-dotnet`
       skill with Microsoft Learn MCP to verify APIs. In particular, confirm
-      `DockerShellTool` default container flags before slide 18 calls them
+      `DockerShellTool` default container flags before slide 12 calls them
       framework defaults.
-- [ ] **Acceptance check (slide 21):** Did the model edit `transcript.jsonl`?
+- [ ] **Acceptance check (hidden slide after slide 13):** Did the model edit `transcript.jsonl`?
       Did the ledger tests pass? What did it cost? The .NET sample prints
       `Transcript edits: N (reverted: M)`. For Python, inspect the bash commands
-      that touch the transcript. Record model, date, and prices.
+      that touch the transcript. Record model, date, and prices. Fill the slide,
+      then set it to `hide: false`.
 - [ ] Optionally record one run as a fallback. Label it as recorded.
 
 ### 7. SDK desk source checks
@@ -162,9 +176,9 @@ template's estimated hourly price.
 - [ ] On Sunday or Monday, recheck the registries and official feeds named in
       the editorial brief. Add only verified material changes.
 - [ ] Find Microsoft Learn pages for preview connection authorization and
-      hosted-agent egress rules; add them to slide 26's notes.
+      hosted-agent egress rules; add them to slide 16's notes.
 - [ ] Decide whether to add the Agent Framework migration ledger and the .NET
-      Foundry Local sample (microsoft/agent-framework#10644) to slides 23–27.
+      Foundry Local sample (microsoft/agent-framework#10644) to slides 14–17.
 
 ### 8. Cleanup after the show
 

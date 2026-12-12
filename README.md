@@ -23,7 +23,7 @@ the exact checks run in code. The live model button is disabled.*
 | --- | --- | --- |
 | [Decisions and agent OBO](decisions/README.md) | 28-slide deck or direct Python mock example | Live Decisions accepts Entra or a resource key. OBO requires delegated user sign-in and consent. |
 | [Copilot harness](copilot-harness/README.md) | 20-slide deck with synthetic chat fixtures | Optional live recipe calls use Entra. Hosted runtimes and Fusion backend are not included. |
-| [Open model to working agent](open-model-to-agent/README.md) | 28-slide **draft** deck for the Dec 14, 2026 show | hf-azure deployments and Freehand runs are unrehearsed runbook steps; live values are placeholders. |
+| [Open model to working agent](open-model-to-agent/README.md) | 18-slide **draft** deck for the Dec 14, 2026 show | hf-azure deployments and Freehand runs are unrehearsed runbook steps; live values are placeholders. |
 
 Synthetic examples illustrate the interface. They are not measurements, service
 recordings, completed agent work, or evidence that cloud access is configured.

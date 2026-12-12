@@ -25,12 +25,11 @@ selectable: true
 ---
 
 <div class="display">From open model<br>to working agent.</div>
-<p class="lede">Hugging Face's hf-azure on Microsoft Foundry.<br>Freehand in Microsoft Agent Framework. This week's SDKs.</p>
-<p class="caption">The Handoff · Monday, December 14, 2026 · 8:00–9:00 AM PT</p>
+<p class="lede">Hugging Face's hf-azure. Freehand in Agent Framework.<br>This week's SDKs.</p>
+<p class="caption">The Handoff · December 14, 2026</p>
 
 <!--
-08:00-08:03 (3 min). Cold open, from the Dec 14 editorial brief:
-
+SAY (cold open, from the Dec 14 editorial brief):
 "Today we're taking an open model from selection to a working agent on Foundry.
 As promised, we'll use Hugging Face's hf-azure extension, compare the deployment
 choices, and make the cost of keeping that deployment running visible.
@@ -43,6 +42,10 @@ generally available SDK surface from a preview feature."
 
 Ask chat: "Are you building in Python, .NET, JavaScript, or Java?"
 
+08:00-08:03 (3 min). Show: Monday, December 14, 2026, 8:00-9:00 AM PT.
+Full names, moved from screen: Hugging Face's hf-azure on Microsoft Foundry;
+Freehand in Microsoft Agent Framework.
+
 TODO (prep): if the hf-azure preparation gate has not passed, say
 "I'll walk through" instead of "we'll use".
 DRAFT STATUS: no demo rehearsed, no endpoint provisioned, no recording made.
@@ -54,11 +57,29 @@ class: chapter
 
 <div class="display">Open model<br>to Foundry.</div>
 <p class="lede">Choose. Deploy. Call. Delete.</p>
-<p class="caption">hf-azure is an open-source extension for the Hugging Face CLI, built by Hugging Face.</p>
+<p class="caption">hf-azure: an open-source CLI extension by Hugging Face.</p>
 
 <!--
+SAY: "hf-azure is an open-source extension for the Hugging Face CLI, built by
+Hugging Face. We'll choose a model, deploy it, call it, and delete it."
+
+SAY: "A model endpoint, a harness, and agent hosting are three separate
+choices. The model endpoint is where the model runs; hf-azure deploys it to
+Foundry Managed Compute. The harness is what gives the model tools, files, and
+a session. Agent hosting is where the agent process runs. This demo covers the
+first choice."
+
 08:03-08:21 (18 min). Lead demo. Nick promised this demo publicly on Dec 9,
 after the Dec 8 Microsoft Developer spotlight.
+
+Demo thesis from the brief: a model endpoint, a coding harness, and an agent
+hosting service are three different components. hf-azure handles the
+model-deployment path. Do not imply it deploys the whole hosted-agent
+architecture.
+
+Transition later into Freehand: "We've chosen where the model runs. Now let's
+look at the process that gives it tools, files, and a session. Those are
+separate choices."
 
 Dates: Hugging Face published the author walkthrough on Dec 2. PyPI hf-azure
 0.4.0 was uploaded Dec 1 12:56:21 UTC. The Dec 8 post was a spotlight, not a
@@ -77,31 +98,6 @@ https://pypi.org/pypi/hf-azure/json
 -->
 
 ---
-
-# Three separate choices.
-
-<div class="flow">
-<div class="flow-node"><strong>Model endpoint</strong><small>Where the model runs. hf-azure deploys it to Foundry Managed Compute.</small></div>
-<div class="arrow" aria-hidden="true"></div>
-<div class="flow-node"><strong>Harness</strong><small>What gives the model tools, files, and a session.</small></div>
-<div class="arrow" aria-hidden="true"></div>
-<div class="flow-node"><strong>Agent hosting</strong><small>Where the agent process runs.</small></div>
-</div>
-
-<p class="lede">This demo covers the first choice.</p>
-
-<!--
-Demo thesis from the brief: a model endpoint, a coding harness, and an agent
-hosting service are three different components. hf-azure handles the
-model-deployment path. Do not imply it deploys the whole hosted-agent
-architecture.
-
-Transition later into Freehand: "We've chosen where the model runs. Now let's
-look at the process that gives it tools, files, and a session. Those are
-separate choices."
--->
-
----
 class: code-slide
 ---
 
@@ -115,9 +111,12 @@ az login                            # off-screen
 # AZURE_SUBSCRIPTION_ID and FOUNDRY_ACCOUNT_NAME: set off-screen
 ```
 
-<p class="caption">Or install from PyPI with <code>uv tool install hf-azure</code> and run <code>hf-azure</code>.</p>
+<p class="caption">Or <code>uv tool install hf-azure</code>, then run <code>hf-azure</code>.</p>
 
 <!--
+SAY: "You can also install it from PyPI with uv tool install hf-azure, and run
+hf-azure instead of hf azure."
+
 The hf-azure README: run az login and set AZURE_SUBSCRIPTION_ID and
 FOUNDRY_ACCOUNT_NAME. Keep sign-in, subscription IDs, tenant IDs, keys, and
 terminal history off capture.
@@ -141,27 +140,53 @@ class: code-slide
 ```bash
 hf azure microsoft-foundry models list --search "gemma 4"
 hf azure microsoft-foundry models google/gemma-4-26B-A4B-it deployment-templates
+hf azure microsoft-foundry quota
+hf azure microsoft-foundry capacity
 ```
 
-<div class="flow">
-<div class="flow-node"><strong>Accelerator</strong><small>NVIDIA A100, H100, H200, or AMD MI300X configurations.</small></div>
-<div class="flow-node"><strong>Context length</strong><small>Set by the serving engine in each template.</small></div>
-<div class="flow-node"><strong>Estimated price</strong><small>Hourly estimate, shown before you deploy.</small></div>
-</div>
-
-<p class="caption">Models in Hugging Face's collection on Foundry. Not every Hub model.</p>
+<p class="caption">Hugging Face's Foundry collection. Quota, region, and model terms apply.</p>
 
 <!--
-Spoken: "Hugging Face's extension shows the supported templates, context
-length, GPU, and estimated hourly price before you deploy."
+SAY: "Hugging Face's extension shows the supported templates, context length,
+GPU, and estimated hourly price before you deploy."
+
+SAY (moved from screen): "Each template sets the accelerator: NVIDIA A100,
+H100, H200, or AMD MI300X configurations. The context length is set by the
+serving engine in each template. And you get an hourly price estimate before
+you deploy. These are models in Hugging Face's collection on Foundry, not every
+Hub model. Check quota and capacity first. Quota, region, subscription, and
+model terms still apply."
+
+Today's pick, moved from screen (a table of placeholders, all "from
+rehearsal"): Model · Template · Accelerator · Context · Est. $/hour · Region.
+Values come from the deployment-templates output. Estimates, not a quote.
 
 Hugging Face builds the optimized deployment templates (A100, H100, H200,
 MI300X). The model on screen is the authors' README example.
+Both quota and capacity appear in `hf azure --help` in the README:
+"quota: Show the managed compute quota" (comment moved from screen: managed
+compute quota) and "capacity: Show the available accelerators" (comment moved
+from screen: available accelerators).
 
 TODO (live result): replace "gemma 4" and google/gemma-4-26B-A4B-it with the
-model chosen in rehearsal, on this slide and slides 7-11. Recheck current
-templates; do not promise arbitrary Hub models or fixed capacity. If the
-chooser is unavailable, use the authors' static example and say so.
+model chosen in rehearsal, on this slide, slides 5-7, and the hidden
+coding-agent slide. Recheck current templates; do not promise arbitrary Hub
+models or fixed capacity. If the chooser is unavailable, use the authors'
+static example and say so.
+TODO (prep): run quota and capacity with --help on the work laptop and confirm
+arguments. Check whether their output prints subscription or tenant
+identifiers. If it does, run them off-screen and show only the redacted
+conclusion.
+TODO (live result): record the region and remaining quota for the chosen
+accelerator in the runbook before Monday.
+TODO (live result): fill today's pick (model, template, accelerator, context,
+estimated $/hour, region) from the `deployment-templates` output captured
+during rehearsal. Keep "Estimated" wording; the price is the CLI's hourly
+estimate, not a contract price. Do not show the subscription.
+
+Acceptance check for this segment: the chosen template fits quota in the
+chosen region, and the model supports tool calling if the coding-agent beat is
+used.
 
 Source: https://huggingface.co/blog/alvarobartt/hf-azure-cli (Dec 2, 2026)
 -->
@@ -170,73 +195,22 @@ Source: https://huggingface.co/blog/alvarobartt/hf-azure-cli (Dec 2, 2026)
 class: code-slide
 ---
 
-# Check quota and capacity first.
-
-```bash
-hf azure microsoft-foundry quota      # managed compute quota
-hf azure microsoft-foundry capacity   # available accelerators
-```
-
-<p class="lede mt-4">Quota, region, subscription, and model terms still apply.</p>
-
-<!--
-Both subcommands appear in `hf azure --help` in the README:
-"quota: Show the managed compute quota" and
-"capacity: Show the available accelerators".
-
-TODO (prep): run both with --help on the work laptop and confirm arguments.
-Check whether their output prints subscription or tenant identifiers. If it
-does, run them off-screen and show only the redacted conclusion.
-TODO (live result): record the region and remaining quota for the chosen
-accelerator in the runbook before Monday.
--->
-
----
-
-# Today's pick.
-
-<table class="ledger">
-<thead><tr><th>Model</th><th>Template</th><th>Accelerator</th><th>Context</th><th>Est. $/hour</th><th>Region</th></tr></thead>
-<tbody><tr>
-<td><span class="tbd">from rehearsal</span></td>
-<td><span class="tbd">from rehearsal</span></td>
-<td><span class="tbd">from rehearsal</span></td>
-<td><span class="tbd">from rehearsal</span></td>
-<td><span class="tbd">from rehearsal</span></td>
-<td><span class="tbd">from rehearsal</span></td>
-</tr></tbody>
-</table>
-
-<p class="caption">Values from the deployment-templates output. Estimates, not a quote.</p>
-
-<!--
-TODO (live result): fill every cell from the `deployment-templates` output
-captured during rehearsal. Keep "Estimated" wording; the price is the CLI's
-hourly estimate, not a contract price. Do not show the subscription.
-
-Acceptance check for this segment: the chosen template fits quota in the
-chosen region, and the model supports tool calling if slide 10 is used.
--->
-
----
-
 # Deploy. Then wait about 20 minutes.
 
 ```bash
 hf azure microsoft-foundry deploy google/gemma-4-26B-A4B-it --name my-gemma-4
 ```
 
-<div class="flow">
-<div class="flow-node"><strong>Deploy</strong><small>One command, one deployment name.</small></div>
-<div class="arrow" aria-hidden="true"></div>
-<div class="flow-node"><strong>~20 minutes</strong><small>The authors' estimate. It can vary.</small></div>
-<div class="arrow" aria-hidden="true"></div>
-<div class="flow-node"><strong>Billing</strong><small>Runs until you delete the deployment.</small></div>
-</div>
-
-<p class="caption">On air: a deployment we prepared earlier, plus a short provisioning recording.</p>
+<p class="lede mt-4">Bills until you delete it.</p>
 
 <!--
+SAY: "On air, I'm using a deployment we prepared earlier, plus a short
+provisioning recording."
+
+SAY (moved from screen): "Deploy is one command and one deployment name. Then
+it takes about 20 minutes. That's the authors' estimate, and it can vary.
+Billing runs until you delete the deployment."
+
 README: "Deploying takes around 20 minutes, and you can stop billing with
 `hf azure microsoft-foundry deployments delete my-gemma-4` once you're done."
 Blog: "The command waits until the deployment is ready, which usually takes
@@ -269,9 +243,12 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-<p class="caption">Chat Completions works. Responses works where the model and template support it.</p>
+<p class="caption">Chat Completions. Responses where supported.</p>
 
 <!--
+SAY (moved from screen): "Chat Completions works. Responses works where the
+model and template support it."
+
 Uses OpenAI's Python SDK as an OpenAI-compatible client (OpenAI's library).
 Prompt from the Hugging Face blog example; harmless and synthetic.
 
@@ -289,6 +266,7 @@ Source: https://github.com/huggingface/hf-azure#use-the-endpoint
 
 ---
 class: code-slide
+hide: true
 ---
 
 # Optional: put a coding agent on it.
@@ -298,10 +276,14 @@ hf azure microsoft-foundry opencode my-gemma-4
 # Also: pi · hermes · codex
 ```
 
-<p class="lede mt-4">hf-azure configures the endpoint and key for Pi, OpenCode, Hermes Agent, or OpenAI's Codex.</p>
-<p class="caption">Use a tool-calling model and a disposable toy project.</p>
+<p class="caption mt-4">Use a tool-calling model and a disposable toy project.</p>
 
 <!--
+HIDDEN BY DEFAULT. This optional beat appears only after you set hide: false.
+
+SAY (moved from screen): "hf-azure configures the endpoint and key for Pi,
+OpenCode, Hermes Agent, or OpenAI's Codex."
+
 Optional beat; skip if behind time. The README's launchers: pi, opencode,
 hermes, codex. Codex is OpenAI's coding agent; Pi, OpenCode, and Hermes Agent
 are third-party projects. Credit them, not Microsoft.
@@ -311,6 +293,8 @@ files. Use a disposable synthetic project.
 
 TODO (live result): decide whether to include this beat after rehearsal.
 Verify the chosen model supports tool calling with the chosen harness.
+TODO (live result): if rehearsal passes, change this slide's frontmatter to
+hide: false.
 -->
 
 ---
@@ -323,11 +307,13 @@ class: code-slide
 hf azure microsoft-foundry deployments delete my-gemma-4 --wait
 ```
 
-<p class="lede mt-4">Deployments bill until you delete them.<br>Closing the terminal is not cleanup.</p>
+<p class="lede mt-4">Closing the terminal is not cleanup.</p>
 
 <!--
-Spoken: "This deployment continues to incur compute charges until it is
+SAY: "This deployment continues to incur compute charges until it is
 deleted. Closing the terminal is not cleanup."
+
+SAY (moved from screen): "Deployments bill until you delete them."
 
 The --wait form is from the Hugging Face blog.
 Do not improvise destructive commands on stream. Verify the exact resource
@@ -343,17 +329,25 @@ class: chapter
 ---
 
 <div class="display">Freehand in<br>Agent Framework.</div>
-<p class="lede">New Python and .NET samples.<br>Existing framework building blocks.</p>
+<p class="lede">A shell. Its own memory. A meter.</p>
+<p class="caption">New Python and .NET samples. Existing framework components.</p>
 
 <!--
-08:21-08:33 (12 min). Featured block. Source walkthrough is the default:
-no install, cloud call, or Docker run on air unless rehearsed separately.
-
-Spoken: "We've added Freehand-inspired samples to Agent Framework. The Python
+SAY: "We've added Freehand-inspired samples to Agent Framework. The Python
 announcement went out December 10, and a .NET sample has now merged too. They
 combine a shell, model-editable conversation history, and a usage meter using
 existing framework building blocks. This is a new example of composition, not
 a new Freehand SDK API or a production-ready harness."
+
+SAY (three levers, moved from screen): "Freehand gives the model three levers.
+A shell: one bash tool, and the model picks each command's timeout. Memory:
+the model can read, prune, or condense transcript.jsonl. A meter: every tool
+result ends with turn, context, tokens, cost, and time. The host keeps the
+boundaries: sandbox, default timeout, output cap, context limit, and cost
+budget."
+
+08:21-08:33 (12 min). Featured block. Source walkthrough is the default:
+no install, cloud call, or Docker run on air unless rehearsed separately.
 
 Four separate events, do not merge them:
 - Paper v1 Dec 1, revised Dec 9 (arXiv:2612.02442).
@@ -363,34 +357,18 @@ Four separate events, do not merge them:
 - .NET sample merged Dec 11 08:57:44 PT, microsoft/agent-framework#10676,
   commit 334885d2aa6cd94f3ab546df1edcd072417a5908.
 
+0:00-1:00 of the block. The three-levers wording follows the Python sample
+docstring: "Freehand gives the model three levers and nothing else" and "The
+host keeps only the boundaries: a sandbox, a default command timeout, a cap on
+command output, a context limit, and a total cost budget."
+The ~200-word prompt describes the runtime only; it prescribes no workflow.
+
 Sources:
 https://devblogs.microsoft.com/agent-framework/freehand-with-maf/
 https://github.com/microsoft/agent-framework/pull/10631
 https://github.com/microsoft/agent-framework/pull/10676
 https://arxiv.org/abs/2612.02442
--->
-
----
-
-# Three levers. The host keeps the boundaries.
-
-<div class="triple">
-<div class="rule"><h2>Shell</h2><p>One <code>bash</code> tool. The model picks each command's timeout.</p></div>
-<div class="rule"><h2>Memory</h2><p>The model can read, prune, or condense <code>transcript.jsonl</code>.</p></div>
-<div class="rule"><h2>Meter</h2><p>Every tool result ends with turn, context, tokens, cost, and time.</p></div>
-</div>
-
-<p class="caption mt-5">Host boundaries: sandbox · default timeout · output cap · context limit · cost budget.</p>
-
-<!--
-0:00-1:00 of the block. Wording follows the Python sample docstring:
-"Freehand gives the model three levers and nothing else" and "The host keeps
-only the boundaries: a sandbox, a default command timeout, a cap on command
-output, a context limit, and a total cost budget."
-
-The ~200-word prompt describes the runtime only; it prescribes no workflow.
-
-Source (pinned): https://github.com/microsoft/agent-framework/blob/70243ae1fd36da432cd62a6885abfabeb4cac40b/python/samples/02-agents/harness/freehand_harness.py
+Python sample (pinned): https://github.com/microsoft/agent-framework/blob/70243ae1fd36da432cd62a6885abfabeb4cac40b/python/samples/02-agents/harness/freehand_harness.py
 -->
 
 ---
@@ -399,7 +377,7 @@ class: code-slide
 
 # Compose the agent.
 
-```python {all|5-8|9-13}
+```python {all|5-8|9-10}
 agent = Agent(
     client=client,
     name="Freehand",
@@ -408,39 +386,33 @@ agent = Agent(
         FileHistoryProvider(workspace),
         FreehandContextProvider(shell, meter),
     ],
-    # Reload history for every service call so edits from the previous tool call take effect.
     require_per_service_call_history_persistence=True,
-    # store=False: the service must not keep its own copy of the conversation,
-    # otherwise the model's edits to the history file would have no effect.
     default_options={"store": False},
 )
 ```
 
-<p class="caption">A plain <code>Agent</code> with two context providers. It does not call <code>create_harness_agent</code>.</p>
+<p class="caption">The model edits <code>transcript.jsonl</code>. The next call sees it.</p>
 
 <!--
-1:00-3:00 of the block. Verbatim from freehand_harness.py lines 336-349 at
-commit 70243ae. FileHistoryProvider writes transcript.jsonl into the workspace.
-FreehandContextProvider is defined in the sample.
+SAY (moved from screen): "This is a plain Agent with two context providers.
+It does not call create_harness_agent."
 
-Source: https://github.com/microsoft/agent-framework/blob/70243ae1fd36da432cd62a6885abfabeb4cac40b/python/samples/02-agents/harness/freehand_harness.py#L336-L352
--->
+[click] SAY: "FileHistoryProvider writes transcript.jsonl into the workspace.
+FreehandContextProvider is defined in the sample."
 
----
+[click] SAY (moved from screen): "The model edits transcript.jsonl with bash.
+History reloads before every model call. With store=False, no service-side copy
+overrides the edit. For these requests, the local file is the history. This is
+not a zero-retention guarantee."
 
-# The model edits. The next call sees it.
+Sample code comments, moved from screen (verbatim):
+`# Reload history for every service call so edits from the previous tool call take effect.`
+`# store=False: the service must not keep its own copy of the conversation,`
+`# otherwise the model's edits to the history file would have no effect.`
 
-<div class="flow">
-<div class="flow-node"><strong>Edit</strong><small>The model rewrites <code>transcript.jsonl</code> with <code>bash</code>.</small></div>
-<div class="arrow" aria-hidden="true"></div>
-<div class="flow-node"><strong>Reload</strong><small>History reloads before every model call.</small></div>
-<div class="arrow" aria-hidden="true"></div>
-<div class="flow-node"><strong>Send</strong><small><code>store=False</code>: no service-side copy overrides the edit.</small></div>
-</div>
+1:00-3:00 of the block. Code from freehand_harness.py lines 336-349 at
+commit 70243ae, with its three comment lines moved to these notes.
 
-<p class="caption">For these requests, the local file is the history. This is not a zero-retention guarantee.</p>
-
-<!--
 require_per_service_call_history_persistence=True reloads edits before each
 model call. store=False makes local edited history authoritative for these
 requests; it is not a universal zero-retention guarantee (brief wording).
@@ -448,6 +420,8 @@ requests; it is not a universal zero-retention guarantee (brief wording).
 The Python sample is intentionally not defensive: an invalid edit to
 transcript.jsonl fails the run. Do not attribute the .NET sample's
 revert-to-last-valid-snapshot behavior to Python.
+
+Source: https://github.com/microsoft/agent-framework/blob/70243ae1fd36da432cd62a6885abfabeb4cac40b/python/samples/02-agents/harness/freehand_harness.py#L336-L352
 -->
 
 ---
@@ -469,9 +443,12 @@ class FreehandContextProvider(ContextProvider):
         context.extend_middleware(self.source_id, self.meter)
 ```
 
-<p class="caption">No per-command approval. Docker is the boundary. Abbreviated from the sample.</p>
+<p class="caption">No per-command approval. Abbreviated.</p>
 
 <!--
+SAY (moved from screen): "There's no per-command approval. Docker is the
+boundary. This code is abbreviated from the sample."
+
 3:00-5:00 of the block. Abbreviated from lines 250-295; type annotations on
 before_run removed for fit. The bash tool is created with
 @tool(approval_mode="never_require"); the sample comment says "Docker is the
@@ -504,9 +481,12 @@ class Meter(ChatMiddleware):
         self.record_usage(context.result.usage_details or {})
 ```
 
-<p class="caption">An estimate at list prices, not a billing cap. One request can cross it. Abbreviated.</p>
+<p class="caption">A list-price estimate, not a billing cap. Abbreviated.</p>
 
 <!--
+SAY (moved from screen): "The meter is an estimate at list prices, not a
+billing cap. One request can cross it."
+
 5:00-7:00 of the block. Abbreviated from lines 161-247: the `pending` string is
 the serialized options plus messages; usage handling is condensed.
 
@@ -542,9 +522,12 @@ shell = DockerShellTool(
 )
 ```
 
-<p class="caption">The sample's intent: no network, no host environment, only the workspace.</p>
+<p class="caption">Settings from the Python sample.</p>
 
 <!--
+SAY (moved from screen): "The sample's intent: no network, no host
+environment, only the workspace."
+
 Lines 305-321, condensed (the --cpus list is on one line). Values in the
 sample: DEFAULT_TIMEOUT_S = 600, OUTPUT_LIMIT_BYTES = 16,000 per stream,
 --cpus 2 ("a CPU limit; it does not weaken the sandbox").
@@ -560,10 +543,75 @@ host. Leftover containers: docker ps --filter name=af-shell-
 -->
 
 ---
-class: code-slide
----
 
 # .NET: the same three levers.
+
+<span class="badge">New sample</span>
+<p class="lede">Invalid transcript edits roll back to the last valid snapshot.</p>
+<p class="caption">Sample: <code>Harness_Step06_Freehand</code></p>
+
+<!--
+SAY (moved from screen): "In .NET, you get the same three levers. The .NET
+history provider reverts invalid edits to the last valid snapshot."
+
+SAY (what the samples do not prove, moved from a cut slide): "Three things
+these samples don't prove. A new API: they compose existing Agent Framework
+components. A production sandbox: both are educational samples with tight,
+illustrative limits. A savings number: we're not quoting a cost reduction
+today."
+
+Ask chat: "Which should your harness control, and which can the model choose:
+tools, working memory, stopping conditions, or all three?"
+
+9:00-12:00 of the block. Show Program.cs and the README in the browser.
+Direct ChatClientAgent; sample-defined FileChatHistoryProvider and
+UsageMeterChatClient (DelegatingChatClient registered with .UseUsageMeter),
+plus existing shell/framework APIs (DockerShellExecutor in
+Microsoft.Agents.AI.Tools.Shell, running mcr.microsoft.com/dotnet/sdk:11.0
+with --network none). New merged source, not another released SDK version.
+Don't attribute the .NET snapshot-revert behavior to the Python sample.
+
+Evidence limits from the brief (moved from the cut "do not prove" slide):
+- The blog says 49% lower cost; the revised paper abstract says 45%. Use
+  neither until the experiment/version scope is resolved.
+- The blog's five-run bug-fix example is an anecdote, not a controlled
+  cross-model benchmark.
+- The .NET README's small author-run evaluation (40 trials, 4 tasks, 3 setups)
+  reports 0 transcript edits in all 12 Freehand trials (6-15 turns), so it
+  does not show that editable history caused those cost results.
+- Meter dollars are list-price estimates with illustrative pricing.
+- The paper, the Python anecdote, and the .NET ledger evaluation are
+  different evidence sets. Do not combine them.
+- The synthetic scenario (buggy ledger, 150,000-row export) is the authors'.
+  Label any printed output "the author's example".
+
+Run it on your machine (moved from a cut setup slide; also in the runbook):
+- Sample: Python harness/freehand_harness.py · .NET Harness/Harness_Step06_Freehand
+- Host: Python in WSL with Docker · .NET on Windows with Docker Desktop, Linux containers
+- Runtime: Python 3.11+ with uv run · .NET 11 SDK + .NET 10 runtime with dotnet run
+- Settings: FOUNDRY_PROJECT_ENDPOINT · FOUNDRY_MODEL · az login
+- Prices: Python DEFAULT_COSTS_PER_MILLION · .NET ModelPricing.Default
+Python requires POSIX UID/GID support: on Windows, run in WSL with Docker.
+.NET documents the .NET 11 SDK (repo global.json), the .NET 10 runtime for the
+net10.0 host, and Linux containers including Docker Desktop on Windows.
+Both use az login (Python: AzureCliCredential; .NET: DefaultAzureCredential).
+
+TODO (prep): resolve Python package guidance first. The Agent Framework
+repository advisory still says to pin agent-framework==1.26.0 until further
+guidance, while python-1.27.0 contains this sample. Reconcile before
+recommending a Python install on air.
+https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/
+TODO (prep): set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL, and pricing
+constants per the runbook.
+TODO (live result): the acceptance-check slide after this one is hidden until
+a rehearsal run fills its three values.
+
+Sources:
+https://github.com/microsoft/agent-framework/blob/334885d2aa6cd94f3ab546df1edcd072417a5908/dotnet/samples/02-agents/Harness/Harness_Step06_Freehand/Program.cs
+https://github.com/microsoft/agent-framework/blob/334885d2aa6cd94f3ab546df1edcd072417a5908/dotnet/samples/02-agents/Harness/Harness_Step06_Freehand/README.md
+
+Reference code, moved from screen (Program.cs at commit 334885d; ChatOptions
+condensed to one line with a target-typed new()):
 
 ```csharp
 IChatClient meteredChatClient = projectClient
@@ -582,56 +630,10 @@ ChatClientAgent agent = meteredChatClient.AsAIAgent(new ChatClientAgentOptions
     ChatOptions = new() { Instructions = BuildFreehandPrompt(), Tools = [bashTool] },
 });
 ```
-
-<p class="caption">The .NET history provider reverts invalid edits to the last valid snapshot.</p>
-
-<!--
-9:00-12:00 of the block. From Program.cs at commit 334885d; ChatOptions is
-condensed to one line with a target-typed new(). Direct ChatClientAgent; sample-defined
-FileChatHistoryProvider and UsageMeterChatClient (DelegatingChatClient
-registered with .UseUsageMeter), plus existing shell/framework APIs
-(DockerShellExecutor in Microsoft.Agents.AI.Tools.Shell, running
-mcr.microsoft.com/dotnet/sdk:11.0 with --network none).
-
-New merged source, not another released SDK version. Don't attribute the
-.NET snapshot-revert behavior to the Python sample.
-
-Sources:
-https://github.com/microsoft/agent-framework/blob/334885d2aa6cd94f3ab546df1edcd072417a5908/dotnet/samples/02-agents/Harness/Harness_Step06_Freehand/Program.cs
-https://github.com/microsoft/agent-framework/blob/334885d2aa6cd94f3ab546df1edcd072417a5908/dotnet/samples/02-agents/Harness/Harness_Step06_Freehand/README.md
 -->
 
 ---
-
-# Run it on your machine.
-
-<table class="ledger">
-<thead><tr><th></th><th>Python</th><th>.NET</th></tr></thead>
-<tbody>
-<tr><th>Sample</th><td><code>harness/freehand_harness.py</code></td><td><code>Harness/Harness_Step06_Freehand</code></td></tr>
-<tr><th>Host</th><td>WSL with Docker</td><td>Windows with Docker Desktop, Linux containers</td></tr>
-<tr><th>Runtime</th><td>Python 3.11+ · <code>uv run</code></td><td>.NET 11 SDK + .NET 10 runtime · <code>dotnet run</code></td></tr>
-<tr><th>Settings</th><td colspan="2"><code>FOUNDRY_PROJECT_ENDPOINT</code> · <code>FOUNDRY_MODEL</code> · <code>az login</code></td></tr>
-<tr><th>Prices</th><td><code>DEFAULT_COSTS_PER_MILLION</code></td><td><code>ModelPricing.Default</code></td></tr>
-</tbody>
-</table>
-
-<!--
-Python requires POSIX UID/GID support: on Windows, run in WSL with Docker.
-.NET documents the .NET 11 SDK (repo global.json), the .NET 10 runtime for the
-net10.0 host, and Linux containers including Docker Desktop on Windows.
-Both use az login (Python: AzureCliCredential; .NET: DefaultAzureCredential).
-
-TODO (prep): resolve Python package guidance first. The Agent Framework
-repository advisory still says to pin agent-framework==1.26.0 until further
-guidance, while python-1.27.0 contains this sample. Reconcile before
-recommending a Python install on air.
-https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/
-
-TODO (prep): set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL, and pricing
-constants per the runbook.
--->
-
+hide: true
 ---
 
 # Our acceptance check.
@@ -642,13 +644,18 @@ constants per the runbook.
 <li><strong>What did it cost?</strong><span class="tbd">list-price estimate</span></li>
 </ul>
 
-<p class="caption mt-4">The .NET authors saw zero transcript edits in all 12 of their Freehand trials.</p>
+<p class="caption mt-4">Our rehearsal run.</p>
 
 <!--
+HIDDEN BY DEFAULT. Show this slide only with real rehearsal results.
+
+SAY (moved from screen): "The .NET authors saw zero transcript edits in all 12
+of their Freehand trials."
+
 TODO (live result): fill all three from our own rehearsal run, with model,
-date, and pricing constants recorded in the runbook. If no rehearsal run
-exists, replace the values with "not run" and say so. Never present the
-authors' sample output as our run.
+date, and pricing constants recorded in the runbook, then change this slide's
+frontmatter to hide: false. If no rehearsal run exists, keep it hidden. Never
+present the authors' sample output as our run.
 
 Python: count edits by diffing transcript.jsonl against the message log, or
 by inspecting the bash commands that touch it. .NET prints
@@ -663,49 +670,57 @@ model choose: tools, working memory, stopping conditions, or all three?"
 -->
 
 ---
-
-# What the samples do not prove.
-
-<div class="triple">
-<div class="rule"><h2>A new API</h2><p>They compose existing Agent Framework components.</p></div>
-<div class="rule"><h2>A production sandbox</h2><p>Both are educational samples with tight, illustrative limits.</p></div>
-<div class="rule"><h2>A savings number</h2><p>We're not quoting a cost reduction today.</p></div>
-</div>
-
-<!--
-Evidence limits from the brief:
-- The blog says 49% lower cost; the revised paper abstract says 45%. Use
-  neither until the experiment/version scope is resolved.
-- The blog's five-run bug-fix example is an anecdote, not a controlled
-  cross-model benchmark.
-- The .NET README's 12 Freehand trials had zero transcript edits.
-- Meter dollars are list-price estimates with illustrative pricing.
-- The paper, the Python anecdote, and the .NET ledger evaluation are
-  different evidence sets. Do not combine them.
-- The synthetic scenario (buggy ledger, 150,000-row export) is the authors'.
-  Label any printed output "the author's example".
--->
-
----
 class: chapter
 ---
 
 <div class="display">SDK and<br>sample desk.</div>
-<p class="lede">Published packages. Merged samples.<br>Preview qualifiers stay attached.</p>
+<p class="lede">AI Projects: Python &amp; JS 2.12.0 · Java 2.11.0</p>
+<p class="caption">Stable packages. Feature stages vary.</p>
 
 <!--
+SAY: "We've shipped AI Projects 2.12.0 for Python and JavaScript, and
+Projects and Agents 2.11.0 for Java. Skills management has moved out of the
+beta SDK surface. Attaching skills to agents still has a preview opt-in."
+
+SAY (moved from screen): "Published packages, merged samples. Preview
+qualifiers stay attached. These are stable packages, and feature stages vary
+inside each one."
+
 08:33-08:45 (12 min). Brief allocation: 5 min AI Projects 2.12.0 and its
 GA/preview split; 3 min Agent Framework package migrations and release ledger;
 4 min snapshot hooks vs updated Routines sample, plus Foundry Local sample.
+
+This week's releases, moved from a cut table slide (package · version · on the
+registry, PT):
+- Python azure-ai-projects · 2.12.0 · Dec 10
+- JavaScript @azure/ai-projects · 2.12.0 · Dec 10
+- Java com.azure:azure-ai-projects · 2.11.0 · Dec 11
+- Java com.azure:azure-ai-agents · 2.11.0 · Dec 11
+
+Registry evidence, separate from changelog dates:
+- PyPI azure-ai-projects 2.12.0: first upload Dec 10 13:41:43 PT
+  (21:41:43 UTC). Tagged changelog header says Dec 11.
+- npm @azure/ai-projects 2.12.0: Dec 10 15:57:14 PT (23:57:14 UTC), latest.
+- Maven Central azure-ai-projects and azure-ai-agents 2.11.0: artifact
+  Last-Modified Dec 11 11:36:16 PT (19:36:16 UTC). Metadata, not an
+  announcement.
+
+A stable package version does not make every endpoint, region, agent
+attachment, or preview model in its schema generally available.
+Do not include the JS realtime startup-close fix (Azure/azure-sdk-for-js#41072,
+merged after npm publication) as shipped in 2.12.0.
+.NET Azure.AI.Projects: no new release in the window (3.0.0 latest).
 
 TODO (prep): this draft covers AI Projects and the two foundry-samples items
 only. Decide whether to add the Agent Framework migration ledger (Python
 1.27.0 / .NET 1.29.0, Foundry 2.0.0, A2A 1.29.0-rc1) and the .NET Foundry
 Local sample (microsoft/agent-framework#10644) from the brief.
 
-Spoken: "We've shipped AI Projects 2.12.0 for Python and JavaScript, and
-Projects and Agents 2.11.0 for Java. Skills management has moved out of the
-beta SDK surface. Attaching skills to agents still has a preview opt-in."
+Sources:
+https://pypi.org/project/azure-ai-projects/2.12.0/
+https://registry.npmjs.org/@azure%2fai-projects/2.12.0
+https://repo1.maven.org/maven2/com/azure/azure-ai-projects/2.11.0/azure-ai-projects-2.11.0.pom
+https://repo1.maven.org/maven2/com/azure/azure-ai-agents/2.11.0/azure-ai-agents-2.11.0.pom
 -->
 
 ---
@@ -730,6 +745,10 @@ project_client.skills.create(name=skill_name, inline_content=content)
 <p class="caption">Attaching skills to agents still requires the preview opt-in.</p>
 
 <!--
+SAY: "We've moved skills management to the GA SDK surface in this week's
+Python, JavaScript and Java releases. Agent attachment is still
+preview-gated."
+
 Python 2.12.0 changelog: "Skills are generally available through `.skills`."
 Breaking change in beta methods: "Moved `.beta.skills` to `.skills`, and
 renamed `BetaSkillsOperations` to `SkillsOperations`." Skills samples, and
@@ -755,54 +774,21 @@ https://github.com/Azure/azure-sdk-for-java/blob/54e8637980f647ebcd9b3d7700e7554
 
 ---
 
-# This week's releases.
-
-<table class="ledger">
-<thead><tr><th>Package</th><th>Version</th><th>On the registry (PT)</th></tr></thead>
-<tbody>
-<tr><td>Python <code>azure-ai-projects</code></td><td>2.12.0</td><td>Dec 10</td></tr>
-<tr><td>JavaScript <code>@azure/ai-projects</code></td><td>2.12.0</td><td>Dec 10</td></tr>
-<tr><td>Java <code>com.azure:azure-ai-projects</code></td><td>2.11.0</td><td>Dec 11</td></tr>
-<tr><td>Java <code>com.azure:azure-ai-agents</code></td><td>2.11.0</td><td>Dec 11</td></tr>
-</tbody>
-</table>
-
-<p class="caption">Stable packages. Feature stages vary inside each one.</p>
-
-<!--
-Registry evidence, separate from changelog dates:
-- PyPI azure-ai-projects 2.12.0: first upload Dec 10 13:41:43 PT
-  (21:41:43 UTC). Tagged changelog header says Dec 11.
-- npm @azure/ai-projects 2.12.0: Dec 10 15:57:14 PT (23:57:14 UTC), latest.
-- Maven Central azure-ai-projects and azure-ai-agents 2.11.0: artifact
-  Last-Modified Dec 11 11:36:16 PT (19:36:16 UTC). Metadata, not an
-  announcement.
-
-A stable package version does not make every endpoint, region, agent
-attachment, or preview model in its schema generally available.
-Do not include the JS realtime startup-close fix (Azure/azure-sdk-for-js#41072,
-merged after npm publication) as shipped in 2.12.0.
-.NET Azure.AI.Projects: no new release in the window (3.0.0 latest).
-
-Sources:
-https://pypi.org/project/azure-ai-projects/2.12.0/
-https://registry.npmjs.org/@azure%2fai-projects/2.12.0
-https://repo1.maven.org/maven2/com/azure/azure-ai-projects/2.11.0/azure-ai-projects-2.11.0.pom
-https://repo1.maven.org/maven2/com/azure/azure-ai-agents/2.11.0/azure-ai-agents-2.11.0.pom
--->
-
----
-
 # New, and in preview.
 
 <div class="split">
-<div class="rule"><span class="badge">Preview</span><h2>Connection authorization</h2><p>Python and JavaScript can get, grant, and revoke a user's authorization for an agent's OAuth connection.</p><p class="caption">Requires a user token issued for the agent's Blueprint.</p></div>
-<div class="rule"><span class="badge">Preview</span><h2>Egress credential rules</h2><p>Hosted agents can attach credentials to outbound requests by rule.</p><p class="caption"><code>mask</code> keeps credentials out of sandbox code. <code>real</code> passes the token.</p></div>
+<div class="rule"><span class="badge">Preview</span><h2>Connection authorization</h2><p>Python and JS: manage a user's OAuth grant.</p></div>
+<div class="rule"><span class="badge">Preview</span><h2>Egress credential rules</h2><p>Credentials for hosted-agent outbound requests.</p></div>
 </div>
 
-<p class="caption mt-4">A stable package can contain preview features.</p>
-
 <!--
+SAY (moved from screen): "In Python and JavaScript, you can now get, grant,
+and revoke a user's authorization for an agent's OAuth connection. It requires
+a user token issued for the agent's Blueprint. And hosted agents can attach
+credentials to outbound requests by rule. Mask keeps credentials out of sandbox
+code; real passes the token. Both are in preview. A stable package can contain
+preview features."
+
 Python 2.12.0: preview .agents.get_authorization(), .grant_authorization(),
 .revoke_authorization(); sends Foundry-Features:
 ConnectionAuthorizations=V1Preview; "the service accepts only a user token
@@ -820,20 +806,26 @@ TODO (prep): confirm Learn docs for both features before air; cite them here.
 
 ---
 
-# New and updated samples.
+# From foundry-samples.
 
 <div class="split">
-<div class="rule"><span class="badge">New sample</span><h2>Memory-snapshot hooks</h2><p>Release and rebuild app-owned clients around a startup memory snapshot.</p><p class="caption">Snapshots are in preview. The sample defaults to the cold-start path. foundry-samples #1226</p></div>
-<div class="rule"><span class="badge">Updated sample</span><h2>Routines Autopilot</h2><p>Adds Teams group chats and channel threads, with @mention routing.</p><p class="caption">Uses the preview Routines API. foundry-samples #1234</p></div>
+<div class="rule"><span class="badge">New sample · preview feature</span><h2>Memory-snapshot hooks</h2><p>Rebuild app clients around snapshots.</p></div>
+<div class="rule"><span class="badge">Updated sample · preview API</span><h2>Routines Autopilot</h2><p>Adds group chats and channel threads.</p></div>
 </div>
 
 <!--
-Spoken: "We've added a sample showing how to release and rebuild
+SAY: "We've added a sample showing how to release and rebuild
 application-owned state around a startup memory snapshot. The snapshot
 feature is in preview, and the sample doesn't enable it by default."
 "We've updated the existing Routines Autopilot sample for Teams group chats
 and channel threads. It uses the preview Routines API; we're showing source,
 not connecting to work data."
+
+Moved from screen: "Release and rebuild app-owned clients around a startup
+memory snapshot. Snapshots are in preview. The sample defaults to the
+cold-start path. foundry-samples #1226." "Adds Teams group chats and channel
+threads, with @mention routing. Uses the preview Routines API.
+foundry-samples #1234." The old heading was "New and updated samples."
 
 #1226: new Python Responses sample, merged Dec 7 02:45:52 PT, after the Dec 7
 brief cutoff but before that show. Covers application-owned resources, not
@@ -859,6 +851,9 @@ class: chapter
 <p class="lede">Bring your results and questions to aka.ms/foundryhandoff.</p>
 
 <!--
+SAY: "Choose one task, define a passing result, and measure the full cost.
+Bring that result and your questions to aka.ms/foundryhandoff."
+
 08:58-09:00 close. The 08:45-08:58 Q&A segments (retention versus network
 isolation, live Q&A) are not drafted in this deck; see the editorial brief.
 

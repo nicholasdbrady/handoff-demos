@@ -3,11 +3,24 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig, searchForWorkspaceRoot, type Plugin } from 'vite'
 
 // Slidev can import one snippet file into a code block, but {monaco-diff}
-// needs its two sides inline. Fail fast if that inline copy drifts from the
-// checked files in snippets/.
+// needs its two sides inline. The slide shows a focused excerpt; fail fast if
+// any shown line drifts from the checked files in snippets/ (same lines, same
+// order, indentation ignored).
 function skillsDiffGuard(): Plugin {
   const read = (file: string) =>
     readFileSync(new URL(file, import.meta.url), 'utf8').replace(/\r\n/g, '\n').trimEnd()
+  const isExcerpt = (shown: string, file: string) => {
+    const want = shown.split('\n').map(l => l.trim()).filter(Boolean)
+    const have = file.split('\n').map(l => l.trim())
+    let at = 0
+    for (const line of want) {
+      at = have.indexOf(line, at)
+      if (at < 0)
+        return false
+      at++
+    }
+    return want.length > 0
+  }
   return {
     name: 'handoff:skills-diff-guard',
     buildStart() {
@@ -17,8 +30,8 @@ function skillsDiffGuard(): Plugin {
       const [before = '', after = ''] = block[1].split(/^~~~\n/m)
       const sides: Array<[string, string]> = [['skills_beta.py', before], ['skills.py', after]]
       for (const [file, shown] of sides) {
-        if (shown.trimEnd() !== read(`./snippets/${file}`))
-          this.error(`slides.md: the Skills diff no longer matches snippets/${file}. Copy the file into the block.`)
+        if (!isExcerpt(shown, read(`./snippets/${file}`)))
+          this.error(`slides.md: the Skills diff shows a line that is not in snippets/${file}, in order.`)
       }
     },
   }

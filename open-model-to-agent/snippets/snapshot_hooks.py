@@ -22,6 +22,12 @@ def open_clients() -> None:
     clients[:] = [credential, project, project.get_openai_client()]
 
 
+def close_clients() -> None:
+    for client in reversed(clients):
+        client.close()
+    clients.clear()
+
+
 app = ResponsesAgentServerHost()
 
 
@@ -35,14 +41,11 @@ async def handler(
 
 # region hooks
 @app.before_snapshot_handler
-async def before_snapshot() -> None:
-    for client in reversed(clients):
-        client.close()
-    clients.clear()
-
+async def before_snapshot():
+    close_clients()
 
 @app.after_restore_handler
-async def after_restore(context: AgentSessionContext) -> None:
+async def after_restore(context: AgentSessionContext):
     open_clients()
 # endregion hooks
 

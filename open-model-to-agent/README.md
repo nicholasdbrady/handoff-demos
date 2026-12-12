@@ -4,11 +4,13 @@
 A 20-slide deck, plus two hidden slides, with three demo segments: Hugging
 Face's hf-azure on Microsoft Foundry, Freehand in Microsoft Agent Framework, and
 this week's SDK and sample updates. The SDK desk reads like release notes: each
-item shows a status badge, a scenario, a benefit, runnable code from
-`snippets\`, and a diagram.
+item shows a status badge, a scenario, a benefit, the focused lines of a
+runnable file in `snippets\`, and, on the next click, a diagram.
 
-Slides carry one idea each, with 25 words or fewer on non-code slides. Spoken
-lines (`SAY:`), caveats, TODOs, and dated sources are in the presenter notes.
+The deck follows the Broadcast frame rules in the repository's `DESIGN.md`:
+one assertion headline per slide, text and code at 33 canvas px (36px at 1080p
+in the Side-by-side scene), and 6–10 code lines. Notes run `SAY:`, `DEMO:`,
+`FALLBACK:`, `SCENE:`, then caveats, TODOs, and dated sources.
 
 No demo has been rehearsed, no Azure resource provisioned, and no recording
 made. Every live value on a slide is a labeled placeholder. Presenter notes mark
@@ -39,13 +41,17 @@ Azure sign-in, or adapter.
 
 The 08:45–08:58 audience-question and Q&A segments are not in this deck.
 
+Slides 1–3, 7, 8, 13, 14, and 20 also clear the Standout scene's ticker band
+and provisional facecam box. The others carry `SCENE: Side-by-side` in their
+notes.
+
 Two slides use `hide: true` and do not appear in the presentation or presenter
 view until you change them to `hide: false`:
 
-- **Optional: put a coding agent on it** (after slide 6). Show it only if
+- **You can put a coding agent on it.** (after slide 6). Show it only if
   rehearsal confirms a tool-calling model works with the chosen harness.
-- **Our acceptance check** (after slide 13). Show it only with values from a
-  real rehearsal run.
+- **Our rehearsal answers three questions.** (after slide 13). Show it only
+  with values from a real rehearsal run.
 
 Slide numbers after a hidden slide increase by one when you show it.
 
@@ -206,10 +212,11 @@ nothing is installed into the repository:
 
 - [ ] Record each result (pass or the exact error) in the slide's notes, and
       remove that slide's `TODO (work laptop)` line only after a real run.
-- [ ] Slide 15's Monaco diff is an inline copy of `skills_beta.py` and
-      `skills.py`. If you edit either file, copy it into the diff in
-      `slides.md`; `npm run dev` and `npm run build` stop with an error until
-      the copies match.
+- [ ] Slide 15's Monaco diff shows an excerpt of `skills_beta.py` and
+      `skills.py` (the version pin and the `create` call). If you edit those
+      lines in either file, edit the diff in `slides.md` too; `npm run dev`
+      and `npm run build` stop with an error while a shown line is missing
+      from its file.
 - [ ] `snippets\egress_rules.py` omits the `enableVnextExperience` metadata that
       the 2.12.0 from-image sample passes. Check whether the service needs it.
 
@@ -235,12 +242,15 @@ npm run typecheck
 npm run build
 ```
 
-The deck has one layout (`layouts\release-note.vue`), Monaco and Mermaid setup
-files in `setup\`, and runnable snippets in `snippets\`. It has no automated
-tests. `vite.config.ts` adds one local plugin that fails dev and build start if
-slide 15's inline diff drifts from the snippet files. Slidev 53 logs a known
-Twoslash/FloatingVue `Popper` error in development; other console errors are
-failures.
+The deck has one layout (`layouts\release-note.vue`), Monaco, Mermaid, and
+Shiki setup files in `setup\`, and runnable snippets in `snippets\`. It has no
+automated tests. `vite.config.ts` adds one local plugin that fails dev and build
+start if slide 15's inline diff shows a line that is not in the snippet files.
+Slidev 53 logs a known Twoslash/FloatingVue `Popper` error in development; other
+console errors are failures.
+
+If Monaco on slide 15 shows the wrong colours after you add or change a file in
+`setup\`, your browser has cached an old module: hard-reload the page (Ctrl+F5).
 
 ## Sources
 

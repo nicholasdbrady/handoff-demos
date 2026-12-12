@@ -7,7 +7,6 @@ from microsoft_agents.activity import (
 )
 
 
-# region route
 def mentions_agent(activity: Activity) -> bool:
     me = activity.recipient
     return me is not None and any(
@@ -16,8 +15,9 @@ def mentions_agent(activity: Activity) -> bool:
     )
 
 
+# region route
 def routes_to_routines(activity: Activity) -> bool:
-    if activity.type != "message" or not activity.conversation:
+    if activity.type != "message":
         return False
     kind = activity.conversation.conversation_type
     if kind == "personal":

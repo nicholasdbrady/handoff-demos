@@ -92,6 +92,16 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.3
+  broadcast-body:
+    fontFamily: "IBM Plex Sans, Segoe UI, sans-serif"
+    fontSize: "33px"
+    fontWeight: 400
+    lineHeight: 1.3
+  broadcast-code:
+    fontFamily: "IBM Plex Mono, Cascadia Code, monospace"
+    fontSize: "33px"
+    fontWeight: 400
+    lineHeight: 1.33
 rounded:
   control: "8px"
   panel: "12px"
@@ -182,11 +192,12 @@ Self-hosted IBM Plex Sans variable 5.3.0 (weights 100–700) carries clear, comp
 - **Code** (400, 20px, 1.48): Shared code blocks; inline `p.accent code` is also 20px. Compact API identifiers use 17px.
 - **Comparison emphasis** (700, 26px, 1.45): First-row model comparison values.
 - **Label** (400, 16px, 1.3): Monospaced shared status and interface labels; code and measurements use tabular numerals where present. Explicitly compact metadata may remain 13–14px where the live demo requires it.
+- **Broadcast body and code** (400, 33px; 1.3 and 1.33): The floor for every must-read word on a slide that airs, including labels, badges, focused code, and diagram labels. See Broadcast frame.
 
 Live-demo content intentionally uses a separate, denser fit scale. Decisions demo body text is 18px, with run status and generic microcopy at 16px; its compact catalog and image-demo microcopy reaches 12–13px, with small run metadata around 10–12px and code/output around 13–15px. The harness demo body and action labels/buttons are 17px and 16px respectively; harness metadata remains 13px. These are demo-specific fit constraints, not the briefing's general reading-size baseline. Decisions controls use 10×15px padding; harness controls use 8×13px. Headline and display weights do not exceed 700.
 
 ### Named Rules
-**The Reading Scale Rule.** Keep the 24px/1.45 workbench body as the briefing baseline; keep deck-specific live-demo density and sub-16px text identified as fit debt, not as a new baseline.
+**The Reading Scale Rule.** Keep the 24px/1.45 workbench body as the briefing baseline; keep deck-specific live-demo density and sub-16px text identified as fit debt, not as a new baseline. A slide that airs meets the broadcast floor instead.
 
 ## Layout
 
@@ -196,6 +207,25 @@ Slides use a 16:9 canvas. The standard workbench layout has 54px vertical and 68
 **The Two-Screen Rule.** Check light and dark workbench slides at 1920×1080 and 1280×720; keep content inside the canvas without overflow.
 
 **The Workbench and Stage Rule.** Use workbench surfaces for explanations and demos; stage slides keep the same navy ground in either theme, with an 8px indigo top band.
+
+### Broadcast frame
+
+Slides that air are visual aids for the voice: the audience listens, not reads. Demo slides are reference objects; only the part under discussion is in focus, and execution happens in the real terminal or editor. The OBS frames below were measured read-only on 12 December 2026 from the 1920×1080 output. Every deck uses a 1280px canvas, so 1 canvas px is 1.10 output px in Side-by-side (1404/1280) and 1.50 in Standout (1920/1280). A slide meant for both scenes meets the larger canvas value.
+
+| Floor | 1080p output | Side-by-side canvas | Standout canvas |
+| --- | --- | --- | --- |
+| Must-read text, labels, focused code | ≥ 36px (18 pt) | ≥ 33px | ≥ 24px |
+| Closing URL | ≥ 54px | ≥ 49px | ≥ 36px |
+| Safe area, each side | 5% | 64 × 36px | 64 × 36px |
+
+- **Side-by-side:** the slide fills 1404×790 at (24, 145); the camera column sits to its right and the ticker below. No overlay covers the slide.
+- **Standout:** the slide fills the frame. Keep must-read content out of the ticker band (output y 973–1035; canvas y ≥ 649) and the facecam cutout box (output x 0–1088, y 468–1080; canvas x ≤ 725 and y ≥ 312). The cutout box is provisional: the silhouette inside it has not been measured with the camera on.
+- **Code:** 6–10 visible lines (cap 12) and ≤ 56 columns at 33px. IBM Plex Mono advances 0.6em (19.8px), and a code panel with 20px side padding holds 56 columns inside the safe area. Keep the runnable file in the deck's `snippets/` and show only the call lines.
+- **Diagrams:** ≤ 5 nodes, with labels at the text floor.
+- **Contrast:** text ≥ 4.5:1 and meaningful graphics ≥ 3:1 in light and dark. Non-focal code lines dimmed by a click highlight are the only exception.
+- **SCENE cue:** every slide's notes carry `SCENE: Standout or Side-by-side`, or `SCENE: Side-by-side` when the slide cannot clear the Standout keep-outs. Code slides usually cannot.
+
+**The Broadcast Floor Rule.** One full-sentence assertion headline per slide, two lines or fewer, in present tense; key terms instead of sentences, no bullets; text and focused code at the broadcast floor. Headlines balance their lines; transitions last 0.3 s or less and never move text; slides carry no numbers, footers, or logos. Notes run `SAY:`, `DEMO:`, `FALLBACK:`, `SCENE:`, then caveats and sources.
 
 ## Elevation & Depth
 

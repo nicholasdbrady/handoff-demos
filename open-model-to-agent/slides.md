@@ -22,11 +22,11 @@ record: false
 download: false
 mcp: false
 selectable: true
+layout: default
 ---
 
-<div class="display">From open model<br>to working agent.</div>
-<p class="lede">Hugging Face's hf-azure. Freehand in Agent Framework.<br>This week's SDKs.</p>
-<p class="caption">The Handoff · December 14, 2026</p>
+<div class="display">Today, an open model<br>becomes a working agent.</div>
+<p class="lede">hf-azure · Freehand · This week's SDKs</p>
 
 <!--
 SAY (cold open, from the Dec 14 editorial brief):
@@ -42,6 +42,13 @@ generally available SDK surface from a preview feature."
 
 Ask chat: "Are you building in Python, .NET, JavaScript, or Java?"
 
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "From open model to working
+agent.", the lede "Hugging Face's hf-azure. Freehand in Agent Framework. This
+week's SDKs." and the caption "The Handoff · December 14, 2026". The lower half
+stays empty for the Standout facecam.
+
 08:00-08:03 (3 min). Show: Monday, December 14, 2026, 8:00-9:00 AM PT.
 Full names, moved from screen: Hugging Face's hf-azure on Microsoft Foundry;
 Freehand in Microsoft Agent Framework.
@@ -55,9 +62,8 @@ DRAFT STATUS: no demo rehearsed, no endpoint provisioned, no recording made.
 class: chapter
 ---
 
-<div class="display">Open model<br>to Foundry.</div>
+<div class="display">Hugging Face's hf-azure<br>deploys to Foundry.</div>
 <p class="lede">Choose. Deploy. Call. Delete.</p>
-<p class="caption">hf-azure: an open-source CLI extension by Hugging Face.</p>
 
 <!--
 SAY: "hf-azure is an open-source extension for the Hugging Face CLI, built by
@@ -68,6 +74,14 @@ choices. The model endpoint is where the model runs; hf-azure deploys it to
 Foundry Managed Compute. The harness is what gives the model tools, files, and
 a session. Agent hosting is where the agent process runs. This demo covers the
 first choice."
+
+FALLBACK: Hard rule: at 08:08, switch to the prepared endpoint or the static
+walkthrough. No live provisioning wait. Hard out 08:21.
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Open model to Foundry." and
+the caption "hf-azure: an open-source CLI extension by Hugging Face."
 
 08:03-08:21 (18 min). Lead demo. Nick promised this demo publicly on Dec 9,
 after the Dec 8 Microsoft Developer spotlight.
@@ -88,9 +102,6 @@ launch. Do not call this a new December 8 product launch.
 Attribute the extension and its deployment templates to Hugging Face.
 No new GA transition is claimed.
 
-Hard rule: at 08:08, switch to the prepared endpoint or the static walkthrough.
-No live provisioning wait. Hard out 08:21.
-
 Sources:
 https://huggingface.co/blog/alvarobartt/hf-azure-cli (Dec 2, 2026)
 https://github.com/huggingface/hf-azure
@@ -101,21 +112,29 @@ https://pypi.org/pypi/hf-azure/json
 class: code-slide
 ---
 
-# Install, then sign in off-screen.
+# You install hf-azure, then sign in off-screen.
 
 ```bash
 hf extensions install huggingface/hf-azure
-export HF_HUB_DISABLE_TELEMETRY=1   # opt out of anonymous usage events
-
-az login                            # off-screen
-# AZURE_SUBSCRIPTION_ID and FOUNDRY_ACCOUNT_NAME: set off-screen
 ```
 
-<p class="caption">Or <code>uv tool install hf-azure</code>, then run <code>hf-azure</code>.</p>
+<p class="lede">Telemetry off: <code>HF_HUB_DISABLE_TELEMETRY=1</code></p>
 
 <!--
 SAY: "You can also install it from PyPI with uv tool install hf-azure, and run
 hf-azure instead of hf azure."
+
+DEMO: in the real terminal, run the install, then set
+$env:HF_HUB_DISABLE_TELEMETRY = "1". Run az login and set
+AZURE_SUBSCRIPTION_ID and FOUNDRY_ACCOUNT_NAME off-screen.
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass), the old code block:
+`export HF_HUB_DISABLE_TELEMETRY=1   # opt out of anonymous usage events`
+`az login                            # off-screen`
+`# AZURE_SUBSCRIPTION_ID and FOUNDRY_ACCOUNT_NAME: set off-screen`
+and the caption "Or `uv tool install hf-azure`, then run `hf-azure`."
 
 The hf-azure README: run az login and set AZURE_SUBSCRIPTION_ID and
 FOUNDRY_ACCOUNT_NAME. Keep sign-in, subscription IDs, tenant IDs, keys, and
@@ -135,16 +154,16 @@ Source: https://github.com/huggingface/hf-azure#installation
 class: code-slide
 ---
 
-# Compare templates before you spend.
+# You compare templates before you spend.
 
 ```bash
-hf azure microsoft-foundry models list --search "gemma 4"
-hf azure microsoft-foundry models google/gemma-4-26B-A4B-it deployment-templates
-hf azure microsoft-foundry quota
-hf azure microsoft-foundry capacity
+hf azure microsoft-foundry models \
+  google/gemma-4-26B-A4B-it \
+  deployment-templates
 ```
 
-<p class="caption">Hugging Face's Foundry collection. Quota, region, and model terms apply.</p>
+<p class="lede">GPU · context length · estimated $/hour</p>
+<p class="caption">Quota, region, and model terms apply.</p>
 
 <!--
 SAY: "Hugging Face's extension shows the supported templates, context length,
@@ -156,6 +175,22 @@ serving engine in each template. And you get an hourly price estimate before
 you deploy. These are models in Hugging Face's collection on Foundry, not every
 Hub model. Check quota and capacity first. Quota, region, subscription, and
 model terms still apply."
+
+DEMO: in the real terminal, run in order:
+`hf azure microsoft-foundry models list --search "gemma 4"`
+`hf azure microsoft-foundry models google/gemma-4-26B-A4B-it deployment-templates`
+`hf azure microsoft-foundry quota`
+`hf azure microsoft-foundry capacity`
+Run quota and capacity off-screen if their output shows subscription or tenant
+identifiers.
+
+FALLBACK: if the chooser is unavailable, use the authors' static example and
+say so.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the models list, quota, and capacity
+commands above, and "Hugging Face's Foundry collection." from the caption.
 
 Today's pick, moved from screen (a table of placeholders, all "from
 rehearsal"): Model · Template · Accelerator · Context · Est. $/hour · Region.
@@ -195,13 +230,15 @@ Source: https://huggingface.co/blog/alvarobartt/hf-azure-cli (Dec 2, 2026)
 class: code-slide
 ---
 
-# Deploy. Then wait about 20 minutes.
+# A deployment takes about 20 minutes.
 
 ```bash
-hf azure microsoft-foundry deploy google/gemma-4-26B-A4B-it --name my-gemma-4
+hf azure microsoft-foundry deploy \
+  google/gemma-4-26B-A4B-it \
+  --name my-gemma-4
 ```
 
-<p class="lede mt-4">Bills until you delete it.</p>
+<p class="lede">Bills until you delete it.</p>
 
 <!--
 SAY: "On air, I'm using a deployment we prepared earlier, plus a short
@@ -210,6 +247,16 @@ provisioning recording."
 SAY (moved from screen): "Deploy is one command and one deployment name. Then
 it takes about 20 minutes. That's the authors' estimate, and it can vary.
 Billing runs until you delete the deployment."
+
+DEMO: show the command; do not run it on air.
+
+FALLBACK: the sanitized provisioning recording, then the deployment prepared
+Monday morning.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Deploy. Then wait about 20
+minutes." The command now wraps at 50 characters per line.
 
 README: "Deploying takes around 20 minutes, and you can stop billing with
 `hf azure microsoft-foundry deployments delete my-gemma-4` once you're done."
@@ -227,20 +274,18 @@ my-gemma-4 with the real deployment name.
 class: code-slide
 ---
 
-# Call it with an OpenAI-compatible client.
+# You call it with an OpenAI-compatible client.
 
 ```python
 from openai import OpenAI
 
-# OPENAI_BASE_URL and OPENAI_API_KEY are set off-screen.
-client = OpenAI()
-completion = client.chat.completions.create(
+client = OpenAI()  # URL and key are set off-screen
+prompt = "Group words by their first letter in Python."
+reply = client.chat.completions.create(
     model="my-gemma-4",  # the deployment name
-    messages=[{"role": "user",
-               "content": "Write a Python function to group words by their first letter."}],
-    max_completion_tokens=1024,
+    messages=[{"role": "user", "content": prompt}],
 )
-print(completion.choices[0].message.content)
+print(reply.choices[0].message.content)
 ```
 
 <p class="caption">Chat Completions. Responses where supported.</p>
@@ -248,6 +293,19 @@ print(completion.choices[0].message.content)
 <!--
 SAY (moved from screen): "Chat Completions works. Responses works where the
 model and template support it."
+
+DEMO: run it against the prepared endpoint from the real terminal, with
+OPENAI_BASE_URL and OPENAI_API_KEY set off-screen.
+
+FALLBACK: if the call fails, show the request/response shape and say so.
+
+SCENE: Side-by-side.
+
+Fit edits (broadcast pass), moved from screen: the comment
+`# OPENAI_BASE_URL and OPENAI_API_KEY are set off-screen.`, the argument
+`max_completion_tokens=1024`, and the Hugging Face blog's full prompt "Write a
+Python function to group words by their first letter." The slide uses a
+shorter prompt with the same task, and names the result `reply`.
 
 Uses OpenAI's Python SDK as an OpenAI-compatible client (OpenAI's library).
 Prompt from the Hugging Face blog example; harmless and synthetic.
@@ -269,20 +327,29 @@ class: code-slide
 hide: true
 ---
 
-# Optional: put a coding agent on it.
+# You can put a coding agent on it.
 
 ```bash
 hf azure microsoft-foundry opencode my-gemma-4
-# Also: pi · hermes · codex
 ```
 
-<p class="caption mt-4">Use a tool-calling model and a disposable toy project.</p>
+<p class="lede">Also: pi · hermes · codex</p>
+<p class="caption">Use a tool-calling model and a disposable toy project.</p>
 
 <!--
 HIDDEN BY DEFAULT. This optional beat appears only after you set hide: false.
 
 SAY (moved from screen): "hf-azure configures the endpoint and key for Pi,
 OpenCode, Hermes Agent, or OpenAI's Codex."
+
+DEMO: launch it in a disposable synthetic project, never this repository.
+
+FALLBACK: skip the beat if behind time or if rehearsal failed.
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Optional: put a coding
+agent on it." and the code comment `# Also: pi · hermes · codex`.
 
 Optional beat; skip if behind time. The README's launchers: pi, opencode,
 hermes, codex. Codex is OpenAI's coding agent; Pi, OpenCode, and Hermes Agent
@@ -301,19 +368,28 @@ hide: false.
 class: code-slide
 ---
 
-# Delete it when you're done.
+# Only a delete stops the billing.
 
 ```bash
-hf azure microsoft-foundry deployments delete my-gemma-4 --wait
+hf azure microsoft-foundry deployments \
+  delete my-gemma-4 --wait
 ```
 
-<p class="lede mt-4">Closing the terminal is not cleanup.</p>
+<p class="lede">Closing the terminal is not cleanup.</p>
 
 <!--
 SAY: "This deployment continues to incur compute charges until it is
 deleted. Closing the terminal is not cleanup."
 
 SAY (moved from screen): "Deployments bill until you delete them."
+
+DEMO: show the command. Run it after the show, off-screen, once you have
+verified the deployment name.
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Delete it when you're
+done." The command now wraps at 50 characters per line.
 
 The --wait form is from the Hugging Face blog.
 Do not improvise destructive commands on stream. Verify the exact resource
@@ -328,9 +404,8 @@ gone with `hf azure microsoft-foundry deployments` (check list syntax with
 class: chapter
 ---
 
-<div class="display">Freehand in<br>Agent Framework.</div>
+<div class="display">Freehand samples give<br>the model three levers.</div>
 <p class="lede">A shell. Its own memory. A meter.</p>
-<p class="caption">New Python and .NET samples. Existing framework components.</p>
 
 <!--
 SAY: "We've added Freehand-inspired samples to Agent Framework. The Python
@@ -345,6 +420,12 @@ the model can read, prune, or condense transcript.jsonl. A meter: every tool
 result ends with turn, context, tokens, cost, and time. The host keeps the
 boundaries: sandbox, default timeout, output cap, context limit, and cost
 budget."
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Freehand in Agent
+Framework." and the caption "New Python and .NET samples. Existing framework
+components."
 
 08:21-08:33 (12 min). Featured block. Source walkthrough is the default:
 no install, cloud call, or Docker run on air unless rehearsed separately.
@@ -375,12 +456,11 @@ Python sample (pinned): https://github.com/microsoft/agent-framework/blob/70243a
 class: code-slide
 ---
 
-# Compose the agent.
+# History reloads before every call.
 
-```python {all|5-8|9-10}
+```python {all|4-7|8-9}
 agent = Agent(
     client=client,
-    name="Freehand",
     instructions=FREEHAND_PROMPT,
     context_providers=[
         FileHistoryProvider(workspace),
@@ -391,7 +471,7 @@ agent = Agent(
 )
 ```
 
-<p class="caption">The model edits <code>transcript.jsonl</code>. The next call sees it.</p>
+<p class="caption">The model edits <code>transcript.jsonl</code>.</p>
 
 <!--
 SAY (moved from screen): "This is a plain Agent with two context providers.
@@ -404,6 +484,14 @@ FreehandContextProvider is defined in the sample."
 History reloads before every model call. With store=False, no service-side copy
 overrides the edit. For these requests, the local file is the history. This is
 not a zero-retention guarantee."
+
+DEMO: open freehand_harness.py at commit 70243ae in the editor, lines 336-349.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Compose the agent.", the
+argument `name="Freehand",` (omitted for fit), and "The next call sees it."
+from the caption.
 
 Sample code comments, moved from screen (verbatim):
 `# Reload history for every service call so edits from the previous tool call take effect.`
@@ -428,19 +516,19 @@ Source: https://github.com/microsoft/agent-framework/blob/70243ae1fd36da432cd62a
 class: code-slide
 ---
 
-# One tool, added by a context provider.
+# A context provider adds one bash tool.
 
 ```python
 class FreehandContextProvider(ContextProvider):
-    def __init__(self, shell: DockerShellTool, meter: Meter) -> None:
+    def __init__(self, shell, meter):
         super().__init__("freehand")
         self.meter = meter
-        # The bash tool uses @tool(approval_mode="never_require").
         self.bash_tool = self._create_bash_tool(shell)
 
-    async def before_run(self, *, agent, session, context, state) -> None:
-        context.extend_tools(self.source_id, [self.bash_tool])
-        context.extend_middleware(self.source_id, self.meter)
+    async def before_run(self, *, context, **kwargs):
+        sid = self.source_id
+        context.extend_tools(sid, [self.bash_tool])
+        context.extend_middleware(sid, self.meter)
 ```
 
 <p class="caption">No per-command approval. Abbreviated.</p>
@@ -448,6 +536,17 @@ class FreehandContextProvider(ContextProvider):
 <!--
 SAY (moved from screen): "There's no per-command approval. Docker is the
 boundary. This code is abbreviated from the sample."
+
+DEMO: open freehand_harness.py at commit 70243ae in the editor, lines 250-295.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the old title "One tool, added by a
+context provider." and the code comment
+`# The bash tool uses @tool(approval_mode="never_require").`
+Fit edits: type annotations on __init__ removed; before_run takes **kwargs
+for agent, session, and state; `self.source_id` is aliased to `sid` so each
+call fits 56 columns.
 
 3:00-5:00 of the block. Abbreviated from lines 250-295; type annotations on
 before_run removed for fit. The bash tool is created with
@@ -467,25 +566,32 @@ class: code-slide
 
 ```python
 class Meter(ChatMiddleware):
-    async def process(self, context, call_next) -> None:
-        if self.cost >= BUDGET_USD:                    # $1.00 in the sample
-            context.result = ChatResponse(
-                messages=[Message(role="assistant", contents=["Budget limit reached."])])
+    async def process(self, context, call_next):
+        if self.cost >= BUDGET_USD:  # $1.00 in sample
+            ...  # reply "Budget limit reached."
             return
-        # About four characters per token: stop before a call that is too large.
-        if len(pending) // 4 > CONTEXT_LIMIT_TOKENS:   # 32,000 in the sample
-            ...                                        # "Context limit reached"
+        if len(pending) // 4 > CONTEXT_LIMIT_TOKENS:
+            ...  # reply "Context limit reached."
             return
         await call_next()
-        self.turn += 1
-        self.record_usage(context.result.usage_details or {})
+        self.record_usage(context.result.usage_details)
 ```
 
-<p class="caption">A list-price estimate, not a billing cap. Abbreviated.</p>
+<p class="caption">A list-price estimate, not a billing cap.</p>
 
 <!--
 SAY (moved from screen): "The meter is an estimate at list prices, not a
 billing cap. One request can cross it."
+
+DEMO: open freehand_harness.py at commit 70243ae in the editor, lines 161-247.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): "Abbreviated." from the caption, and the
+code lines `context.result = ChatResponse(messages=[Message(role="assistant",
+contents=["Budget limit reached."])])`, `# About four characters per token:
+stop before a call that is too large.`, `# 32,000 in the sample`,
+`self.turn += 1`, and the `or {}` fallback after `usage_details`.
 
 5:00-7:00 of the block. Abbreviated from lines 161-247: the `pending` string is
 the serialized options plus messages; usage handling is condensed.
@@ -510,11 +616,9 @@ class: code-slide
 
 ```python
 shell = DockerShellTool(
-    docker_binary=shutil.which("docker") or "docker",
     image="python:3.14-slim",
     host_workdir=workspace,
-    mount_readonly=False,  # the model must be able to edit its own transcript
-    user=container_user,  # so the container can write the mounted folder
+    mount_readonly=False,  # model edits its history
     timeout=DEFAULT_TIMEOUT_S,
     unsafe_extra_run_args=["--cpus", "2"],
     max_stdout_bytes=OUTPUT_LIMIT_BYTES,
@@ -527,6 +631,15 @@ shell = DockerShellTool(
 <!--
 SAY (moved from screen): "The sample's intent: no network, no host
 environment, only the workspace."
+
+DEMO: open freehand_harness.py at commit 70243ae in the editor, lines 305-321.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass), for fit: the arguments
+`docker_binary=shutil.which("docker") or "docker",` and
+`user=container_user,  # so the container can write the mounted folder`, and
+the full comment `# the model must be able to edit its own transcript`.
 
 Lines 305-321, condensed (the --cpus list is on one line). Values in the
 sample: DEFAULT_TIMEOUT_S = 600, OUTPUT_LIMIT_BYTES = 16,000 per stream,
@@ -544,9 +657,9 @@ host. Leftover containers: docker ps --filter name=af-shell-
 
 ---
 
-# .NET: the same three levers.
+# .NET gets the same three levers.
 
-<span class="badge">New sample</span>
+<p class="badge">New sample</p>
 <p class="lede">Invalid transcript edits roll back to the last valid snapshot.</p>
 <p class="caption">Sample: <code>Harness_Step06_Freehand</code></p>
 
@@ -563,7 +676,14 @@ today."
 Ask chat: "Which should your harness control, and which can the model choose:
 tools, working memory, stopping conditions, or all three?"
 
-9:00-12:00 of the block. Show Program.cs and the README in the browser.
+DEMO: show Program.cs and the README in the browser.
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title ".NET: the same three
+levers."
+
+9:00-12:00 of the block. Program.cs and the README are on screen.
 Direct ChatClientAgent; sample-defined FileChatHistoryProvider and
 UsageMeterChatClient (DelegatingChatClient registered with .UseUsageMeter),
 plus existing shell/framework APIs (DockerShellExecutor in
@@ -636,7 +756,7 @@ ChatClientAgent agent = meteredChatClient.AsAIAgent(new ChatClientAgentOptions
 hide: true
 ---
 
-# Our acceptance check.
+# Our rehearsal answers three questions.
 
 <ul class="check-list">
 <li><strong>Did the model edit <code>transcript.jsonl</code>?</strong><span class="tbd">from our run</span></li>
@@ -644,13 +764,16 @@ hide: true
 <li><strong>What did it cost?</strong><span class="tbd">list-price estimate</span></li>
 </ul>
 
-<p class="caption mt-4">Our rehearsal run.</p>
-
 <!--
 HIDDEN BY DEFAULT. Show this slide only with real rehearsal results.
 
 SAY (moved from screen): "The .NET authors saw zero transcript edits in all 12
 of their Freehand trials."
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Our acceptance check." and
+the caption "Our rehearsal run."
 
 TODO (live result): fill all three from our own rehearsal run, with model,
 date, and pricing constants recorded in the runbook, then change this slide's
@@ -673,9 +796,8 @@ model choose: tools, working memory, stopping conditions, or all three?"
 class: chapter
 ---
 
-<div class="display">SDK and<br>sample desk.</div>
+<div class="display">Feature stages vary<br>inside stable SDKs.</div>
 <p class="lede">AI Projects: Python &amp; JS 2.12.0 · Java 2.11.0</p>
-<p class="caption">Stable packages. Feature stages vary.</p>
 
 <!--
 SAY: "We've shipped AI Projects 2.12.0 for Python and JavaScript, and
@@ -685,6 +807,11 @@ beta SDK surface. Attaching skills to agents still has a preview opt-in."
 SAY (moved from screen): "Published packages, merged samples. Preview
 qualifiers stay attached. These are stable packages, and feature stages vary
 inside each one."
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "SDK and sample desk." and
+the caption "Stable packages. Feature stages vary."
 
 08:33-08:45 (12 min). Brief allocation: 5 min AI Projects 2.12.0 and its
 GA/preview split; 3 min Agent Framework package migrations and release ledger;
@@ -734,50 +861,16 @@ benefit: Stable API, no preview opt-in.
 
 ::code::
 
-```python {monaco-diff} {readonly: true, lineNumbers: 'off'}
+```python {monaco-diff} {readonly: true, lineNumbers: 'off', height: 'auto'}
 # azure-ai-projects==2.11.0
-import os
-
-from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import SkillInlineContent
-from azure.identity import DefaultAzureCredential
-
-endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
-content = SkillInlineContent(
-    description="Answer product support questions.",
-    instructions="Answer briefly and cite the article.",
+skill = project.beta.skills.create(
+    name="product-support", inline_content=content
 )
-
-with (
-    DefaultAzureCredential() as credential,
-    AIProjectClient(endpoint, credential) as project,
-):
-    skill = project.beta.skills.create(
-        name="product-support", inline_content=content
-    )
-    print(skill.name, skill.version)
 ~~~
 # azure-ai-projects==2.12.0
-import os
-
-from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import SkillInlineContent
-from azure.identity import DefaultAzureCredential
-
-endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
-content = SkillInlineContent(
-    description="Answer product support questions.",
-    instructions="Answer briefly and cite the article.",
+skill = project.skills.create(
+    name="product-support", inline_content=content
 )
-
-with (
-    DefaultAzureCredential() as credential,
-    AIProjectClient(endpoint, credential) as project,
-):
-    skill = project.skills.create(
-        name="product-support", inline_content=content
-    )
-    print(skill.name, skill.version)
 ```
 
 ::caption::
@@ -792,16 +885,26 @@ needs the preview opt-in."
 SAY (optional): "In JavaScript 2.12.0 it's the same move, `project.beta.skills`
 to `project.skills`. In Java 2.11.0, `BetaSkillsClient` becomes `SkillsClient`."
 
+DEMO: open snippets/skills.py and snippets/skills.ts in the editor to show
+the full runnable files (imports, credential, client setup).
+
+SCENE: Side-by-side.
+
+Broadcast pass: the diff renders inline at 33px and shows a focused excerpt,
+the version pin and the `create` call. Removed text is struck through; added
+text is underlined in the accent colour.
+
 Moved from screen (old slide "Skills move to `.skills`."): "Before 2.12.0:
 beta surface" / "azure-ai-projects 2.12.0: generally available";
 "JavaScript 2.12.0: `project.beta.skills` → `project.skills`"; "Java 2.11.0:
 `BetaSkillsClient` → `SkillsClient`"; "Attaching skills to agents still
 requires the preview opt-in."
 
-Monaco diff, read-only: left is snippets/skills_beta.py (pinned 2.11.0), right
-is snippets/skills.py (pinned 2.12.0). The two files are identical except the
-pin comment and `.beta`. vite.config.ts fails dev/build start if this inline
-diff drifts from those files.
+Monaco diff, read-only: the original is an excerpt of snippets/skills_beta.py
+(pinned 2.11.0), the modified side an excerpt of snippets/skills.py (pinned
+2.12.0). The two files are identical except the pin comment and `.beta`.
+vite.config.ts fails dev/build start if a shown line is not in those files,
+in order.
 
 Python 2.12.0 changelog: "Skills are generally available through `.skills`."
 Breaking change in beta methods: "Moved `.beta.skills` to `.skills`, and
@@ -844,12 +947,11 @@ https://github.com/Azure/azure-sdk-for-java/blob/54e8637980f647ebcd9b3d7700e7554
 ---
 layout: release-note
 status: Preview · Python & JS 2.12.0
-scenario: Your agent's OAuth connection needs a user's consent.
+scenario: An agent's OAuth connection needs consent.
 benefit: Check, grant, or revoke it from code.
-file: snippets/connection_authorization.py#authorize
 ---
 
-# Connection authorization.
+# Agents can ask users for OAuth consent.
 
 ::code::
 
@@ -858,10 +960,9 @@ file: snippets/connection_authorization.py#authorize
 ::diagram::
 
 ```mermaid {theme: 'base'}
-flowchart TD
-  G[get_authorization] -->|authorized| U[Agent uses the connection]
-  G -->|authorization_required| R[grant_authorization]
-  R -->|user consents| U
+flowchart LR
+  G[get_authorization] --> R["grant_authorization<br>if required"]:::focus
+  R --> U["User consents<br>in the browser"]
 ```
 
 <!--
@@ -874,6 +975,17 @@ SAY (moved from screen): "In Python and JavaScript, you can now get, grant,
 and revoke a user's authorization for an agent's OAuth connection. It requires
 a user token issued for the agent's Blueprint. A stable package can contain
 preview features."
+
+DEMO: open snippets/connection_authorization.py in the editor; the slide shows
+its `authorize` region. Click once to switch the code to the flow.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Connection authorization.",
+the file label `snippets/connection_authorization.py#authorize`, and the
+flow's "authorized -> Agent uses the connection" branch (the diagram keeps
+three nodes at the 33px floor). The comment now reads "never print the link";
+the SDK says to treat the URL as a secret and never print or log it.
 Moved from screen (old slide "New, and in preview."): "Connection
 authorization: Python and JS: manage a user's OAuth grant."
 
@@ -919,26 +1031,20 @@ layout: release-note
 status: Preview · Python & JS 2.12.0
 scenario: A hosted agent calls Microsoft Graph.
 benefit: Code sees a placeholder, not the token.
-file: snippets/egress_rules.py#rule
 ---
 
-# Egress credential rules.
+# Egress rules keep tokens out of code.
 
 ::code::
 
 <<< @/snippets/egress_rules.py#rule python
 
-::caption::
-
-<p class="caption">Opt in: <code>allow_preview=True</code></p>
-
 ::diagram::
 
 ```mermaid {theme: 'base'}
-flowchart TD
-  S[Sandbox token endpoint] -->|placeholder| C[Agent code]
-  C --> E[Foundry egress]
-  E -->|real token, matching host only| G[graph.microsoft.com]
+flowchart LR
+  C["Agent code<br>gets a placeholder"] --> E["Foundry egress<br>adds the token"]:::focus
+  E --> G["graph.microsoft.com<br>only"]
 ```
 
 <!--
@@ -949,6 +1055,18 @@ attaches the real Graph token at egress, and only for graph.microsoft.com."
 SAY (moved from screen): "Hosted agents can attach credentials to outbound
 requests by rule. Mask keeps credentials out of sandbox code; real passes the
 token. Both are in preview."
+
+SAY (moved from screen, broadcast pass): "To opt in, create the client with
+allow_preview=True."
+
+DEMO: open snippets/egress_rules.py in the editor; the slide shows its `rule`
+region. Click once to switch the code to the flow.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Egress credential rules.",
+the file label `snippets/egress_rules.py#rule`, the caption "Opt in:
+`allow_preview=True`", and the flow's separate "Sandbox token endpoint" node.
 Moved from screen (old slide "New, and in preview."): "Egress credential
 rules: Credentials for hosted-agent outbound requests."
 
@@ -1001,10 +1119,9 @@ layout: release-note
 status: "New sample #1226 · preview feature"
 scenario: A hosted agent restores from a memory snapshot.
 benefit: Fresh clients after every restore.
-file: snippets/snapshot_hooks.py#hooks
 ---
 
-# Memory-snapshot hooks.
+# Snapshot hooks close and reopen clients.
 
 ::code::
 
@@ -1013,11 +1130,10 @@ file: snippets/snapshot_hooks.py#hooks
 ::diagram::
 
 ```mermaid {theme: 'base'}
-flowchart TD
-  W[Start and warm up] --> B["before_snapshot<br>close clients"]
-  B --> S[Memory snapshot]
-  S --> A["after_restore<br>reopen clients"]
-  A --> V[Serve requests]
+flowchart LR
+  W[Warm up] --> B["before_snapshot<br>close clients"]:::focus
+  B --> S[Snapshot]
+  S --> A["after_restore<br>reopen clients"]:::focus
 ```
 
 <!--
@@ -1025,6 +1141,17 @@ SAY: "We've added a sample showing how to release and rebuild
 application-owned state around a startup memory snapshot. Close the clients
 your app owns before the snapshot, and reopen them after each restore. The
 snapshot feature is in preview, and the sample doesn't enable it by default."
+
+DEMO: open snippets/snapshot_hooks.py in the editor; the slide shows its
+`hooks` region. Click once to switch the code to the lifecycle.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Memory-snapshot hooks.",
+the file label `snippets/snapshot_hooks.py#hooks`, and the lifecycle's final
+"Serve requests" node. The two hook nodes share the one focus tint because
+both are code you write. The hook bodies now call open_clients() and
+close_clients(), both defined in the file.
 
 Moved from screen: "Release and rebuild app-owned clients around a startup
 memory snapshot. Snapshots are in preview. The sample defaults to the
@@ -1073,10 +1200,9 @@ layout: release-note
 status: "Updated sample #1234 · preview API"
 scenario: Schedule reminders from Teams channel threads.
 benefit: Acts only when @mentioned; replies in place.
-file: snippets/routines_mention.py#route
 ---
 
-# Routines in group chats.
+# Routines now work in group chats.
 
 ::code::
 
@@ -1085,9 +1211,9 @@ file: snippets/routines_mention.py#route
 ::diagram::
 
 ```mermaid {theme: 'base'}
-flowchart TD
-  M[Teams message] --> Q["Personal chat, or @mentioned?"]
-  Q -->|yes| R[Routines agent]
+flowchart LR
+  M[Teams message] --> Q["Personal, or<br>@mentioned?"]
+  Q -->|yes| R[Routines agent]:::focus
   Q -->|no| N["Chat: guidance<br>Channel: ignored"]
 ```
 
@@ -1096,6 +1222,17 @@ SAY: "We've updated the existing Routines Autopilot sample for Teams group
 chats and channel threads. In a shared conversation it acts only when you
 @mention it, and reminders post back where you asked. It uses the preview
 Routines API; we're showing source, not connecting to work data."
+
+DEMO: open snippets/routines_mention.py in the editor; the slide shows its
+`route` region. Click once to switch the code to the routing flow.
+
+SCENE: Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Routines in group chats.",
+the file label `snippets/routines_mention.py#route`, and the
+`mentions_agent()` helper, which stays in the file above the region. The
+region drops the earlier draft's missing-conversation guard for fit; message
+activities from Teams always carry a conversation.
 
 Moved from screen: "Adds Teams group chats and channel threads, with @mention
 routing. Uses the preview Routines API. foundry-samples #1234." Old card:
@@ -1133,12 +1270,21 @@ https://github.com/microsoft-foundry/foundry-samples/blob/ccdca55ace2625801e60eb
 class: chapter
 ---
 
-<div class="display">Choose one task.<br>Define a passing result.<br>Measure the full cost.</div>
-<p class="lede">Bring your results and questions to aka.ms/foundryhandoff.</p>
+<div class="display">Bring your results<br>and questions.</div>
+<p class="cta-url">aka.ms/foundryhandoff</p>
 
 <!--
 SAY: "Choose one task, define a passing result, and measure the full cost.
 Bring that result and your questions to aka.ms/foundryhandoff."
+
+SAY: read the URL aloud and hold this slide for at least 10 seconds.
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the takeaway "Choose one task. Define a
+passing result. Measure the full cost." (now spoken) and the lede "Bring your
+results and questions to aka.ms/foundryhandoff." The slide keeps one action;
+the URL is 52 canvas px (57px at 1080p in Side-by-side, 78px in Standout).
 
 08:58-09:00 close. The 08:45-08:58 Q&A segments (retention versus network
 isolation, live Q&A) are not drafted in this deck; see the editorial brief.

@@ -178,6 +178,9 @@ visual system.
   demo panels over dense prose. Use Vue for live demos, not static decoration.
 - Keep the 16:9 canvas, self-hosted IBM Plex Sans/Mono, and 24px/1.45 briefing
   body baseline. Do not shrink general text to match dense live-demo fit debt.
+  Decks that air in OBS meet the `DESIGN.md` Broadcast frame floors instead
+  (33 canvas px text and code, a `SCENE:` cue in every slide's notes);
+  `open-model-to-agent` does.
 - Use workbench surfaces for explanations and demos. Chapter/stage slides keep
   their navy ground and indigo top band in light and dark modes.
 - Use cobalt for structure and focus; reserve amber for live state and pair it

@@ -18,19 +18,16 @@ agent = os.environ["FOUNDRY_HOSTED_AGENT_NAME"]
 image = os.environ["FOUNDRY_AGENT_CONTAINER_IMAGE"]
 
 # region rule
+host = CredentialMatch(host="graph.microsoft.com")
 graph = EntraCredentialRule(
     name="graph-read",
     resource="https://graph.microsoft.com",
     identity="agent",
     mode="mask",
-    destinations=[
-        CredentialDestination(
-            match=[CredentialMatch(host="graph.microsoft.com")],
-        ),
-    ],
+    destinations=[CredentialDestination(match=[host])],
 )
-policy = EgressPolicy(credential_rules=[graph])
 # endregion rule
+policy = EgressPolicy(credential_rules=[graph])
 
 definition = HostedAgentDefinition(
     cpu="0.5",

@@ -3,29 +3,31 @@ defineProps<{
   status: string
   scenario: string
   benefit: string
-  file?: string
 }>()
 </script>
 
 <template>
   <div class="slidev-layout release-note">
-    <header class="rn-head">
-      <slot />
-      <span class="badge">{{ status }}</span>
-    </header>
+    <slot />
+    <p class="badge">{{ status }}</p>
     <dl class="rn-facts">
-      <div><dt>Scenario</dt><dd>{{ scenario }}</dd></div>
-      <div><dt>Benefit</dt><dd>{{ benefit }}</dd></div>
+      <dt>Scenario</dt><dd>{{ scenario }}</dd>
+      <dt>Benefit</dt><dd>{{ benefit }}</dd>
     </dl>
-    <div class="rn-body" :class="{ 'rn-wide': !$slots.diagram }">
-      <div class="rn-code">
-        <p v-if="file" class="rn-file">{{ file }}</p>
+    <v-switch v-if="$slots.diagram">
+      <template #0>
         <slot name="code" />
         <slot name="caption" />
-      </div>
-      <figure v-if="$slots.diagram" class="rn-diagram">
-        <slot name="diagram" />
-      </figure>
-    </div>
+      </template>
+      <template #1>
+        <figure class="rn-diagram">
+          <slot name="diagram" />
+        </figure>
+      </template>
+    </v-switch>
+    <template v-else>
+      <slot name="code" />
+      <slot name="caption" />
+    </template>
   </div>
 </template>

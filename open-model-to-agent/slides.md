@@ -758,35 +758,33 @@ model and template support it."
 
 DEMO: LIVE, in the slide. The two chips show each deployment's real state
 from `hf azure microsoft-foundry deployments status` (the adapter rechecks every
-15 seconds; the chips refresh while the slide is open). With "live · Succeeded", click "Call it
-live": the reply streams from gemma-4-live, then the meter shows first-token
-time, total time, and tokens. The model= line on screen always names the
-selected deployment. Requires snippets/hf_live.py running (README).
+15 seconds; the chips refresh while the slide is open). The Python call tab
+shows the full OpenAI-compatible client request and a synthetic status-update
+prompt. With "live · Ready", click "Call live": the slide switches to Model
+response and streams from gemma-4-live. The meter shows first-token and total
+time. The model= line names the selected deployment. Requires snippets/hf_live.py
+running (README).
 
-FALLBACK: if live is not Succeeded, say what it shows ("still loading"),
-click the backup chip, and say "here's the one I started before the show."
-The code and caption then name handoff-dec14-gemma4. Never present the
-backup as the new one. Terminal fallback: snippets/hf_chat.py.
+FALLBACK: if live is not Ready, say what it shows ("still loading"),
+select the backup chip, and say "here's the one I started before the show."
+The Python call then names handoff-dec14-gemma4. Never present the backup as
+the new one. Terminal fallback: snippets/hf_chat.py.
 
 SCENE: Side-by-side.
 
 Return beat (live-demo pass, Dec 14): moved here from after the deploy slide
 so the deployment has the Freehand block (about 20 minutes) to finish.
 
-Fit edits (broadcast pass), moved from screen: the comment
-`# OPENAI_BASE_URL and OPENAI_API_KEY are set off-screen.`, the argument
-`max_completion_tokens=1024`, and the Hugging Face blog's full prompt "Write a
-Python function to group words by their first letter." The slide uses a
-shorter prompt with the same task, and names the result `reply`.
-
 Uses OpenAI's Python SDK as an OpenAI-compatible client (OpenAI's library).
-Prompt from the Hugging Face blog example; harmless and synthetic.
+The synthetic prompt reconciles service updates into a JSON handoff, asks
+the model to prefer the newest state, flag conflicts, and avoid guessing.
 
 NEVER render the README's endpoint/key export commands or their output on
 screen or stream. Set OPENAI_BASE_URL and OPENAI_API_KEY off-screen.
 
-Moved from screen (live pass): the caption "Chat Completions. Responses where
-supported." and the import/print lines; the slide streams with stream=True.
+The code tab shows the Python import, prompt, streaming request, and output
+loop. The deployment endpoint and key come from environment variables set
+off-screen; the request uses Chat Completions with stream=True.
 
 Chat Completions compatibility is documented; Responses support depends on the
 model and template. One reply is not evidence that every API or tool works.
@@ -940,13 +938,15 @@ https://repo1.maven.org/maven2/com/azure/azure-ai-agents/2.11.0/azure-ai-agents-
 ---
 layout: release-note
 status: Generally available
-scenario: Version a support skill from code.
-benefit: Stable API, no preview opt-in.
+scenario: Roll out v2 of a support skill from code.
+benefit: "GA: no preview header, stable to build on."
 ---
 
 # Skills leave beta.
 
 ::code::
+
+<SdkLive demo="skills" :render-context="$renderContext">
 
 ```python {monaco-diff} {readonly: true, lineNumbers: 'off', height: 'auto'}
 # azure-ai-projects==2.11.0
@@ -960,26 +960,43 @@ skill = project.skills.create(
 )
 ```
 
-::caption::
-
-<p class="caption">JS 2.12.0 · Java 2.11.0 · Agent attachment: preview</p>
+</SdkLive>
 
 <!--
 SAY: "We've made skills management generally available in AI Projects 2.12.0.
-Here's the whole migration: drop `.beta`. Attaching skills to agents still
-needs the preview opt-in."
+Here's the whole migration: drop `.beta`. Why it matters: a skill is the
+reusable instructions your agents share, like how your support team answers
+a product question. Now you can version it from CI like any other artifact,
+on an API that won't move under you. Attaching skills to agents still needs
+the preview opt-in."
+
+DEMO: LIVE. Click Run live. The adapter (snippets/sdk_live.py) runs the GA
+call against our Foundry project with a disposable name: it creates
+`product-support-<random>` v1, edits the instructions and creates v2 as the
+default, lists the versions, then deletes the skill. Point at two lines:
+"versions 1, 2 · default v2" (every create is a new version; agents follow
+the default) and "Foundry-Features header: not sent (GA)" (captured from the
+real request; 2.11.0 sent Skills=V1Preview). About 9 s.
+
+SAY (scenario): "Picture a support bot fleet. You fix how it handles refunds,
+ship that as v2, and flip the default. Every agent that pins the skill picks
+up v2. Roll back by setting v1 as the default again."
 
 SAY (optional): "In JavaScript 2.12.0 it's the same move, `project.beta.skills`
 to `project.skills`. In Java 2.11.0, `BetaSkillsClient` becomes `SkillsClient`."
 
-DEMO: open snippets/skills.py and snippets/skills.ts in the editor to show
-the full runnable files (imports, credential, client setup).
-
-FALLBACK: if the diff doesn't render, say the change: `project.beta.skills`
-becomes `project.skills`. Open snippets/skills_beta.py and snippets/skills.py
-side by side; Scenario and Benefit carry the point.
+IF IT FAILS: read the error line aloud; it's the real service reply. The
+diff still carries the migration.
 
 SCENE: Side-by-side.
+
+Moved from screen (live pass): the caption "JS 2.12.0 · Java 2.11.0 · Agent
+attachment: preview" (now spoken above) and the Scenario/Benefit wording
+"Version a support skill from code." / "Stable API, no preview opt-in."
+
+LIVE RUN, Dec 13 (sdk_live.py, AzureCliCredential, azure-ai-projects
+2.12.0): created product-support-1254fe v1 and v2 (default v2), no
+Foundry-Features header on either create, deleted; 9.2 s.
 
 Polish pass: the diff is read-only, so a click or Tab returns focus to the
 slide (setup/monaco.ts); arrow keys, PageDown and Space keep navigating.
@@ -1042,17 +1059,19 @@ https://github.com/Azure/azure-sdk-for-java/blob/54e8637980f647ebcd9b3d7700e7554
 ---
 layout: release-note
 status: Preview · Python & JS 2.12.0
-scenario: An agent's OAuth connection needs consent.
-benefit: Check, grant, or revoke it from code.
+scenario: An agent needs a user's GitHub consent first.
+benefit: Check, grant, or revoke consent from code.
 ---
 
 # Agents can ask users for OAuth consent.
 
 ::code::
 
+<SdkLive demo="oauth" :render-context="$renderContext">
+
 <<< @/snippets/connection_authorization.py#authorize python
 
-::diagram::
+<template #flow>
 
 ```mermaid {theme: 'base'}
 flowchart LR
@@ -1060,21 +1079,46 @@ flowchart LR
   R --> U["User consents<br>in the browser"]
 ```
 
+</template>
+
+</SdkLive>
+
 <!--
 SAY: "You can now check, grant, and revoke a user's authorization for an
-agent's OAuth connection, in preview, in Python and JavaScript. A stable
-package can contain preview features. Sign in as the user with a token issued
-for the agent's Blueprint, ask for the status, and if consent is needed, open
-the grant link in their browser. We never print that link."
+agent's OAuth connection, in preview, in Python and JavaScript. Think of it
+as the agent's ask-the-user moment: before it opens a pull request as you, it
+needs your GitHub consent. Your app asks for the status; if consent is
+needed, it opens the grant link in the user's browser. We never print that
+link. A stable package can contain preview features."
 
-DEMO: open snippets/connection_authorization.py in the editor; the slide shows
-its `authorize` region. Click once to switch the code to the flow.
+SAY (benefit): "Before this, consent lived in a portal or a one-off redirect
+you built yourself. Now it's three calls in your own app: check before the
+tool call, prompt only when required, and revoke when the user leaves."
 
-FALLBACK: if the editor or diagram doesn't render, stay on the code and say
-the three steps: get the status, grant if required, the user consents in the
-browser. No live OAuth flow in any case.
+DEMO: LIVE, first half. Click Run live. The adapter reads our real agent
+(FOUNDRY_AGENT_NAME) and finds its Blueprint, then reads the real
+connection (FOUNDRY_OAUTH_CONNECTION_NAME) and confirms it is OAuth2. The
+user half needs a test user sign-in: with AZURE_TENANT_ID and CLIENT_APP_ID
+set, it signs in for `api://<blueprint>/access_agent`, calls
+get_authorization, and on `authorization_required` calls
+grant_authorization and opens the browser. Without them it stops before
+get_authorization and says so in a warning line. Tonight's run
+stopped there: no client app registration exists for the user sign-in. Say
+that plainly. Click Flow to show the three steps.
+
+IF IT FAILS: read the error line aloud; it's the real service reply.
 
 SCENE: Side-by-side.
+
+LIVE RUN, Dec 13 (sdk_live.py): "agent maf-harness-agent · Blueprint found",
+"connection github-oauth-conn · OAuth2", then "user sign-in: set
+AZURE_TENANT_ID, CLIENT_APP_ID" / "stopped before get_authorization".
+TODO (prep): register a public client app for a test user and set both
+variables to complete the user half; never use a work account on stream.
+
+Live pass: the diagram moved from a click-switch into the panel's Flow tab;
+Scenario was "An agent's OAuth connection needs consent."; Benefit was
+"Check, grant, or revoke it from code."
 
 Polish pass: the two SAY blocks are merged into one passage above. The
 trim-pass wording it came from, kept for the record (not a second read):
@@ -1109,7 +1153,7 @@ connection authorization is an inference from the SDK wording.
 TODO (prep): verify the Blueprint scope for connection authorization on Learn;
 no Learn page specific to connection authorization was found on Dec 12.
 
-Explain the methods; do not start an OAuth flow on air.
+On air, start the user half only with a test user, never a work account.
 TODO (prep): confirm Learn docs for both features before air; cite them here.
 
 Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted;
@@ -1130,23 +1174,29 @@ https://learn.microsoft.com/azure/foundry/agents/concepts/agent-endpoint-authori
 ---
 layout: release-note
 status: Preview · Python & JS 2.12.0
-scenario: A hosted agent calls Microsoft Graph.
-benefit: Code sees a placeholder, not the token.
+scenario: A triage agent calls Microsoft Graph.
+benefit: Code never holds the token; Foundry adds it.
 ---
 
 # Egress rules keep tokens out of code.
 
 ::code::
 
+<SdkLive demo="egress" :render-context="$renderContext">
+
 <<< @/snippets/egress_rules.py#rule python
 
-::diagram::
+<template #flow>
 
 ```mermaid {theme: 'base'}
 flowchart LR
   C["Agent code<br>gets a placeholder"] --> E["Foundry egress<br>adds the token"]:::focus
   E --> G["graph.microsoft.com<br>only"]
 ```
+
+</template>
+
+</SdkLive>
 
 <!--
 SAY: "You can now attach credentials to a hosted agent's outbound requests by
@@ -1156,20 +1206,44 @@ Real mode passes the token itself. To opt in, create the client with
 allow_preview=True, then attach the rule to the hosted agent through an
 egress policy."
 
-DEMO: open snippets/egress_rules.py in the editor; the slide shows its `rule`
-region. Click once to switch the code to the flow.
+SAY (why): "Agent code runs model-written tool calls. If a prompt injection
+tells it to print its token or post it somewhere, mask mode means there's
+nothing real to leak, and the token only ever leaves for the host you named."
 
-FALLBACK: if the editor or diagram doesn't render, stay on the code and say
-the flow: code gets a placeholder; Foundry egress adds the token for
-graph.microsoft.com only. No hosted-agent deploy on air.
+DEMO: LIVE. Click Run live. The adapter builds the hosted-agent definition
+from this exact rule (it imports `graph` and `hosted_agent` from
+snippets/egress_rules.py), shows the serialized rule, then calls
+create_version on a disposable agent `handoff-egress-<random>`. Tonight our
+subscription returned 400 "Credential rules are not enabled for this
+subscription": the preview is gated per subscription. The panel says so in
+two warning lines after showing the request went out with
+`Foundry-Features: EgressCredentialRules=V1Preview`. Say it plainly: this is
+the real service answer for our subscription. Where it's enabled, the same
+run reads back the stored rule and deletes the agent version. Click Flow to
+show where the token is added.
+
+IF IT FAILS: read the error line aloud; it's the real service reply.
 
 SCENE: Side-by-side.
 
+LIVE RUN, Dec 13 (sdk_live.py): first attempt with protocol responses 1.0.0
+returned 400 outbound_identity_requires_protocol_2 ("Protocol entry 0 must
+have a version greater than or equal to 2.0.0"); the snippet now declares
+responses 2.0.0. Second attempt: 400 bad_request "Credential rules are not
+enabled for this subscription." No agent was created either time.
+TODO (prep): ask the egress feature team to enable credential rules on the
+demo subscription, then rerun; the panel will show the stored rule.
+
+Live pass: the diagram moved from a click-switch into the panel's Flow tab;
+Scenario was "A hosted agent calls Microsoft Graph."; Benefit was "Code sees
+a placeholder, not the token."
+
 Polish pass: the three SAY blocks are merged into one passage above. The
 slide shows the `rule` region only, not a whole program. The runnable file
-attaches it with `policy = EgressPolicy(credential_rules=[graph])` (line 30)
-and `egress_policy=policy` (line 39), and opts in with
-`AIProjectClient(endpoint, credential, allow_preview=True)` (line 44).
+attaches it with `policy = EgressPolicy(credential_rules=[graph])`, builds
+the definition in `hosted_agent(image)` with `egress_policy=policy`, and
+opts in with `AIProjectClient(endpoint, credential, allow_preview=True)`
+under `if __name__ == "__main__":`.
 Trim-pass wording it came from, kept for the record (not a second read):
 "Hosted agents can attach credentials to outbound requests by rule. Mask keeps
 credentials out of sandbox code; real passes the token. Both are in preview."
@@ -1212,8 +1286,6 @@ EgressCredentialRules=V1Preview; body egress_policy.credential_rules[0] is
 {"type": "entra", "mode": "mask", "identity": "agent",
 "resource": "https://graph.microsoft.com", destinations host
 graph.microsoft.com}.
-TODO (work laptop): run snippets/egress_rules.py against your subscription
-with a test hosted-agent image; delete the test agent version afterwards.
 
 Sources:
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
@@ -1228,17 +1300,19 @@ https://learn.microsoft.com/azure/foundry/agents/how-to/troubleshoot-hosted-agen
 ---
 layout: release-note
 status: "New sample · preview feature"
-scenario: A hosted agent restores from a memory snapshot.
-benefit: Fresh clients after every restore.
+scenario: An agent restores warm, but its sockets are stale.
+benefit: Hooks close and reopen clients every restore.
 ---
 
 # Snapshot hooks close and reopen clients.
 
 ::code::
 
+<SdkLive demo="snapshot" :render-context="$renderContext">
+
 <<< @/snippets/snapshot_hooks.py#hooks python
 
-::diagram::
+<template #flow>
 
 ```mermaid {theme: 'base'}
 flowchart LR
@@ -1247,20 +1321,45 @@ flowchart LR
   S --> A["after_restore<br>reopen clients"]:::focus
 ```
 
+</template>
+
+</SdkLive>
+
 <!--
 SAY: "We've added a sample showing how to release and rebuild
 application-owned state around a startup memory snapshot. Close the clients
 your app owns before the snapshot, and reopen them after each restore. The
 snapshot feature is in preview, and the sample doesn't enable it by default."
 
-DEMO: open snippets/snapshot_hooks.py in the editor; the slide shows its
-`hooks` region. Click once to switch the code to the lifecycle.
+SAY (why): "A snapshot freezes a warmed-up process so new sessions start
+fast. But a frozen HTTP connection or a cached token is stale the moment it's
+restored, maybe hours later, maybe in many copies at once. The hooks are
+where you drop those and build fresh ones."
 
-FALLBACK: if the editor or diagram doesn't render, stay on the code and say
-the order: warm up, close clients, snapshot, reopen clients after restore. No
-hosted-agent deploy on air.
+DEMO: LIVE, local. Click Run live. The adapter starts this exact file on
+127.0.0.1:8098 with the real agentserver host (azure-ai-agentserver-core
+2.3.0) and calls the same lifecycle routes Foundry calls: a request, then
+POST /_agent/before-snapshot (close_clients: closed 3), then
+POST /_agent/after-restore (open_clients: 3 new, with a different project
+id), then a second request that completes on the fresh clients. About 10 s.
+Say it plainly: the hooks run for real; the memory snapshot itself happens
+in Foundry, not on this laptop. Click Flow for the lifecycle.
+
+IF IT FAILS: read the error line aloud; it's the real local run.
 
 SCENE: Side-by-side.
+
+LIVE RUN, Dec 13 (sdk_live.py): readiness healthy, /responses completed,
+before-snapshot 200 (closed 3), after-restore 200 (3 new; project id
+changed), /responses completed again; 9.7 s. The adapter forwards only the
+file's open_clients/close_clients lines; the host's OpenTelemetry console
+records stay in the terminal.
+
+Live pass: the diagram moved from a click-switch into the panel's Flow tab;
+Scenario was "A hosted agent restores from a memory snapshot."; Benefit was
+"Fresh clients after every restore." The routes and body
+({"session_context": {"session_id", "restore_id"}}) are from
+azure-ai-agentserver-core 2.3.0.
 
 Polish pass: the PR number moved from the status badge to here:
 foundry-samples #1226 (source link below).
@@ -1316,17 +1415,19 @@ https://learn.microsoft.com/azure/foundry/agents/how-to/use-hosted-agent-memory-
 ---
 layout: release-note
 status: "Updated sample · preview API"
-scenario: Schedule reminders from Teams channel threads.
-benefit: Acts only when @mentioned; replies in place.
+scenario: "@Routines, remind this channel thread Friday."
+benefit: Shared chats act only on an @mention.
 ---
 
 # Routines now work in group chats.
 
 ::code::
 
+<SdkLive demo="routines" :render-context="$renderContext">
+
 <<< @/snippets/routines_mention.py#route python
 
-::diagram::
+<template #flow>
 
 ```mermaid {theme: 'base'}
 flowchart LR
@@ -1335,20 +1436,39 @@ flowchart LR
   Q -->|no| N[Not routed]
 ```
 
+</template>
+
+</SdkLive>
+
 <!--
 SAY: "We've updated the existing Routines Autopilot sample for Teams group
 chats and channel threads. In a shared conversation it acts only when you
 @mention it, and reminders post back where you asked. It uses the preview
 Routines API; we're showing source, not connecting to work data."
 
-DEMO: open snippets/routines_mention.py in the editor; the slide shows its
-`route` region. Click once to switch the code to the routing flow.
+SAY (scenario): "Your release channel: someone types '@Routines, remind this
+thread Friday at nine to confirm the rollback plan.' The reminder lands in
+that thread, owned by that person. Everyone else's chatter in the channel
+never reaches the agent, so no surprise replies and no extra model calls."
 
-FALLBACK: if the editor or diagram doesn't render, stay on the code and say
-the rule: personal chats always route; group chats and channels route only
-on an @mention. No Teams connection on air.
+DEMO: LIVE, local. Click Run live. It runs this exact routing function over
+six synthetic Teams activities (personal, group chat, channel; each with and
+without an @mention) using the real microsoft-agents-activity types. Read
+the pattern: personal always routes; group chat and channel route only with
+the mention. About 2 s. No Teams connection and no work data.
+Click Flow for the routing rule.
+
+IF IT FAILS: read the error line aloud; it's the real local run.
 
 SCENE: Side-by-side.
+
+LIVE RUN, Dec 13 (sdk_live.py): personal routed with and without a
+mention; groupChat and channel "not routed" without and "routed" with
+@Routines; 2.3 s.
+
+Live pass: the diagram moved from a click-switch into the panel's Flow tab;
+Scenario was "Schedule reminders from Teams channel threads."; Benefit was
+"Acts only when @mentioned; replies in place."
 
 Polish pass: the PR number moved from the status badge to here:
 foundry-samples #1234 (source link below). The diagram's "no" branch now

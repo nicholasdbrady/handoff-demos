@@ -20,11 +20,14 @@ def open_clients() -> None:
     endpoint = os.environ["FOUNDRY_PROJECT_ENDPOINT"]
     project = AIProjectClient(endpoint, credential)
     clients[:] = [credential, project, project.get_openai_client()]
+    tag = f"{id(project):x}"[-4:]
+    print(f"open_clients: {len(clients)} new (project {tag})", flush=True)
 
 
 def close_clients() -> None:
     for client in reversed(clients):
         client.close()
+    print(f"close_clients: closed {len(clients)}", flush=True)
     clients.clear()
 
 
@@ -52,4 +55,5 @@ async def after_restore(context: AgentSessionContext):
 
 if __name__ == "__main__":
     open_clients()
-    app.run()
+    # Hosted containers listen on 0.0.0.0; local runs set AGENT_HOST=127.0.0.1.
+    app.run(host=os.environ.get("AGENT_HOST", "0.0.0.0"))

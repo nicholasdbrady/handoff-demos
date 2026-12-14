@@ -15,7 +15,11 @@ from urllib.parse import parse_qs, urlsplit
 from openai import APIError, APIStatusError, OpenAI
 
 PORT = 3142
-PROMPT = "Group words by first letter. Python code only."
+PROMPT = (
+    "JSON: service, status, impact, action, evidence. Newest wins; flag "
+    "conflicts; do not guess. Checkout recovering; search 12m -> 4m; "
+    "payment duplicates."
+)
 DEPLOYMENTS = {
     "live": os.environ.get("HF_LIVE_DEPLOYMENT", "gemma-4-live"),
     "backup": os.environ.get("HF_BACKUP_DEPLOYMENT", "handoff-dec14-gemma4"),
@@ -53,23 +57,18 @@ def poll():
 def chat(name, emit):
     started = time.monotonic()
     first = None
-    usage = None
     with OpenAI(timeout=60.0, max_retries=0) as client:
         stream = client.chat.completions.create(
             model=name,
             messages=[{"role": "user", "content": PROMPT}],
             max_completion_tokens=300,
             stream=True,
-            stream_options={"include_usage": True},
         )
         for chunk in stream:
-            if chunk.usage:
-                usage = chunk.usage
             if chunk.choices and chunk.choices[0].delta.content:
                 first = first or time.monotonic() - started
                 emit("delta", text=chunk.choices[0].delta.content)
-    emit("done", first_token_s=round(first or 0, 2), total_s=round(time.monotonic() - started, 2),
-         completion_tokens=usage.completion_tokens if usage else None)
+    emit("done", first_token_s=round(first or 0, 2), total_s=round(time.monotonic() - started, 2))
 
 
 class Handler(BaseHTTPRequestHandler):

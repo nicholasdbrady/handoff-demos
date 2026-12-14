@@ -43,4 +43,5 @@ if __name__ == "__main__":
     for kind in ("personal", "groupChat", "channel"):
         for mentioned in (False, True):
             routed = routes_to_routines(message(kind, mentioned))
-            print(f"{kind:9} mentioned={mentioned!s:5} -> {routed}")
+            how = "@Routines" if mentioned else "no mention"
+            print(f"{kind:9} {how:10} -> {'routed' if routed else 'not routed'}")

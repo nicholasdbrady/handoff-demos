@@ -44,7 +44,7 @@ Python or Azure sign-in; slide 11's opt-in live run uses the runner below.
 | 2–5 | hf-azure: choose, then deploy live (lead demo) | 08:03–08:13 | 3–5 (slide 5 starts a billable deployment) |
 | 6–11 | Freehand in Agent Framework (the deployment finishes meanwhile) | 08:13–08:28 | 9, 10, 11, hidden acceptance-check slide |
 | 12 | hf-azure return: call the live deployment | 08:28–08:33 | 12, hidden coding-agent slide |
-| 13–18 | SDK and sample desk | 08:33–08:45 | 13, 14–18 (snippets checked offline only) |
+| 13–18 | SDK and sample desk | 08:33–08:45 | 14–18 (Run live: `snippets\sdk_live.py`) |
 | 19 | Close | 08:58–09:00 | None |
 
 The 08:45–08:58 audience-question and Q&A segments are not in this deck.
@@ -167,13 +167,14 @@ deploying in the morning, or the full elapsed time if keeping it overnight.
       (`--no-wait`). It is billable and keeps the backup up.
 - [ ] **Before the show:** start the slide 12 adapter (below) off screen.
 - [ ] **On air, slide 12, about 08:28 PT:** the slide's chips show each
-      deployment's state. If `live · Ready`, click **Call it live**. Otherwise
-      say so, click the `backup` chip, and call `handoff-dec14-gemma4`.
+      deployment's state. Review the Python call, then click **Call live** when
+      `live · Ready`; the slide switches to the model response as it streams.
+      Otherwise say so, select the `backup` chip, and click **Call backup**.
 
 **Slide 12 adapter (off screen, same host as Slidev).** It keeps the
 endpoint URL and key in its own process, accepts only the two deployment names,
-sends one fixed prompt, and streams the reply to the slide through the Vite
-proxy on loopback port 3142. Never show this terminal.
+sends one fixed synthetic status-update prompt, and streams the structured reply
+to the slide through the Vite proxy on loopback port 3142. Never show this terminal.
 
 ```powershell
 $env:AZURE_SUBSCRIPTION_ID = '<subscription id>'
@@ -254,9 +255,40 @@ proxy; use the presenter-note fallback there.
       the SDK wording; verify it.
 - [ ] Decide whether to add the Agent Framework migration ledger and the .NET
       Foundry Local sample (microsoft/agent-framework#10644) to slides 13–18.
-- [ ] Rehearse the snippets off stream. The Python GA Skills create/read/delete
-      flow was verified December 13 with a unique, disposable skill name.
-      The JS Skills and preview flows have not been verified against Azure.
+- [ ] Rehearse the live runs below off stream before the show. All five ran
+      on December 13; see each slide's `LIVE RUN` note for the exact result.
+      The JS Skills flow has not been verified against Azure.
+
+#### Live runs in the slides (slides 14–18)
+
+Each SDK slide has a Code / Flow / Output panel with a **Run live** button.
+The button calls a loopback adapter that runs the snippet code for real and
+streams its output into the slide; nothing is replayed. Start the adapter
+from this folder, signed in with `az login`, before the show:
+
+```powershell
+$env:FOUNDRY_PROJECT_ENDPOINT = '<PROJECT_ENDPOINT>'
+$env:FOUNDRY_AGENT_CONTAINER_IMAGE = '<ACR>.azurecr.io/<image>@sha256:<digest>'
+$env:FOUNDRY_AGENT_NAME = '<HOSTED_AGENT_WITH_A_BLUEPRINT>'
+$env:FOUNDRY_OAUTH_CONNECTION_NAME = '<OAUTH2_CONNECTION>'
+uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\sdk_live.py
+```
+
+It listens on `127.0.0.1:3143` only; `vite.config.ts` proxies `/api/sdk` to
+it (restart `npm run dev` after changing the proxy). On start it pre-installs
+the snapshot and Routines environments; each slide's button is disabled until
+its demo reports ready. One run at a time; every run requires the
+`X-Sdk-Demo: 1` header the slide sends.
+
+| Slide | What Run live does | Leaves behind |
+| --- | --- | --- |
+| 14 Skills | Creates `product-support-<random>` v1, then v2 as the default; lists versions; shows that no `Foundry-Features` header was sent (GA); deletes the skill | Nothing |
+| 15 OAuth consent | Reads the agent's Blueprint and the connection type. With `AZURE_TENANT_ID` and `CLIENT_APP_ID` set, signs in a test user for `api://<blueprint>/access_agent`, calls `get_authorization`, and opens the grant link in the browser if required (never printed). Without them it stops before sign-in and says so | A user grant, only if consented: revoke it |
+| 16 Egress | Builds the definition from `egress_rules.py`, shows the rule, and calls `create_version` on `handoff-egress-<random>`; if created, reads the stored rule and deletes the agent. On December 13 the service answered 400 "Credential rules are not enabled for this subscription", which the panel shows | Nothing |
+| 17 Snapshot hooks | Starts `snapshot_hooks.py` on `127.0.0.1:8098` and calls `/responses`, `/_agent/before-snapshot`, `/_agent/after-restore`, `/responses`; shows the hooks closing and reopening clients. The snapshot itself happens only in Foundry | Nothing; the child process tree is stopped |
+| 18 Routines | Runs `routines_mention.py` over six synthetic Teams activities | Nothing |
+
+#### Run a snippet on its own
 
 Each snippet reads placeholders from environment variables and signs in with
 `DefaultAzureCredential` (or `InteractiveBrowserCredential` for the user in
@@ -266,13 +298,13 @@ nothing is installed into the repository:
 
 | Slide | Snippet | Run | Also needs | Creates (clean up) |
 | --- | --- | --- | --- | --- |
-| 15 | `snippets\skills.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\skills.py` | `FOUNDRY_PROJECT_ENDPOINT` | Skill `product-support`: `project.skills.delete("product-support")` |
-| 15 | `snippets\skills_beta.py` (the "before") | Same, with `azure-ai-projects==2.11.0` | Same | Same skill |
-| 15 | `snippets\skills.ts` | In a temporary folder outside the repo: `npm init -y`, set `"type": "module"`, `npm install @azure/ai-projects@2.12.0 @azure/identity`, copy the file, then `node skills.ts` (Node.js 23.6 or later strips the types) | Same | Same skill |
-| 16 | `snippets\connection_authorization.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\connection_authorization.py` | `FOUNDRY_AGENT_NAME`, `FOUNDRY_OAUTH_CONNECTION_NAME`, `AGENT_BLUEPRINT_CLIENT_ID`, `AZURE_TENANT_ID`, `CLIENT_APP_ID`; a test user and a test OAuth connection | A user grant: `project.agents.revoke_authorization(agent, connection)` |
-| 17 | `snippets\egress_rules.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\egress_rules.py` | `FOUNDRY_HOSTED_AGENT_NAME`, `FOUNDRY_AGENT_CONTAINER_IMAGE`; a test hosted-agent image | An agent version: `project.agents.delete_version(agent, version)` |
-| 18 | `snippets\snapshot_hooks.py` | `uv run --no-project --python 3.13 --with azure-ai-agentserver-responses==2.4.0 --with azure-ai-agentserver-core==2.3.0 --with azure-ai-projects==2.11.0 --with azure-identity snippets\snapshot_hooks.py`, then POST to `http://localhost:8088/responses` | `FOUNDRY_PROJECT_ENDPOINT`. To test the hooks for real, deploy with snapshots enabled as the foundry-samples #1226 README describes | A local server; stop it. Delete any hosted agent you deploy |
-| 19 | `snippets\routines_mention.py` | `uv run --no-project --python 3.13 --with microsoft-agents-activity==1.10.0 --with pyjwt snippets\routines_mention.py` (1.10.0 imports `jwt` without declaring PyJWT; the sample gets it through azure-identity) | Nothing; it prints the routing table offline | Nothing |
+| 14 | `snippets\skills.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\skills.py` | `FOUNDRY_PROJECT_ENDPOINT` | Skill `product-support`: `project.skills.delete("product-support")` |
+| 14 | `snippets\skills_beta.py` (the "before") | Same, with `azure-ai-projects==2.11.0` | Same | Same skill |
+| 14 | `snippets\skills.ts` | In a temporary folder outside the repo: `npm init -y`, set `"type": "module"`, `npm install @azure/ai-projects@2.12.0 @azure/identity`, copy the file, then `node skills.ts` (Node.js 23.6 or later strips the types) | Same | Same skill |
+| 15 | `snippets\connection_authorization.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\connection_authorization.py` | `FOUNDRY_AGENT_NAME`, `FOUNDRY_OAUTH_CONNECTION_NAME`, `AGENT_BLUEPRINT_CLIENT_ID`, `AZURE_TENANT_ID`, `CLIENT_APP_ID`; a test user and a test OAuth connection | A user grant: `project.agents.revoke_authorization(agent, connection)` |
+| 16 | `snippets\egress_rules.py` | `uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\egress_rules.py` | `FOUNDRY_HOSTED_AGENT_NAME`, `FOUNDRY_AGENT_CONTAINER_IMAGE`; a test hosted-agent image; credential rules enabled on the subscription; responses protocol 2.0.0 or later | An agent version: `project.agents.delete_version(agent, version)` |
+| 17 | `snippets\snapshot_hooks.py` | `uv run --no-project --python 3.13 --with azure-ai-agentserver-responses==2.4.0 --with azure-ai-agentserver-core==2.3.0 --with azure-ai-projects==2.11.0 --with azure-identity snippets\snapshot_hooks.py` with `$env:AGENT_HOST='127.0.0.1'` (it binds 0.0.0.0 otherwise), then POST to `http://127.0.0.1:8088/responses` | `FOUNDRY_PROJECT_ENDPOINT`. To test the hooks for real, deploy with snapshots enabled as the foundry-samples #1226 README describes | A local server; stop it. Delete any hosted agent you deploy |
+| 18 | `snippets\routines_mention.py` | `uv run --no-project --python 3.13 --with microsoft-agents-activity==1.10.0 --with pyjwt snippets\routines_mention.py` (1.10.0 imports `jwt` without declaring PyJWT; the sample gets it through azure-identity) | Nothing; it prints the routing table offline | Nothing |
 
 - [ ] Record each result (pass or the exact error) in the slide's notes, and
       remove that slide's `TODO (work laptop)` line only after a real run.

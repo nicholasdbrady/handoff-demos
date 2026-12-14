@@ -30,7 +30,7 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .slidev-layout :is(p, .lede, .caption) + :is(p, .lede, .caption) { margin-top: var(--bf-gap); }
 .slidev-layout .lede { font-size: var(--bf-text); line-height: 1.3; max-width: none; color: var(--ink); }
 .slidev-layout .caption { font-size: var(--bf-text); line-height: 1.3; color: var(--ink-soft); }
-.slidev-layout .badge { display: inline-block; border: 1px solid var(--accent); padding: 6px 14px; font-size: var(--bf-text); line-height: 1.3; border-radius: 5px; margin: 0; }
+.slidev-layout .badge { display: inline-block; border: 1px solid var(--accent); padding: 6px 14px; font-size: var(--bf-text); line-height: 1.3; border-radius: var(--radius-control); margin: 0; }
 .slidev-layout .kicker { margin: 0 0 var(--bf-gap); }
 
 .slidev-page .slidev-layout pre { font-size: var(--bf-text) !important; line-height: 44px !important; padding: 8px 20px !important; margin: 0; border: 1px solid var(--rule); }
@@ -110,8 +110,62 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .freehand-chip { white-space: nowrap; padding: 2px 12px; border-radius: var(--radius-control); background: var(--surface-hover); color: var(--accent-strong); font-family: var(--font-mono); font-weight: 600; }
 .freehand-error { color: var(--error-text); }
 .freehand-live .freehand-mark { color: var(--accent); }
-.freehand-live.hf-live .hf-call { flex: none; }
-.slidev-page .slidev-layout .hf-live .hf-reply { flex: none; height: 176px; max-height: none; }
-.slidev-page .slidev-layout .hf-live :is(.hf-call, .hf-reply) pre { margin: 0; border: 0; padding: 0 !important; background: transparent !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hf-live .hf-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 60px; }
+.hf-live .hf-tabs { display: flex; align-items: stretch; gap: 0; min-height: 48px; flex: none; }
+.hf-live .hf-tabs button { padding: 4px 8px; border: 0; border-radius: 0; background: transparent; color: var(--ink-soft); }
+.hf-live .hf-tabs button[aria-pressed='true'] { background: var(--surface-hover); color: var(--accent-strong); font-weight: 700; }
+.hf-live .hf-workspace { flex: 1; min-height: 0; padding: 8px 24px; }
+.hf-live .hf-code-view { flex: 1; min-height: 0; overflow: auto; }
+.hf-live .hf-code-view .freehand-code { max-height: none; }
+.hf-live .hf-response-view { display: flex; flex: 1; flex-direction: column; min-height: 0; gap: 4px; }
+.slidev-page .slidev-layout .hf-live .hf-reply { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+.slidev-page .slidev-layout .hf-workspace .freehand-code pre { margin: 0; border: 0; padding: 0 !important; background: transparent !important; white-space: pre-wrap; overflow-wrap: anywhere; }
 .hf-live .freehand-actions { flex: none; }
-.hf-live .hf-detail { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-soft); }
+.hf-live .freehand-bar { flex: none; gap: 8px; }
+.hf-live .hf-deployments { gap: 8px; }
+.hf-live .hf-deployments button { display: flex; align-items: center; gap: 8px; padding: 2px 12px; }
+.hf-live .hf-deployments button span:first-child { font-weight: 700; }
+.hf-live .hf-deployments button[data-state='provisioning'] { border-color: var(--live); }
+.hf-live .hf-deployments button[data-state='failed'],
+.hf-live .hf-deployments button[data-state='status-unavailable'] { color: var(--error-text); }
+.hf-live .freehand-primary:disabled { opacity: .55; cursor: not-allowed; }
+.hf-live .freehand-primary:disabled:hover { background: var(--button-bg); border-color: var(--button-bg); }
+.hf-live .hf-empty { margin: 0; padding-top: 8px; color: var(--ink-soft); }
+.hf-live .hf-feedback { display: grid; gap: 8px; }
+.hf-live .hf-feedback strong { color: var(--error-text); }
+.hf-live .hf-feedback p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hf-live .hf-feedback .hf-recovery { color: var(--ink-soft); }
+.hf-live[data-state='running'] .hf-empty { color: var(--ink); }
+/* SDK desk (slides 14-18): the tabs and run button share the status badge's
+   row, so the code keeps the room under Scenario and Benefit. */
+.slidev-layout.release-note { display: flex; flex-direction: column; }
+.slidev-layout.release-note .rn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 60px; }
+.slidev-layout.release-note .rn-head .badge { flex: none; margin: 0; white-space: nowrap; }
+.sdk-toolbar { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.sdk-toolbar button { flex: none; font: inherit; border-radius: var(--radius-control); cursor: pointer; transition: background-color var(--duration-state), border-color var(--duration-state); }
+.sdk-toolbar button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sdk-toolbar .sdk-tabs { display: flex; align-items: stretch; min-height: 48px; }
+.sdk-toolbar .sdk-tabs button { padding: 4px 10px; border: 0; border-radius: 0; background: transparent; color: var(--ink-soft); }
+.sdk-toolbar .sdk-tabs button:hover { color: var(--ink); }
+.sdk-toolbar .sdk-tabs button[aria-pressed='true'] { background: var(--surface-hover); color: var(--accent-strong); font-weight: 700; }
+.sdk-toolbar .freehand-primary { padding: 6px 20px; border: 1px solid var(--button-bg); background: var(--button-bg); color: var(--button-text); font-weight: 700; }
+.sdk-toolbar .freehand-primary:hover { background: var(--button-hover); border-color: var(--button-hover); }
+.sdk-toolbar .freehand-primary:disabled { opacity: .55; cursor: not-allowed; background: var(--button-bg); border-color: var(--button-bg); }
+.slidev-layout .freehand-live.sdk-live { flex: 1; height: auto; min-height: 0; margin-top: 0; }
+.sdk-live .sdk-workspace { padding: 8px 24px; }
+.sdk-live .sdk-view { flex: 1; min-height: 0; overflow: auto; scrollbar-color: var(--control-border) transparent; }
+.slidev-page .slidev-layout .sdk-code pre { border: 0; padding: 0 !important; background: transparent !important; }
+.sdk-live .sdk-code .slidev-monaco-container { border: 0; }
+.sdk-live .sdk-flow { display: flex; align-items: center; justify-content: center; }
+.sdk-live .sdk-flow .mermaid { width: 100%; }
+.sdk-live .sdk-response { display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+.slidev-layout .sdk-live ol.sdk-log { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); scrollbar-color: var(--control-border) transparent; }
+.slidev-layout .sdk-live .sdk-log li { margin: 0; padding: 0 8px; line-height: 44px; color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.slidev-layout .sdk-live .sdk-log li[data-tone='ok'] { color: var(--ink); font-weight: 600; }
+.slidev-layout .sdk-live .sdk-log li[data-tone='warn'] { background: var(--error-bg); color: var(--error-text); font-weight: 700; }
+.slidev-layout .sdk-live .sdk-log li.sdk-empty { color: var(--ink-soft); font-family: var(--font-sans); font-weight: 400; }
+.sdk-live .sdk-feedback { color: var(--ink); }
+.sdk-live .sdk-feedback strong { color: var(--error-text); }
+@media (max-height: 800px) {
+  .slidev-layout .freehand-live { height: 530px; }
+}

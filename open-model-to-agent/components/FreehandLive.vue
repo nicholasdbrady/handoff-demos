@@ -16,7 +16,7 @@ type DemoEvent =
   | { kind: 'result'; passed: boolean; message: string; answer?: Answer }
 
 const MAX_TURNS = 8
-const OFFLINE = 'Runner offline. Start snippets/freehand_live.py (README, slide 13), then run again.'
+const OFFLINE = 'Runner offline. Start snippets/freehand_live.py (README, slide 11), then run again.'
 const ghostTools = ['read_csv(path)', 'filter_batch(rows, id)', 'drop_void(rows)', 'latest_revision(fixes)', 'apply_corrections(rows)', 'sum_cents(rows)']
 
 const state = ref<State>('ready')

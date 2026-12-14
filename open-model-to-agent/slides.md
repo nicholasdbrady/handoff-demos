@@ -65,11 +65,12 @@ class: chapter
 ---
 
 <div class="display">Hugging Face's hf-azure<br>deploys to Foundry.</div>
-<p class="lede">Choose. Deploy. Call. Delete.</p>
+<p class="lede">Choose. Deploy. Call.</p>
 
 <!--
 SAY: "hf-azure is an open-source extension for the Hugging Face CLI, built by
-Hugging Face. We'll choose a model, deploy it, call it, and delete it."
+Hugging Face. We'll choose a model and deploy it live. While it spins up,
+we'll look at Freehand, then come back and call it."
 
 SAY: "A model endpoint, a harness, and agent hosting are three separate
 choices. The model endpoint is where the model runs; hf-azure deploys it to
@@ -77,15 +78,16 @@ Foundry Managed Compute. The harness is what gives the model tools, files, and
 a session. Agent hosting is where the agent process runs. This demo covers the
 first choice."
 
-FALLBACK: Hard rule: at 08:08, switch to the prepared endpoint or the static
-walkthrough. No live provisioning wait. Hard out 08:21.
+FALLBACK: the prepared deployment `handoff-dec14-gemma4` stays up as the
+backup for the return beat. Start the live deploy by 08:11 at the latest;
+hard out of this block 08:13.
 
 SCENE: Standout or Side-by-side.
 
 Moved from screen (broadcast pass): the old title "Open model to Foundry." and
 the caption "hf-azure: an open-source CLI extension by Hugging Face."
 
-08:03-08:21 (18 min). Lead demo. Nick promised this demo publicly on Dec 9,
+08:03-08:13 (10 min), plus the 08:28-08:33 return beat after Freehand. Lead demo. Nick promised this demo publicly on Dec 9,
 after the Dec 8 Microsoft Developer spotlight.
 
 Demo thesis from the brief: a model endpoint, a coding harness, and an agent
@@ -114,51 +116,61 @@ https://pypi.org/pypi/hf-azure/json
 class: code-slide
 ---
 
-# You install hf-azure, then sign in off-screen.
+# hf-azure brings Hub models to Foundry.
+
+<div class="flow">
+<div class="flow-node"><strong>Hugging Face Hub</strong><span>open model</span></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="flow-node"><strong>hf azure</strong><span>CLI extension</span></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="flow-node"><strong>Microsoft Foundry</strong><span>your GPU endpoint</span></div>
+</div>
 
 ```bash
 hf extensions install huggingface/hf-azure
 ```
 
-<p class="lede">Telemetry off: <code>HF_HUB_DISABLE_TELEMETRY=1</code></p>
-
 <!--
-SAY: "You can also install it from PyPI with uv tool install hf-azure, and run
-hf-azure instead of hf azure."
+SAY: "hf-azure is Hugging Face's open-source extension for their hf CLI. It
+takes a model from Hugging Face's collection on Foundry and deploys it to
+Foundry Managed Compute: a GPU in your subscription, behind an endpoint you
+call like OpenAI. One install, and hf gains an azure command."
 
-DEMO: in the real terminal, run the install, then set
-$env:HF_HUB_DISABLE_TELEMETRY = "1". Run az login and set
-AZURE_SUBSCRIPTION_ID and FOUNDRY_ACCOUNT_NAME off-screen.
+SAY (optional): "You can also install it from PyPI with uv tool install
+hf-azure, and run hf-azure instead of hf azure."
 
-SCENE: Standout or Side-by-side.
+DEMO: show the install line; you are already signed in. In the real
+terminal, az login, AZURE_SUBSCRIPTION_ID, FOUNDRY_ACCOUNT_NAME, and
+$env:HF_HUB_DISABLE_TELEMETRY = "1" are set off-screen before the show.
 
-Moved from screen (broadcast pass), the old code block:
-`export HF_HUB_DISABLE_TELEMETRY=1   # opt out of anonymous usage events`
-`az login                            # off-screen`
-`# AZURE_SUBSCRIPTION_ID and FOUNDRY_ACCOUNT_NAME: set off-screen`
-and the caption "Or `uv tool install hf-azure`, then run `hf-azure`."
+SCENE: Side-by-side (the diagram sits in the Standout facecam box).
+
+Moved from screen (live-demo pass, Dec 14): the telemetry line
+"Telemetry off: HF_HUB_DISABLE_TELEMETRY=1". Still set it off-screen.
+Telemetry, from the README: anonymous usage events with public catalog
+metadata only (models, templates, regions used).
 
 The hf-azure README: run az login and set AZURE_SUBSCRIPTION_ID and
 FOUNDRY_ACCOUNT_NAME. Keep sign-in, subscription IDs, tenant IDs, keys, and
 terminal history off capture.
 
-Telemetry, from the README: the CLI sends anonymous usage events with public
-catalog metadata only (models, templates, regions used). Disable with
-HF_HUB_DISABLE_TELEMETRY=1. PowerShell: $env:HF_HUB_DISABLE_TELEMETRY = "1"
+Diagram wording: "Hugging Face's collection on Foundry", not every Hub model.
+Managed Compute is a dedicated deployment billed per hour, not serverless.
 
 REHEARSAL (Dec 13): hf-azure v0.4.0 from the official tagged source lists
 models, deploy, deployments, accounts, capacity, and quota. The regular
 package mirror failed on this machine; use the isolated uv command in the
 runbook. Do not spend airtime on an installation demonstration.
 
-Source: https://github.com/huggingface/hf-azure#installation
+Sources: https://github.com/huggingface/hf-azure#installation
+https://huggingface.co/blog/alvarobartt/hf-azure-cli (Dec 2, 2026)
 -->
 
 ---
 class: code-slide
 ---
 
-# You compare templates before you spend.
+# A template sets the GPU, context, and price.
 
 ```bash
 hf azure microsoft-foundry models \
@@ -166,12 +178,18 @@ hf azure microsoft-foundry models \
   deployment-templates
 ```
 
-<p class="lede">GPU · context length · estimated $/hour</p>
-<p class="caption">Quota, region, and model terms apply.</p>
+<div class="chip-row">
+<span class="badge">1× A100 80 GB</span>
+<span class="badge">256k context</span>
+<span class="badge">≈ $3.95 / hour</span>
+</div>
+<p class="caption">Hugging Face tunes each template. Quota applies.</p>
 
 <!--
-SAY: "Hugging Face's extension shows the supported templates, context length,
-GPU, and estimated hourly price before you deploy."
+SAY: "A deployment template is Hugging Face's tested recipe for running this
+model: which GPU, how many, the serving engine, and the context length it
+supports. Pick one, and you see the estimated hourly price before you spend
+anything. Today's is one A100 with a 256k context, about four dollars an hour."
 
 SAY (moved from screen): "Each template sets the accelerator: NVIDIA A100,
 H100, H200, or AMD MI300X configurations. The context length is set by the
@@ -208,7 +226,7 @@ compute quota) and "capacity: Show the available accelerators" (comment moved
 from screen: available accelerators).
 
 TODO (live result): replace "gemma 4" and google/gemma-4-26B-A4B-it with the
-model chosen in rehearsal, on this slide, slides 5-7, and the hidden
+model chosen in rehearsal, on this slide, slides 5 and 12, and the hidden
 coding-agent slide. Recheck current templates; do not promise arbitrary Hub
 models or fixed capacity. If the chooser is unavailable, use the authors'
 static example and say so.
@@ -234,142 +252,64 @@ Source: https://huggingface.co/blog/alvarobartt/hf-azure-cli (Dec 2, 2026)
 class: code-slide
 ---
 
-# A deployment takes about 20 minutes.
+# Deploy now. Call it in 20 minutes.
 
 ```bash
 hf azure microsoft-foundry deploy \
   google/gemma-4-26B-A4B-it \
-  --name my-gemma-4
+  --template 256k-nvidia-a100 \
+  --name gemma-4-live --no-wait
 ```
 
-<p class="lede">Bills until you delete it.</p>
+<div class="flow">
+<div class="flow-node"><strong>A100 in Foundry</strong><span>your quota</span></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="flow-node"><strong>Gemma 4 loads</strong><span>~20 minutes</span></div>
+<div class="arrow" aria-hidden="true"></div>
+<div class="flow-node"><strong>Endpoint</strong><span>OpenAI API</span></div>
+</div>
 
 <!--
-SAY: "Here is the command. I'm not going to make you wait for a deployment."
-If the prepared endpoint passes the morning smoke test, add: "We'll call
-one we prepared earlier."
+SAY: "Here's the deploy. One command: the model, the template we just
+picked, and a name. That name is what you'll pass as the model in requests.
+Foundry provisions the GPU, Hugging Face's template loads the weights and
+starts the server, and you get an OpenAI-compatible endpoint. It takes about
+20 minutes, so I'm using --no-wait. We'll go look at Freehand and come back to
+call it."
 
-SAY (moved from screen): "Deploy is one command and one deployment name. Then
-it takes about 20 minutes. That's the authors' estimate, and it can vary.
-Billing runs until you delete the deployment."
+SAY (billing, one line): "It bills by the hour from here until you delete it."
 
-DEMO: show the command; do not run it on air.
+DEMO: LIVE, billable. In the real terminal, run the command exactly as shown.
+It returns once the deployment is accepted. Optionally show
+`hf azure microsoft-foundry deployments status gemma-4-live` once, then move on.
+Note the clock time aloud: "it's 8:10, we'll check back around 8:30."
 
-FALLBACK: show the command and explain the wait and billing; no recording
-was made. If the endpoint is not ready, show the request shape on slide 6
-without presenting an example as a live reply.
+FALLBACK: the prepared deployment `handoff-dec14-gemma4` (same model and
+template) stays up as the backup. If the deploy command errors (quota,
+capacity, name in use), say what it said and continue; the return slide calls
+the backup. Do not retry on air.
 
 SCENE: Side-by-side.
 
-Moved from screen (broadcast pass): the old title "Deploy. Then wait about 20
-minutes." The command now wraps at 50 characters per line.
+Live-demo pass (Dec 14): Nick chose to deploy on air and come back after the
+Freehand block. Replaces "A deployment takes about 20 minutes." and the
+no-provisioning rule. `--no-wait` and `--template` (alias of
+--deployment-template, accepts the suffix) are from
+`hf azure microsoft-foundry deploy --help` (v0.4.0, checked Dec 14).
 
-README: "Deploying takes around 20 minutes, and you can stop billing with
-`hf azure microsoft-foundry deployments delete my-gemma-4` once you're done."
-Blog: "The command waits until the deployment is ready, which usually takes
-around 20 minutes."
+QUOTA (checked Dec 14 00:30 PT, swdn-resource): A100_80GB used 1 of 8 (the
+backup), so a second deployment fits. Recheck `quota` off-screen before 07:30.
 
-Never provision live on air. Reuse an approved overnight deployment; do not
-create a second one. The name on the slide is an example, not the live alias.
--->
+The name `gemma-4-live` is new; do not reuse the backup's name. Billing runs
+until deletion; delete both after the show (runbook section 8).
 
----
-class: code-slide
----
-
-# You call it with an OpenAI-compatible client.
-
-```python
-from openai import OpenAI
-
-client = OpenAI()  # URL and key are set off-screen
-prompt = "Group words by their first letter in Python."
-reply = client.chat.completions.create(
-    model="my-gemma-4",  # the deployment name
-    messages=[{"role": "user", "content": prompt}],
-)
-print(reply.choices[0].message.content)
-```
-
-<p class="caption">Chat Completions. Responses where supported.</p>
-
-<!--
-SAY (moved from screen): "Chat Completions works. Responses works where the
-model and template support it."
-
-DEMO: run it against the prepared endpoint from the real terminal, with
-OPENAI_BASE_URL, OPENAI_API_KEY, and HF_DEPLOYMENT_NAME set off-screen.
-Run snippets/hf_chat.py using the pinned command in the runbook.
-
-FALLBACK: if the call fails, show the request/response shape and say so.
-
-SCENE: Side-by-side.
-
-Fit edits (broadcast pass), moved from screen: the comment
-`# OPENAI_BASE_URL and OPENAI_API_KEY are set off-screen.`, the argument
-`max_completion_tokens=1024`, and the Hugging Face blog's full prompt "Write a
-Python function to group words by their first letter." The slide uses a
-shorter prompt with the same task, and names the result `reply`.
-
-Uses OpenAI's Python SDK as an OpenAI-compatible client (OpenAI's library).
-Prompt from the Hugging Face blog example; harmless and synthetic.
-
-NEVER render the README's endpoint/key export commands or their output on
-screen or stream. Set OPENAI_BASE_URL and OPENAI_API_KEY off-screen.
-
-Chat Completions compatibility is documented; Responses support depends on the
-model and template. One reply is not evidence that every API or tool works.
-
-TODO (live result): run once against the prepared endpoint in rehearsal and
-on air. If it fails, show the request/response shape and say so. Do not claim
-a live run from a recording.
-Source: https://github.com/huggingface/hf-azure#use-the-endpoint
+README: "Deploying takes around 20 minutes". Blog: "usually takes around 20
+minutes." The authors' estimate; it can vary.
 -->
 
 ---
 class: code-slide
 hide: true
----
-
-# You can put a coding agent on it.
-
-```bash
-hf azure microsoft-foundry opencode my-gemma-4
-```
-
-<p class="lede">Also: pi · hermes · codex</p>
-<p class="caption">Use a tool-calling model and a disposable toy project.</p>
-
-<!--
-HIDDEN BY DEFAULT. This optional beat appears only after you set hide: false.
-
-SAY (moved from screen): "hf-azure configures the endpoint and key for Pi,
-OpenCode, Hermes Agent, or OpenAI's Codex."
-
-DEMO: launch it in a disposable synthetic project, never this repository.
-
-FALLBACK: skip the beat if behind time or if rehearsal failed.
-
-SCENE: Standout or Side-by-side.
-
-Moved from screen (broadcast pass): the old title "Optional: put a coding
-agent on it." and the code comment `# Also: pi · hermes · codex`.
-
-Optional beat; skip if behind time. The README's launchers: pi, opencode,
-hermes, codex. Codex is OpenAI's coding agent; Pi, OpenCode, and Hermes Agent
-are third-party projects. Credit them, not Microsoft.
-
-Never run a shell agent against this repository, a work account, or private
-files. Use a disposable synthetic project.
-
-TODO (live result): decide whether to include this beat after rehearsal.
-Verify the chosen model supports tool calling with the chosen harness.
-TODO (live result): if rehearsal passes, change this slide's frontmatter to
-hide: false.
--->
-
----
-class: code-slide
 ---
 
 # Only a delete stops the billing.
@@ -382,6 +322,9 @@ hf azure microsoft-foundry deployments \
 <p class="lede">Closing the terminal is not cleanup.</p>
 
 <!--
+HIDDEN (live-demo pass, Dec 14): Nick cut the on-air delete; cleanup stays in
+the runbook. Set hide: false to restore it.
+
 SAY: "This deployment continues to incur compute charges until it is
 deleted. Closing the terminal is not cleanup."
 
@@ -430,7 +373,7 @@ Moved from screen (broadcast pass): the old title "Freehand in Agent
 Framework." and the caption "New Python and .NET samples. Existing framework
 components."
 
-08:21-08:33 (12 min). Featured block. Source walkthrough is the default:
+08:13-08:28 (15 min). Featured block; the live deployment finishes meanwhile. Source walkthrough is the default:
 no install, cloud call, or Docker run on air unless rehearsed separately.
 
 Four separate events, do not merge them:
@@ -788,6 +731,110 @@ ChatClientAgent agent = meteredChatClient.AsAIAgent(new ChatClientAgentOptions
     ChatOptions = new() { Instructions = BuildFreehandPrompt(), Tools = [bashTool] },
 });
 ```
+-->
+
+---
+class: code-slide
+---
+
+# It's ready. You call it like OpenAI.
+
+```python
+from openai import OpenAI
+
+client = OpenAI()  # URL and key are set off-screen
+prompt = "Group words by their first letter in Python."
+reply = client.chat.completions.create(
+    model="gemma-4-live",  # the deployment name
+    messages=[{"role": "user", "content": prompt}],
+)
+print(reply.choices[0].message.content)
+```
+
+<p class="caption">Chat Completions. Responses where supported.</p>
+
+<!--
+SAY: "Twenty minutes ago we started a deployment. Let's see if it's up."
+Then: "It's the OpenAI client you already use. Only the base URL, the key,
+and the model name change. Chat Completions works; Responses works where the
+model and template support it."
+
+DEMO: LIVE. In the real terminal, first
+`hf azure microsoft-foundry deployments status gemma-4-live`. When it shows
+Succeeded, run snippets/hf_chat.py with the pinned command in the runbook,
+HF_DEPLOYMENT_NAME=gemma-4-live. OPENAI_BASE_URL and OPENAI_API_KEY are set
+off-screen; the account endpoint and key are shared by both deployments.
+
+FALLBACK: if it is still provisioning, say so ("still loading; here's the one
+I started before the show"), set HF_DEPLOYMENT_NAME=handoff-dec14-gemma4
+off-screen, and run the same file. Never present the backup as the new one.
+
+SCENE: Side-by-side.
+
+Return beat (live-demo pass, Dec 14): moved here from after the deploy slide
+so the deployment has the Freehand block (about 20 minutes) to finish.
+
+Fit edits (broadcast pass), moved from screen: the comment
+`# OPENAI_BASE_URL and OPENAI_API_KEY are set off-screen.`, the argument
+`max_completion_tokens=1024`, and the Hugging Face blog's full prompt "Write a
+Python function to group words by their first letter." The slide uses a
+shorter prompt with the same task, and names the result `reply`.
+
+Uses OpenAI's Python SDK as an OpenAI-compatible client (OpenAI's library).
+Prompt from the Hugging Face blog example; harmless and synthetic.
+
+NEVER render the README's endpoint/key export commands or their output on
+screen or stream. Set OPENAI_BASE_URL and OPENAI_API_KEY off-screen.
+
+Chat Completions compatibility is documented; Responses support depends on the
+model and template. One reply is not evidence that every API or tool works.
+
+TODO (live result): run once against the prepared endpoint in rehearsal and
+on air. If it fails, show the request/response shape and say so. Do not claim
+a live run from a recording.
+Source: https://github.com/huggingface/hf-azure#use-the-endpoint
+-->
+
+---
+class: code-slide
+hide: true
+---
+
+# You can put a coding agent on it.
+
+```bash
+hf azure microsoft-foundry opencode gemma-4-live
+```
+
+<p class="lede">Also: pi · hermes · codex</p>
+<p class="caption">Use a tool-calling model and a disposable toy project.</p>
+
+<!--
+HIDDEN BY DEFAULT. This optional beat appears only after you set hide: false.
+
+SAY (moved from screen): "hf-azure configures the endpoint and key for Pi,
+OpenCode, Hermes Agent, or OpenAI's Codex."
+
+DEMO: launch it in a disposable synthetic project, never this repository.
+
+FALLBACK: skip the beat if behind time or if rehearsal failed.
+
+SCENE: Standout or Side-by-side.
+
+Moved from screen (broadcast pass): the old title "Optional: put a coding
+agent on it." and the code comment `# Also: pi · hermes · codex`.
+
+Optional beat; skip if behind time. The README's launchers: pi, opencode,
+hermes, codex. Codex is OpenAI's coding agent; Pi, OpenCode, and Hermes Agent
+are third-party projects. Credit them, not Microsoft.
+
+Never run a shell agent against this repository, a work account, or private
+files. Use a disposable synthetic project.
+
+TODO (live result): decide whether to include this beat after rehearsal.
+Verify the chosen model supports tool calling with the chosen harness.
+TODO (live result): if rehearsal passes, change this slide's frontmatter to
+hide: false.
 -->
 
 ---

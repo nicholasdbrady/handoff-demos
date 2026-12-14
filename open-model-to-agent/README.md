@@ -36,28 +36,31 @@ npm run dev
 Open the URL that Slidev prints, normally <http://localhost:3140/>. Add
 `/presenter` for notes. On Windows the server can bind to IPv6 `::1`, so use
 `localhost`, not `127.0.0.1`. Stop with Ctrl+C. Viewing the deck needs no
-Python or Azure sign-in; slide 13's opt-in live run uses the runner below.
+Python or Azure sign-in; slide 11's opt-in live run uses the runner below.
 
 | Slides | Segment | Show time (PT) | Slides with a live dependency |
 | --- | --- | --- | --- |
 | 1 | Cold open | 08:00–08:03 | None |
-| 2–7 | hf-azure to Foundry (lead demo) | 08:03–08:21 | 3–7, hidden coding-agent slide |
-| 8–13 | Freehand in Agent Framework | 08:21–08:33 | 11, 12, 13, hidden acceptance-check slide |
-| 14–19 | SDK and sample desk | 08:33–08:45 | 14, 15–19 (snippets checked offline only) |
-| 20 | Close | 08:58–09:00 | None |
+| 2–5 | hf-azure: choose, then deploy live (lead demo) | 08:03–08:13 | 3–5 (slide 5 starts a billable deployment) |
+| 6–11 | Freehand in Agent Framework (the deployment finishes meanwhile) | 08:13–08:28 | 9, 10, 11, hidden acceptance-check slide |
+| 12 | hf-azure return: call the live deployment | 08:28–08:33 | 12, hidden coding-agent slide |
+| 13–18 | SDK and sample desk | 08:33–08:45 | 13, 14–18 (snippets checked offline only) |
+| 19 | Close | 08:58–09:00 | None |
 
 The 08:45–08:58 audience-question and Q&A segments are not in this deck.
 
-Slides 1–3, 7, 8, 14, and 20 also clear the Standout scene's ticker band
+Slides 1, 2, 6, 13, and 19 also clear the Standout scene's ticker band
 and provisional facecam box. The others carry `SCENE: Side-by-side` in their
 notes.
 
-Two slides use `hide: true` and do not appear in the presentation or presenter
+Three slides use `hide: true` and do not appear in the presentation or presenter
 view until you change them to `hide: false`:
 
-- **You can put a coding agent on it.** (after slide 6). Show it only if
+- **Only a delete stops the billing.** (after slide 5). Cut from the live
+  show; cleanup is in section 8.
+- **You can put a coding agent on it.** (after slide 12). Show it only if
   rehearsal confirms a tool-calling model works with the chosen harness.
-- **Our rehearsal answers three questions.** (after slide 13). Show it only
+- **Our rehearsal answers three questions.** (after slide 12 and the coding-agent slide). Show it only
   with values from a real rehearsal run.
 
 Slide numbers after a hidden slide increase by one when you show it.
@@ -82,7 +85,7 @@ Copy-Item .env.example .env
 | `<FOUNDRY_ACCOUNT_NAME>` | Foundry resource used by hf-azure and the project |
 | `<FOUNDRY_PROJECT_NAME>` | Foundry project for the Freehand model deployment |
 | `<HF_MODEL_ID>` | Hugging Face model in the Foundry collection |
-| `<DEPLOYMENT_NAME>` | hf-azure deployment name; replaces `my-gemma-4` on slides 4–7 and the hidden coding-agent slide |
+| `<DEPLOYMENT_NAME>` | hf-azure deployment name; the live deployment is `gemma-4-live` on slides 5 and 12 and the hidden coding-agent slide; the backup is `handoff-dec14-gemma4` |
 | `<FREEHAND_MODEL>` | Model deployment name for the Freehand samples |
 
 ### 1. Subscription, resource group, and region
@@ -122,7 +125,7 @@ Copy-Item .env.example .env
 - [ ] If you plan to show the hidden coding-agent slide, choose a model that supports tool calling.
 - [ ] Record model, template, accelerator, context length, estimated hourly
       price, and region in slide 4's notes. Replace the authors' example model
-      and `my-gemma-4` on slides 4–7 and the hidden coding-agent slide.
+      and the deployment name on slides 5 and 12 and the hidden coding-agent slide.
 
 ### 4. Rehearsal and recording fallback (Sunday, December 13)
 
@@ -140,7 +143,7 @@ Copy-Item .env.example .env
       ```
 
 - [ ] In the same off-screen shell, set `HF_DEPLOYMENT_NAME` to the prepared
-      deployment name. From this deck directory, run the slide 6 request:
+      deployment name. From this deck directory, run the slide 12 request:
       `uv run --no-project --isolated --with openai==3.65.0 snippets\hf_chat.py`.
       This makes one real, bounded request. Optionally launch a coding
       agent on a disposable toy project. If it works, set the coding-agent slide
@@ -156,15 +159,20 @@ deploying in the morning, or the full elapsed time if keeping it overnight.
 - [ ] **By 06:45 PT:** if the rehearsal deployment was kept overnight, check
       it rather than creating another. Otherwise start the deployment, earlier
       if the rehearsal took much longer than 20 minutes.
-- [ ] **By 07:30 PT:** smoke-test the slide 6 request off screen.
-- [ ] **07:40 PT gate:** if it is not ready, plan to use the recording and the
-      static walkthrough, and say "I'll walk through" in the cold open.
-- [ ] **On air, 08:08 PT:** switch to the prepared endpoint or static
-      walkthrough. Hard out 08:21.
+- [ ] **By 07:30 PT:** smoke-test the slide 12 request off screen against the backup.
+- [ ] **By 07:30 PT:** off screen, confirm A100_80GB quota has room for a
+      second instance (`hf azure microsoft-foundry quota`; Dec 14 00:30 PT:
+      1 of 8 used) and that `gemma-4-live` is not already a deployment name.
+- [ ] **On air, slide 5, by 08:11 PT:** run the deploy command on the slide
+      (`--no-wait`). It is billable and keeps the backup up.
+- [ ] **On air, slide 12, about 08:28 PT:** run
+      `hf azure microsoft-foundry deployments status gemma-4-live`. If it has
+      succeeded, call it. Otherwise say so and call the backup,
+      `handoff-dec14-gemma4`, by setting `HF_DEPLOYMENT_NAME` off screen.
 
 ### 6. Freehand model deployment, pricing, and runs
 
-**Slide 13 (Python, Windows PowerShell or a shell on the same host as
+**Slide 11 (Python, Windows PowerShell or a shell on the same host as
 Slidev):** Start Docker in Linux-container mode, then run the following in a
 separate terminal from `open-model-to-agent`. Set the two Foundry variables
 in that terminal and use the existing Azure CLI sign-in. Do not expose the
@@ -175,7 +183,7 @@ docker pull python:3.13-slim
 uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\freehand_live.py
 ```
 
-In the Slidev dev server, open slide 13 and click **Run live** to make a bounded
+In the Slidev dev server, open slide 11 and click **Run live** to make a bounded
 billable inference run. The browser sends no prompts or credentials. The model
 chooses commands in an offline disposable container; a host-side answer key
 checks the exact total and citations. Input tokens are provider-reported and
@@ -205,9 +213,9 @@ proxy; use the presenter-note fallback there.
       `dotnet/samples/02-agents/Harness/Harness_Step06_Freehand`: `dotnet run --tl:off`.
 - [ ] Use the `agent-framework-builder-python` or `agent-framework-builder-dotnet`
       skill with Microsoft Learn MCP to verify APIs. In particular, confirm
-      `DockerShellTool` default container flags before slide 12 calls them
+      `DockerShellTool` default container flags before slide 10 calls them
       framework defaults.
-- [ ] **Acceptance check (hidden slide after slide 13):** Did the model edit `transcript.jsonl`?
+- [ ] **Acceptance check (hidden slide after slide 12):** Did the model edit `transcript.jsonl`?
       Did the ledger tests pass? What did it cost? The .NET sample prints
       `Transcript edits: N (reverted: M)`. For Python, inspect the bash commands
       that touch the transcript. Record model, date, and prices. Fill the slide,
@@ -219,20 +227,20 @@ proxy; use the presenter-note fallback there.
 - [ ] On Sunday or Monday, recheck the registries and official feeds named in
       the editorial brief. Add only verified material changes.
 - [ ] Find Microsoft Learn pages for preview connection authorization and
-      hosted-agent egress credential rules; add them to the notes of slides 16
-      and 17. On December 12, only the AgentBlueprint endpoint page (default
+      hosted-agent egress credential rules; add them to the notes of slides 15
+      and 16. On December 12, only the AgentBlueprint endpoint page (default
       scope `api://<agent-blueprint-client-id>/access_agent`) and adjacent
-      RAI-policy egress pages were found. Slide 16's scope is an inference from
+      RAI-policy egress pages were found. Slide 15's scope is an inference from
       the SDK wording; verify it.
 - [ ] Decide whether to add the Agent Framework migration ledger and the .NET
-      Foundry Local sample (microsoft/agent-framework#10644) to slides 14–19.
+      Foundry Local sample (microsoft/agent-framework#10644) to slides 13–18.
 - [ ] Rehearse the snippets off stream. The Python GA Skills create/read/delete
       flow was verified December 13 with a unique, disposable skill name.
       The JS Skills and preview flows have not been verified against Azure.
 
 Each snippet reads placeholders from environment variables and signs in with
 `DefaultAzureCredential` (or `InteractiveBrowserCredential` for the user in
-slide 16). Set the variables in your shell or `.env`, never on a slide. From
+slide 15). Set the variables in your shell or `.env`, never on a slide. From
 this folder, `uv run` builds a temporary environment with the pins shown, so
 nothing is installed into the repository:
 
@@ -248,7 +256,7 @@ nothing is installed into the repository:
 
 - [ ] Record each result (pass or the exact error) in the slide's notes, and
       remove that slide's `TODO (work laptop)` line only after a real run.
-- [ ] Slide 15's Monaco diff shows an excerpt of `skills_beta.py` and
+- [ ] Slide 14's Monaco diff shows an excerpt of `skills_beta.py` and
       `skills.py` (the version pin and the `create` call). If you edit those
       lines in either file, edit the diff in `slides.md` too; `npm run dev`
       and `npm run build` stop with an error while a shown line is missing
@@ -258,8 +266,10 @@ nothing is installed into the repository:
 
 ### 8. Cleanup after the show
 
-- [ ] `hf azure microsoft-foundry deployments delete <DEPLOYMENT_NAME> --wait`.
-      Verify the exact name off screen first. Closing the terminal is not cleanup.
+- [ ] Delete both hf-azure deployments, `gemma-4-live` and
+      `handoff-dec14-gemma4`:
+      `hf azure microsoft-foundry deployments delete <DEPLOYMENT_NAME> --wait`.
+      Verify each exact name off screen first. Closing the terminal is not cleanup.
 - [ ] Run `hf azure microsoft-foundry deployments list` to confirm deletion.
 - [ ] Review whether `<FREEHAND_MODEL>` should stay deployed.
 - [ ] Remove leftover sandbox containers: `docker ps --filter name=af-shell-`,
@@ -281,15 +291,15 @@ npm run build
 The deck has one layout (`layouts\release-note.vue`), Monaco, Mermaid, and
 Shiki setup files in `setup\`, and runnable snippets in `snippets\`. It has no
 automated tests. `vite.config.ts` adds one local plugin that fails dev and build
-start if slide 15's inline diff shows a line that is not in the snippet files.
+start if slide 14's inline diff shows a line that is not in the snippet files.
 Slidev 53 logs a known Twoslash/FloatingVue `Popper` error in development; other
 console errors are failures.
 
-Slide 15's diff is read-only: a click or Tab into it returns focus to the slide
+Slide 14's diff is read-only: a click or Tab into it returns focus to the slide
 (`setup\monaco.ts`), so arrow keys, PageDown, and Space keep navigating.
 Editable Monaco editors keep focus as usual.
 
-If Monaco on slide 15 shows the wrong colours after you add or change a file in
+If Monaco on slide 14 shows the wrong colours after you add or change a file in
 `setup\`, your browser has cached an old module: hard-reload the page (Ctrl+F5).
 
 ## Sources

@@ -1,4 +1,4 @@
-"""Loopback-only, Freehand-inspired Python runner for slide 13."""
+"""Loopback-only, Freehand-inspired Python runner for slide 11."""
 
 import json
 import os

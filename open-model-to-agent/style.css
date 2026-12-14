@@ -42,6 +42,13 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .slidev-layout.chapter .display + .lede { margin-top: 0; color: var(--ink-soft); }
 .slidev-layout.chapter .cta-url { font-family: var(--font-sans); font-size: 52px; font-weight: 700; line-height: 1.15; color: var(--ink); margin: 0; }
 
+.slidev-layout .flow { display: flex; gap: var(--space-3); align-items: stretch; margin: var(--space-4) 0; }
+.slidev-layout .flow-node { flex: 1; padding: 20px 26px; border: 1px solid var(--rule); border-radius: var(--radius-panel); background: var(--surface-raised); }
+.slidev-layout .flow-node strong { display: block; font-size: var(--bf-text); line-height: 1.2; }
+.slidev-layout .flow-node span { display: block; margin-top: 4px; color: var(--ink-soft); }
+.slidev-layout .arrow { flex: none; align-self: center; position: relative; width: 35px; border-top: 2px solid var(--accent); }
+.slidev-layout .arrow::after { content: ''; position: absolute; right: 0; top: -6px; width: 10px; height: 10px; border-right: 2px solid var(--accent); border-top: 2px solid var(--accent); transform: rotate(45deg); }
+.slidev-layout .chip-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0 var(--bf-gap); }
 .slidev-layout .tbd { font-family: var(--font-mono); color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
 .slidev-layout .check-list { list-style: none; margin: 0; padding: 0; }
 .slidev-layout .check-list li { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: baseline; padding: 12px 0; margin: 0; border-bottom: 1px solid var(--rule); }

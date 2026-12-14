@@ -610,14 +610,20 @@ clicks: 3
 <FreehandLive :clicks="$clicks" :render-context="$renderContext" :go-to-click="(click) => $nav.go($nav.currentSlideNo, click)" />
 
 <!--
-SAY: "The model gets one tool: a shell."
+SAY: "Here's the job: an 18,005-row ledger and a corrections file. Total
+batch H17. Only posted rows count, and when a row was corrected twice, the
+latest revision wins. There's a void row and stale corrections hiding in
+there, so it's easy to get wrong. The model gets one tool: a shell."
 
-[click] SAY: "No CSV reader, no filter, no reconciler. We give it the goal,
-not the extractor."
+[click] SAY: "Normally you'd do one of two things. Paste the file into the
+prompt: that's about a hundred thousand tokens. Or write tools for every
+step. Freehand does neither. We give it the goal, not the extractor."
 
 [click] SAY: "Watch what it builds." (This click starts the live run.)
 
-[click] SAY: "That's what it built, and the host checked the answer." Then,
+[click] SAY: "That's what it built, and the host checked the answer." Point
+at the meter: "Five or six thousand tokens across the whole run, not a
+hundred thousand. It read the data with code, not with context." Then,
 what the samples do not prove (moved from a cut slide): "Three things
 these samples don't prove. A new API: they compose existing Agent Framework
 components. A production sandbox: both are educational samples with tight,
@@ -628,8 +634,8 @@ Ask chat: "Which should your harness control, and which can the model choose:
 tools, working memory, stopping conditions, or all three?"
 
 DEMO: Start the local Python runner beforehand. The clicker drives three beats:
-click 1 strikes through helper tools you would otherwise define (an
-illustrative list); click 2 starts the live run; click 3 pins the longest
+the panel shows the task and the two usual approaches; click 1 strikes
+through both (the six tools are an illustrative list); click 2 starts the live run; click 3 pins the longest
 command, usually the script it wrote. Click 3 is also a buffer: an extra press
 during the run stays on this slide. Only the main slide window starts a run;
 presenter view and previews never call the model. The Run live button
@@ -642,7 +648,9 @@ the same morph, and the mouse wheel scrolls long scripts. The total and evidence
 are the model's own answer (the total gets Slidev's hand-drawn underline); "Verified" means the host checked both the total
 and exact source rows. The runner asks for short, readable scripts because they
 appear on screen. It is a synthetic task with real inference, not
-a head-to-head harness comparison. The model may solve it without writing a
+a head-to-head harness comparison. "≈ 100k" is ledger.csv's 405,828
+characters divided by 4, the meter's own estimate; the meter's token count
+is cumulative input tokens across all turns. The model may solve it without writing a
 reusable file or editing its transcript; describe only what it actually does.
 
 FALLBACK: Show the pinned Python sample's labeled example output, or recap
@@ -739,19 +747,7 @@ class: code-slide
 
 # It's ready. You call it like OpenAI.
 
-```python
-from openai import OpenAI
-
-client = OpenAI()  # URL and key are set off-screen
-prompt = "Group words by their first letter in Python."
-reply = client.chat.completions.create(
-    model="gemma-4-live",  # the deployment name
-    messages=[{"role": "user", "content": prompt}],
-)
-print(reply.choices[0].message.content)
-```
-
-<p class="caption">Chat Completions. Responses where supported.</p>
+<HfChatLive :render-context="$renderContext" />
 
 <!--
 SAY: "Twenty minutes ago we started a deployment. Let's see if it's up."
@@ -759,15 +755,17 @@ Then: "It's the OpenAI client you already use. Only the base URL, the key,
 and the model name change. Chat Completions works; Responses works where the
 model and template support it."
 
-DEMO: LIVE. In the real terminal, first
-`hf azure microsoft-foundry deployments status gemma-4-live`. When it shows
-Succeeded, run snippets/hf_chat.py with the pinned command in the runbook,
-HF_DEPLOYMENT_NAME=gemma-4-live. OPENAI_BASE_URL and OPENAI_API_KEY are set
-off-screen; the account endpoint and key are shared by both deployments.
+DEMO: LIVE, in the slide. The two chips show each deployment's real state
+from `hf azure microsoft-foundry deployments status` (the adapter rechecks every
+15 seconds; the chips refresh while the slide is open). With "live · Succeeded", click "Call it
+live": the reply streams from gemma-4-live, then the meter shows first-token
+time, total time, and tokens. The model= line on screen always names the
+selected deployment. Requires snippets/hf_live.py running (README).
 
-FALLBACK: if it is still provisioning, say so ("still loading; here's the one
-I started before the show"), set HF_DEPLOYMENT_NAME=handoff-dec14-gemma4
-off-screen, and run the same file. Never present the backup as the new one.
+FALLBACK: if live is not Succeeded, say what it shows ("still loading"),
+click the backup chip, and say "here's the one I started before the show."
+The code and caption then name handoff-dec14-gemma4. Never present the
+backup as the new one. Terminal fallback: snippets/hf_chat.py.
 
 SCENE: Side-by-side.
 
@@ -785,6 +783,9 @@ Prompt from the Hugging Face blog example; harmless and synthetic.
 
 NEVER render the README's endpoint/key export commands or their output on
 screen or stream. Set OPENAI_BASE_URL and OPENAI_API_KEY off-screen.
+
+Moved from screen (live pass): the caption "Chat Completions. Responses where
+supported." and the import/print lines; the slide streams with stream=True.
 
 Chat Completions compatibility is documented; Responses support depends on the
 model and template. One reply is not evidence that every API or tool works.

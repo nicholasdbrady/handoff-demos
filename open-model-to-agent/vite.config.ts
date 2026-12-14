@@ -44,6 +44,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api/freehand/run': 'http://127.0.0.1:3141',
+      '/api/hf': 'http://127.0.0.1:3142',
     },
     fs: {
       allow: [

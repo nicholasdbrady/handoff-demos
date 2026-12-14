@@ -165,10 +165,30 @@ deploying in the morning, or the full elapsed time if keeping it overnight.
       1 of 8 used) and that `gemma-4-live` is not already a deployment name.
 - [ ] **On air, slide 5, by 08:11 PT:** run the deploy command on the slide
       (`--no-wait`). It is billable and keeps the backup up.
-- [ ] **On air, slide 12, about 08:28 PT:** run
-      `hf azure microsoft-foundry deployments status gemma-4-live`. If it has
-      succeeded, call it. Otherwise say so and call the backup,
-      `handoff-dec14-gemma4`, by setting `HF_DEPLOYMENT_NAME` off screen.
+- [ ] **Before the show:** start the slide 12 adapter (below) off screen.
+- [ ] **On air, slide 12, about 08:28 PT:** the slide's chips show each
+      deployment's state. If `live · Ready`, click **Call it live**. Otherwise
+      say so, click the `backup` chip, and call `handoff-dec14-gemma4`.
+
+**Slide 12 adapter (off screen, same host as Slidev).** It keeps the
+endpoint URL and key in its own process, accepts only the two deployment names,
+sends one fixed prompt, and streams the reply to the slide through the Vite
+proxy on loopback port 3142. Never show this terminal.
+
+```powershell
+$env:AZURE_SUBSCRIPTION_ID = '<subscription id>'
+$env:FOUNDRY_ACCOUNT_NAME = '<FOUNDRY_ACCOUNT_NAME>'
+$env:HF_HUB_DISABLE_TELEMETRY = '1'
+$pin = 'hf-azure @ git+https://github.com/huggingface/hf-azure@3281edd9cda6ee5c304df9e8337b0873450f387d'
+$env:OPENAI_BASE_URL = (uv run --no-project --isolated --with $pin hf-azure microsoft-foundry accounts info -o json | ConvertFrom-Json).openai_base_url
+$env:OPENAI_API_KEY = (uv run --no-project --isolated --with $pin hf-azure microsoft-foundry accounts keys -o json | ConvertFrom-Json).key1
+uv run --no-project --isolated --python 3.13 --with openai==3.65.0 snippets\hf_live.py
+```
+
+It checks both deployments' status every 15 seconds with the pinned
+hf-azure (override with `HF_AZURE_CMD="hf azure"`). Deployment names default
+to `gemma-4-live` and `handoff-dec14-gemma4` (`HF_LIVE_DEPLOYMENT`,
+`HF_BACKUP_DEPLOYMENT`). Restart Slidev after changing `vite.config.ts`.
 
 ### 6. Freehand model deployment, pricing, and runs
 

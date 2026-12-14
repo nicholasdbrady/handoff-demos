@@ -17,10 +17,12 @@ type DemoEvent =
 
 const MAX_TURNS = 8
 const OFFLINE = 'Runner offline. Start snippets/freehand_live.py (README, slide 11), then run again.'
-const ghostTools = ['read_csv(path)', 'filter_batch(rows, id)', 'drop_void(rows)', 'latest_revision(fixes)', 'apply_corrections(rows)', 'sum_cents(rows)']
+// ledger.csv is 405,828 characters: about 100k tokens at the meter's chars / 4.
+const FILE_TOKENS = '≈ 100k'
+const alternatives = [`Paste 18,005 rows into the prompt · ${FILE_TOKENS} tokens`, 'Write six tools: read, filter, void, revise, apply, sum']
 
 const state = ref<State>('ready')
-const detail = ref('Reconcile batch H17 across 18,005 ledger rows.')
+const detail = ref('')
 const trace = ref<{ command: string; observation: string }[]>([])
 const selected = ref(0)
 const pinned = ref(false)
@@ -43,7 +45,7 @@ function parse(command: string) {
 const views = computed(() => trace.value.map(entry => ({ ...entry, ...parse(entry.command) })))
 const view = computed(() => views.value[selected.value])
 const caption = computed(() => {
-  if (!view.value) return "Tools you'd otherwise define"
+  if (!view.value) return 'The task'
   return view.value.script ? `The script it wrote · ${view.value.lines} lines` : 'The command it ran'
 })
 const observation = computed(() => view.value?.observation.split('\n').find(Boolean) || (state.value === 'running' ? 'Running in the offline sandbox…' : ''))
@@ -241,9 +243,13 @@ onBeforeUnmount(() => {
 
     <div class="freehand-panel">
       <div class="freehand-caption"><span>{{ caption }}</span><span>Synthetic data</span></div>
-      <ul v-if="!view" class="freehand-ghost">
-        <li v-for="tool in ghostTools" :key="tool" :class="{ 'freehand-struck': struck }">{{ tool }}</li>
-      </ul>
+      <div v-if="!view" class="freehand-task">
+        <p>Total batch H17. Posted rows only; the latest correction wins.</p>
+        <p class="freehand-instead">Instead of:</p>
+        <ul class="freehand-ghost">
+          <li v-for="item in alternatives" :key="item" :class="{ 'freehand-struck': struck }">{{ item }}</li>
+        </ul>
+      </div>
       <template v-else>
         <div v-if="shiki && theme" class="freehand-code" tabindex="0" :aria-label="caption">
           <ShikiMagicMove :key="theme" :highlighter="shiki.highlighter" :lang="view.lang" :theme="theme" :code="view.body" :options="MAGIC_MOVE" />
@@ -251,7 +257,7 @@ onBeforeUnmount(() => {
         <pre v-else class="freehand-code" tabindex="0" :aria-label="caption"><code>{{ view.body }}</code></pre>
         <div class="freehand-foot">
           <pre class="freehand-observation" :aria-label="'Shell output'">{{ observation }}</pre>
-          <span class="freehand-meter">{{ turn }} {{ turn === 1 ? 'turn' : 'turns' }} · {{ tokens.toLocaleString('en-US') }} input tokens</span>
+          <span class="freehand-meter">{{ turn }} {{ turn === 1 ? 'turn' : 'turns' }} · {{ tokens.toLocaleString('en-US') }} tokens, not {{ FILE_TOKENS }}</span>
         </div>
       </template>
     </div>

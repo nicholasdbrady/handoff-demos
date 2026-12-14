@@ -610,20 +610,21 @@ clicks: 3
 <FreehandLive :clicks="$clicks" :render-context="$renderContext" :go-to-click="(click) => $nav.go($nav.currentSlideNo, click)" />
 
 <!--
-SAY: "Here's the job: an 18,005-row ledger and a corrections file. Total
-batch H17. Only posted rows count, and when a row was corrected twice, the
-latest revision wins. There's a void row and stale corrections hiding in
-there, so it's easy to get wrong. The model gets one tool: a shell."
+SAY: "Here's the job: what do we owe one vendor, Northwind? We have 18,005
+invoices across 30 vendors and a file of corrections. Voided invoices don't
+count, and when an invoice was corrected twice, the latest correction wins.
+There's a ten-thousand-dollar void and a stale correction hiding in there, so
+it's easy to get wrong. The model gets one tool: a shell."
 
-[click] SAY: "Normally you'd do one of two things. Paste the file into the
-prompt: that's about a hundred thousand tokens. Or write tools for every
+[click] SAY: "Normally you'd do one of two things. Paste every invoice into the
+prompt: that's about a hundred and forty thousand tokens. Or write tools for every
 step. Freehand does neither. We give it the goal, not the extractor."
 
 [click] SAY: "Watch what it builds." (This click starts the live run.)
 
 [click] SAY: "That's what it built, and the host checked the answer." Point
 at the meter: "Five or six thousand tokens across the whole run, not a
-hundred thousand. It read the data with code, not with context." Then,
+hundred and forty thousand. It read the data with code, not with context." Then,
 what the samples do not prove (moved from a cut slide): "Three things
 these samples don't prove. A new API: they compose existing Agent Framework
 components. A production sandbox: both are educational samples with tight,
@@ -635,7 +636,7 @@ tools, working memory, stopping conditions, or all three?"
 
 DEMO: Start the local Python runner beforehand. The clicker drives three beats:
 the panel shows the task and the two usual approaches; click 1 strikes
-through both (the six tools are an illustrative list); click 2 starts the live run; click 3 pins the longest
+through both (the tools are an illustrative list); click 2 starts the live run; click 3 pins the longest
 command, usually the script it wrote. Click 3 is also a buffer: an extra press
 during the run stays on this slide. Only the main slide window starts a run;
 presenter view and previews never call the model. The Run live button
@@ -648,7 +649,7 @@ the same morph, and the mouse wheel scrolls long scripts. The total and evidence
 are the model's own answer (the total gets Slidev's hand-drawn underline); "Verified" means the host checked both the total
 and exact source rows. The runner asks for short, readable scripts because they
 appear on screen. It is a synthetic task with real inference, not
-a head-to-head harness comparison. "≈ 100k" is ledger.csv's 405,828
+a head-to-head harness comparison. "≈ 140k" is invoices.csv's 567,849
 characters divided by 4, the meter's own estimate; the meter's token count
 is cumulative input tokens across all turns. The model may solve it without writing a
 reusable file or editing its transcript; describe only what it actually does.

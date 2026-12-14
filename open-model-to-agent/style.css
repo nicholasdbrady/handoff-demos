@@ -82,6 +82,7 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .freehand-caption { justify-content: space-between; color: var(--ink-soft); font-weight: 600; }
 .freehand-caption span:last-child { font-weight: 400; }
 .freehand-task { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.slidev-layout .freehand-task .freehand-question { font-weight: 700; }
 .slidev-layout .freehand-task .freehand-instead { margin-top: 16px; color: var(--ink-soft); }
 .slidev-layout ul.freehand-ghost { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .slidev-layout .freehand-ghost li { margin: 0; padding: 0; color: var(--ink); line-height: 44px; }
@@ -106,7 +107,7 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .freehand-live-state::before { content: ''; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--live); }
 .freehand-total { font-size: 52px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .freehand-verified { font-weight: 700; color: var(--accent-strong); }
-.freehand-chip { padding: 2px 12px; border-radius: var(--radius-control); background: var(--surface-hover); color: var(--accent-strong); font-family: var(--font-mono); font-weight: 600; }
+.freehand-chip { white-space: nowrap; padding: 2px 12px; border-radius: var(--radius-control); background: var(--surface-hover); color: var(--accent-strong); font-family: var(--font-mono); font-weight: 600; }
 .freehand-error { color: var(--error-text); }
 .freehand-live .freehand-mark { color: var(--accent); }
 .freehand-live.hf-live .hf-call { flex: none; }

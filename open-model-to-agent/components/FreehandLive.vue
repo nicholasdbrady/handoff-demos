@@ -17,9 +17,9 @@ type DemoEvent =
 
 const MAX_TURNS = 8
 const OFFLINE = 'Runner offline. Start snippets/freehand_live.py (README, slide 11), then run again.'
-// ledger.csv is 405,828 characters: about 100k tokens at the meter's chars / 4.
-const FILE_TOKENS = '≈ 100k'
-const alternatives = [`Paste 18,005 rows into the prompt · ${FILE_TOKENS} tokens`, 'Write six tools: read, filter, void, revise, apply, sum']
+// invoices.csv is 567,849 characters: about 140k tokens at the meter's chars / 4.
+const FILE_TOKENS = '≈ 140k'
+const alternatives = [`Paste all 18,005 invoices into the prompt · ${FILE_TOKENS} tokens`, 'Write a tool for every step: filter, void, correct, sum']
 
 const state = ref<State>('ready')
 const detail = ref('')
@@ -244,7 +244,8 @@ onBeforeUnmount(() => {
     <div class="freehand-panel">
       <div class="freehand-caption"><span>{{ caption }}</span><span>Synthetic data</span></div>
       <div v-if="!view" class="freehand-task">
-        <p>Total batch H17. Posted rows only; the latest correction wins.</p>
+        <p class="freehand-question">What do we owe Northwind?</p>
+        <p>18,005 invoices. Skip voided ones; the latest correction wins.</p>
         <p class="freehand-instead">Instead of:</p>
         <ul class="freehand-ghost">
           <li v-for="item in alternatives" :key="item" :class="{ 'freehand-struck': struck }">{{ item }}</li>

@@ -31,11 +31,12 @@ You may shorten it, preserving unresolved calls, matching tool outputs and any f
 you still need. The host retains its own event log separately. Tool results include
 the usage meter. The host limits time, output, context and number of model calls."""
 
-TASK = """Reconcile batch H17 in ledger.csv and corrections.csv. Use only its posted
-rows. A correction replaces the corresponding ledger amount; when multiple
-corrections exist, use the highest revision. Return only a JSON object with
-total_cents (integer) and evidence (the exact four source row IDs that establish
-the total: uncorrected ledger rows and the winning correction rows)."""
+TASK = """How much do we owe the vendor Northwind? invoices.csv lists every invoice;
+corrections.csv lists amount corrections. Count only Northwind invoices that are
+billed, not void. A correction replaces that invoice's amount; when an invoice
+was corrected more than once, use the highest revision. Return only a JSON object
+with total_cents (integer) and evidence (the exact four source row IDs that
+establish the total: uncorrected invoice rows and the winning correction rows)."""
 
 TOOL = {
     "type": "function",
@@ -54,15 +55,15 @@ TOOL = {
 }
 
 SEED = """from pathlib import Path
-ledger = ["id,batch,status,cents"]
-ledger.extend(f"L{i},B{i % 29},posted,{1000 + i % 78199}" for i in range(1, 18001))
-ledger.extend(["L18001,H17,posted,125000", "L18002,H17,posted,89000",
-               "L18003,H17,posted,18000", "L18004,H17,posted,21000",
-               "L18005,H17,void,999999"])
-Path("ledger.csv").write_text("\\n".join(ledger) + "\\n")
+rows = ["id,vendor,status,cents"]
+rows.extend(f"INV-{i},Vendor {i % 29},billed,{1000 + i % 78199}" for i in range(1, 18001))
+rows.extend(["NW-1,Northwind,billed,125000", "NW-2,Northwind,billed,89000",
+             "NW-3,Northwind,billed,18000", "NW-4,Northwind,billed,21000",
+             "NW-5,Northwind,void,999999"])
+Path("invoices.csv").write_text("\\n".join(rows) + "\\n")
 Path("corrections.csv").write_text(
-    "id,ledger_id,revision,cents\\nC1,L18001,1,112000\\nC2,L18001,2,100000\\n"
-    "C3,L18002,1,100750\\nC4,L5,1,999\\n"
+    "id,invoice_id,revision,cents\\nC1,NW-1,1,112000\\n"
+    "C2,NW-1,2,100000\\nC3,NW-2,1,100750\\nC4,INV-5,1,999\\n"
 )
 """
 
@@ -84,7 +85,7 @@ def grade(text):
         total == 239750 and type(total) is int
         and isinstance(evidence, list)
         and all(isinstance(row, str) for row in evidence)
-        and sorted(evidence) == ["C2", "C3", "L18003", "L18004"]
+        and sorted(evidence) == ["C2", "C3", "NW-3", "NW-4"]
     )
     return passed, shown
 

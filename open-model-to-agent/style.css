@@ -62,3 +62,41 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .slidev-layout .slidev-monaco-container .monaco-editor .char-delete { text-decoration: line-through 3px; }
 .slidev-layout .slidev-monaco-container .monaco-editor .char-insert { border-bottom: 3px solid var(--accent); }
 .slidev-layout .slidev-monaco-container .monaco-editor .diff-range-empty { border: 0 !important; }
+
+/* Slide 13: the one tool frames the slide; the model's own script is the hero. */
+.slidev-layout .freehand-live { display: flex; flex-direction: column; gap: 16px; height: 566px; margin-top: 8px; }
+.freehand-tool, .freehand-caption, .freehand-foot, .freehand-bar, .freehand-answer, .freehand-actions { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.freehand-tool { justify-content: space-between; min-height: 52px; }
+.slidev-layout .freehand-signature { flex: none; padding: 0; background: none; font-size: var(--bf-text); color: var(--ink); }
+.freehand-signature b { color: var(--accent); }
+.freehand-note { margin-right: auto; color: var(--ink-soft); }
+.freehand-actions { gap: 8px; }
+.freehand-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 24px; border: 1px solid var(--rule); border-radius: var(--radius-panel); background: var(--surface-raised); }
+.freehand-caption { justify-content: space-between; color: var(--ink-soft); font-weight: 600; }
+.freehand-caption span:last-child { font-weight: 400; }
+.slidev-layout ul.freehand-ghost { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
+.slidev-layout .freehand-ghost li { margin: 0; padding: 0; font-family: var(--font-mono); color: var(--ink-soft); line-height: 44px; }
+.freehand-ghost .freehand-struck { text-decoration: line-through 2px; }
+.slidev-page .slidev-layout .freehand-code { flex: 0 1 auto; min-height: 0; max-height: 264px; overflow: auto; border: 0; padding: 0 !important; background: none; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-color: var(--control-border) transparent; }
+.slidev-page .slidev-layout .freehand-code pre.shiki-magic-move-container { margin: 0; border: 0; padding: 0 !important; background: transparent !important; white-space: pre-wrap; overflow-wrap: anywhere; }
+.freehand-code:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.freehand-foot { margin-top: auto; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 4px; }
+.slidev-page .slidev-layout .freehand-observation { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin: 0; border: 0; padding: 0 !important; background: none; white-space: pre; color: var(--ink-soft); }
+.freehand-meter { flex: none; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.freehand-bar { min-height: 60px; }
+.freehand-bar p { min-width: 0; }
+.freehand-live button { flex: none; font: inherit; border-radius: var(--radius-control); cursor: pointer; transition: background-color var(--duration-state), border-color var(--duration-state); }
+.freehand-live button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.freehand-live .freehand-primary { padding: 6px 28px; border: 1px solid var(--button-bg); background: var(--button-bg); color: var(--button-text); font-weight: 700 !important; }
+.freehand-live .freehand-primary:hover { background: var(--button-hover); border-color: var(--button-hover); }
+.freehand-live[data-state='running'] .freehand-primary { background: var(--surface-raised); color: var(--ink); border-color: var(--control-border); }
+.freehand-actions button { padding: 2px 14px; border: 1px solid var(--control-border); background: var(--surface-raised); color: var(--ink); font-family: var(--font-mono); }
+.freehand-actions button:hover { background: var(--surface-hover); }
+.freehand-actions button[aria-pressed='true'] { background: var(--surface-hover); border-color: var(--accent); color: var(--accent-strong); font-weight: 600; }
+.freehand-live-state { display: flex; align-items: center; gap: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.freehand-live-state::before { content: ''; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--live); }
+.freehand-total { font-size: 52px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.freehand-verified { font-weight: 700; color: var(--accent-strong); }
+.freehand-chip { padding: 2px 12px; border-radius: var(--radius-control); background: var(--surface-hover); color: var(--accent-strong); font-family: var(--font-mono); font-weight: 600; }
+.freehand-error { color: var(--error-text); }
+.freehand-live .freehand-mark { color: var(--accent); }

@@ -17,9 +17,11 @@ guarantee: on a 360px-wide portrait view, code renders at about 7px. Phone
 viewers need landscape or full screen; the full runnable files are in
 `snippets\`.
 
-No demo has been rehearsed, no Azure resource provisioned, and no recording
-made. Every live value on a slide is a labeled placeholder. Presenter notes mark
-each one with `TODO (live result)` or `TODO (prep)`.
+The December 13 rehearsal ran the .NET Freehand ledger and the GA Skills
+create/read flow. The ledger passed 10/10 tests with zero transcript edits;
+the temporary skill was deleted. No provisioning recording was made. Keep
+the cold-open wording aligned with the endpoint smoke test and recording
+that are actually available on show morning.
 
 ## Present the slides
 
@@ -33,8 +35,8 @@ npm run dev
 
 Open the URL that Slidev prints, normally <http://localhost:3140/>. Add
 `/presenter` for notes. On Windows the server can bind to IPv6 `::1`, so use
-`localhost`, not `127.0.0.1`. Stop with Ctrl+C. Presenting needs no Python,
-Azure sign-in, or adapter.
+`localhost`, not `127.0.0.1`. Stop with Ctrl+C. Viewing the deck needs no
+Python or Azure sign-in; slide 13's opt-in live run uses the runner below.
 
 | Slides | Segment | Show time (PT) | Slides with a live dependency |
 | --- | --- | --- | --- |
@@ -46,7 +48,7 @@ Azure sign-in, or adapter.
 
 The 08:45–08:58 audience-question and Q&A segments are not in this deck.
 
-Slides 1–3, 7, 8, 13, 14, and 20 also clear the Standout scene's ticker band
+Slides 1–3, 7, 8, 14, and 20 also clear the Standout scene's ticker band
 and provisional facecam box. The others carry `SCENE: Side-by-side` in their
 notes.
 
@@ -107,6 +109,10 @@ Copy-Item .env.example .env
 - [ ] Install the `hf` CLI, then the extension:
       `hf extensions install huggingface/hf-azure`. Confirm that
       `hf azure --help` lists `models`, `deploy`, `deployments`, `quota`, and `capacity`.
+      If the package mirror cannot serve hf-azure 0.4.0, use the verified
+      official v0.4.0 source in an isolated `uv` environment. Run the same
+      subcommands after:
+      `uv run --no-project --isolated --with 'hf-azure @ git+https://github.com/huggingface/hf-azure@3281edd9cda6ee5c304df9e8337b0873450f387d' hf-azure`.
 - [ ] Disable telemetry in every demo shell: `$env:HF_HUB_DISABLE_TELEMETRY = "1"`.
 - [ ] Browse and compare: `hf azure microsoft-foundry models list --search "<family>"`,
       then `hf azure microsoft-foundry models <HF_MODEL_ID> deployment-templates`.
@@ -133,7 +139,10 @@ Copy-Item .env.example .env
       $env:OPENAI_API_KEY = (hf azure microsoft-foundry accounts keys -o json | ConvertFrom-Json).key1
       ```
 
-- [ ] Run the slide 6 request with a harmless prompt. Optionally launch a coding
+- [ ] In the same off-screen shell, set `HF_DEPLOYMENT_NAME` to the prepared
+      deployment name. From this deck directory, run the slide 6 request:
+      `uv run --no-project --isolated --with openai==3.65.0 snippets\hf_chat.py`.
+      This makes one real, bounded request. Optionally launch a coding
       agent on a disposable toy project. If it works, set the coding-agent slide
       to `hide: false`. Never use this repository or a work account.
 - [ ] Delete after rehearsal unless you accept overnight billing:
@@ -141,11 +150,12 @@ Copy-Item .env.example .env
 
 ### 5. Pre-provisioning on Monday
 
-Billing runs from deployment until deletion. Budget about 2.5 hours of the
-template's estimated hourly price.
+Billing runs from deployment until deletion. Budget about 2.5 hours if
+deploying in the morning, or the full elapsed time if keeping it overnight.
 
-- [ ] **By 06:45 PT:** start the deployment. Start earlier if the rehearsal took
-      much longer than 20 minutes.
+- [ ] **By 06:45 PT:** if the rehearsal deployment was kept overnight, check
+      it rather than creating another. Otherwise start the deployment, earlier
+      if the rehearsal took much longer than 20 minutes.
 - [ ] **By 07:30 PT:** smoke-test the slide 6 request off screen.
 - [ ] **07:40 PT gate:** if it is not ready, plan to use the recording and the
       static walkthrough, and say "I'll walk through" in the cold open.
@@ -153,6 +163,26 @@ template's estimated hourly price.
       walkthrough. Hard out 08:21.
 
 ### 6. Freehand model deployment, pricing, and runs
+
+**Slide 13 (Python, Windows PowerShell or a shell on the same host as
+Slidev):** Start Docker in Linux-container mode, then run the following in a
+separate terminal from `open-model-to-agent`. Set the two Foundry variables
+in that terminal and use the existing Azure CLI sign-in. Do not expose the
+runner or enable remote Slidev access.
+
+```powershell
+docker pull python:3.13-slim
+uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\freehand_live.py
+```
+
+In the Slidev dev server, open slide 13 and click **Run live** to make a bounded
+billable inference run. The browser sends no prompts or credentials. The model
+chooses commands in an offline disposable container; a host-side answer key
+checks the exact total and citations. Input tokens are provider-reported and
+include cached input. No side-by-side performance claim. The runner is a
+standalone Python illustration, not the upstream Agent Framework sample. Stop
+the runner with Ctrl+C after the show. A static export does not have the dev
+proxy; use the presenter-note fallback there.
 
 - [ ] Deploy `<FREEHAND_MODEL>` in `<FOUNDRY_PROJECT_NAME>`, then set
       `FOUNDRY_MODEL` in `.env`.
@@ -196,8 +226,9 @@ template's estimated hourly price.
       the SDK wording; verify it.
 - [ ] Decide whether to add the Agent Framework migration ledger and the .NET
       Foundry Local sample (microsoft/agent-framework#10644) to slides 14–19.
-- [ ] Run each snippet below against your subscription, off stream. Each has
-      been checked offline only: no snippet has called Azure.
+- [ ] Rehearse the snippets off stream. The Python GA Skills create/read/delete
+      flow was verified December 13 with a unique, disposable skill name.
+      The JS Skills and preview flows have not been verified against Azure.
 
 Each snippet reads placeholders from environment variables and signs in with
 `DefaultAzureCredential` (or `InteractiveBrowserCredential` for the user in
@@ -229,7 +260,7 @@ nothing is installed into the repository:
 
 - [ ] `hf azure microsoft-foundry deployments delete <DEPLOYMENT_NAME> --wait`.
       Verify the exact name off screen first. Closing the terminal is not cleanup.
-- [ ] List deployments again to confirm deletion (check syntax with `--help`).
+- [ ] Run `hf azure microsoft-foundry deployments list` to confirm deletion.
 - [ ] Review whether `<FREEHAND_MODEL>` should stay deployed.
 - [ ] Remove leftover sandbox containers: `docker ps --filter name=af-shell-`,
       then `docker rm -f <id>`. Delete the temporary `freehand-*` workspaces;

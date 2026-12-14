@@ -6,7 +6,7 @@ info: |
   The Handoff, Monday 14 December 2026, 08:00-09:00 PT.
   hf-azure on Microsoft Foundry, Freehand in Microsoft Agent Framework,
   and Foundry SDK and sample updates. Sources checked 11-12 December 2026.
-  DRAFT: no live demo rehearsed, no endpoint provisioned, no recording made.
+  DRAFT: .NET Freehand and GA Skills rehearsed; no provisioning recording made.
 class: chapter
 colorSchema: auto
 aspectRatio: 16/9
@@ -55,7 +55,9 @@ Freehand in Microsoft Agent Framework.
 
 TODO (prep): if the hf-azure preparation gate has not passed, say
 "I'll walk through" instead of "we'll use".
-DRAFT STATUS: no demo rehearsed, no endpoint provisioned, no recording made.
+REHEARSAL STATUS (Dec 13): .NET Freehand and GA Skills ran successfully.
+Use the prepared hf-azure endpoint only after the show-morning smoke test.
+No provisioning recording was made; use the deploy command walkthrough.
 -->
 
 ---
@@ -144,8 +146,10 @@ Telemetry, from the README: the CLI sends anonymous usage events with public
 catalog metadata only (models, templates, regions used). Disable with
 HF_HUB_DISABLE_TELEMETRY=1. PowerShell: $env:HF_HUB_DISABLE_TELEMETRY = "1"
 
-TODO (prep): confirm the installed hf-azure version and that `hf azure --help`
-still lists models, deploy, deployments, accounts, capacity, quota.
+REHEARSAL (Dec 13): hf-azure v0.4.0 from the official tagged source lists
+models, deploy, deployments, accounts, capacity, and quota. The regular
+package mirror failed on this machine; use the isolated uv command in the
+runbook. Do not spend airtime on an installation demonstration.
 
 Source: https://github.com/huggingface/hf-azure#installation
 -->
@@ -214,10 +218,10 @@ identifiers. If it does, run them off-screen and show only the redacted
 conclusion.
 TODO (live result): record the region and remaining quota for the chosen
 accelerator in the runbook before Monday.
-TODO (live result): fill today's pick (model, template, accelerator, context,
-estimated $/hour, region) from the `deployment-templates` output captured
-during rehearsal. Keep "Estimated" wording; the price is the CLI's hourly
-estimate, not a contract price. Do not show the subscription.
+REHEARSAL (Dec 13): Gemma 4 26B A4B IT, one NVIDIA A100 80 GB,
+256k-nvidia-a100 template (262,144 tokens), Sweden Central, estimated
+$3.95/hour as listed by hf-azure. Not a contract price. Do not show the
+subscription.
 
 Acceptance check for this segment: the chosen template fits quota in the
 chosen region, and the model supports tool calling if the coding-agent beat is
@@ -241,8 +245,9 @@ hf azure microsoft-foundry deploy \
 <p class="lede">Bills until you delete it.</p>
 
 <!--
-SAY: "On air, I'm using a deployment we prepared earlier, plus a short
-provisioning recording."
+SAY: "Here is the command. I'm not going to make you wait for a deployment."
+If the prepared endpoint passes the morning smoke test, add: "We'll call
+one we prepared earlier."
 
 SAY (moved from screen): "Deploy is one command and one deployment name. Then
 it takes about 20 minutes. That's the authors' estimate, and it can vary.
@@ -250,8 +255,9 @@ Billing runs until you delete the deployment."
 
 DEMO: show the command; do not run it on air.
 
-FALLBACK: the sanitized provisioning recording, then the deployment prepared
-Monday morning.
+FALLBACK: show the command and explain the wait and billing; no recording
+was made. If the endpoint is not ready, show the request shape on slide 6
+without presenting an example as a live reply.
 
 SCENE: Side-by-side.
 
@@ -263,11 +269,8 @@ README: "Deploying takes around 20 minutes, and you can stop billing with
 Blog: "The command waits until the deployment is ready, which usually takes
 around 20 minutes."
 
-Show the recording, not a waiting spinner. Never provision live on air.
-
-TODO (live result): insert the provisioning recording (sanitized, no IDs).
-TODO (prep): pre-provision Monday morning per the runbook timing. Replace
-my-gemma-4 with the real deployment name.
+Never provision live on air. Reuse an approved overnight deployment; do not
+create a second one. The name on the slide is an example, not the live alias.
 -->
 
 ---
@@ -295,7 +298,8 @@ SAY (moved from screen): "Chat Completions works. Responses works where the
 model and template support it."
 
 DEMO: run it against the prepared endpoint from the real terminal, with
-OPENAI_BASE_URL and OPENAI_API_KEY set off-screen.
+OPENAI_BASE_URL, OPENAI_API_KEY, and HF_DEPLOYMENT_NAME set off-screen.
+Run snippets/hf_chat.py using the pinned command in the runbook.
 
 FALLBACK: if the call fails, show the request/response shape and say so.
 
@@ -396,8 +400,7 @@ Do not improvise destructive commands on stream. Verify the exact resource
 name off-screen before deleting.
 
 TODO (live result): after the show, run the delete, confirm the deployment is
-gone with `hf azure microsoft-foundry deployments` (check list syntax with
---help), and record the time in the runbook.
+gone with `hf azure microsoft-foundry deployments list`, and record the time.
 -->
 
 ---
@@ -656,18 +659,23 @@ host. Leftover containers: docker ps --filter name=af-shell-
 -->
 
 ---
+clicks: 3
+---
 
-# .NET gets the same three levers.
+# One tool. The model builds the rest.
 
-<p class="badge">New sample</p>
-<p class="lede">Invalid transcript edits roll back to the last valid snapshot.</p>
-<p class="caption">Sample: <code>Harness_Step06_Freehand</code></p>
+<FreehandLive :clicks="$clicks" :render-context="$renderContext" :go-to-click="(click) => $nav.go($nav.currentSlideNo, click)" />
 
 <!--
-SAY (moved from screen): "In .NET, you get the same three levers. The .NET
-history provider reverts invalid edits to the last valid snapshot."
+SAY: "The model gets one tool: a shell."
 
-SAY (what the samples do not prove, moved from a cut slide): "Three things
+[click] SAY: "No CSV reader, no filter, no reconciler. We give it the goal,
+not the extractor."
+
+[click] SAY: "Watch what it builds." (This click starts the live run.)
+
+[click] SAY: "That's what it built, and the host checked the answer." Then,
+what the samples do not prove (moved from a cut slide): "Three things
 these samples don't prove. A new API: they compose existing Agent Framework
 components. A production sandbox: both are educational samples with tight,
 illustrative limits. A savings number: we're not quoting a cost reduction
@@ -676,14 +684,40 @@ today."
 Ask chat: "Which should your harness control, and which can the model choose:
 tools, working memory, stopping conditions, or all three?"
 
-DEMO: show Program.cs and the README in the browser.
+DEMO: Start the local Python runner beforehand. The clicker drives three beats:
+click 1 strikes through helper tools you would otherwise define (an
+illustrative list); click 2 starts the live run; click 3 pins the longest
+command, usually the script it wrote. Click 3 is also a buffer: an extra press
+during the run stays on this slide. Only the main slide window starts a run;
+presenter view and previews never call the model. The Run live button
+drives the same beats (it jumps to click 2), and a finished run moves to
+click 3. Stop and Run again stay on the current click. The model's actual commands replace the list, with an
+amber LIVE turn counter, syntax-highlighted in the deck's code themes. Each new command
+Magic Moves out of the previous one (0.8 s), so shared code stays put and the
+model's edits animate in. The numbered chips switch between shell actions with
+the same morph, and the mouse wheel scrolls long scripts. The total and evidence chips
+are the model's own answer (the total gets Slidev's hand-drawn underline); "Verified" means the host checked both the total
+and exact source rows. The runner asks for short, readable scripts because they
+appear on screen. It is a synthetic task with real inference, not
+a head-to-head harness comparison. The model may solve it without writing a
+reusable file or editing its transcript; describe only what it actually does.
 
-SCENE: Standout or Side-by-side.
+FALLBACK: Show the pinned Python sample's labeled example output, or recap
+the .NET rehearsal results below. Do not imply either is a new run.
+
+SCENE: Side-by-side.
+
+PYTHON REHEARSAL (Dec 13): GPT-6 Luna ran the synthetic expense packet from
+the Vue slide, chose to write a Python CSV inspection script, and returned
+$2,397.50 with all four correct source IDs. Observed: 4 model turns and 2,458
+input tokens. These are one run's observations, not a benchmark.
 
 Moved from screen (broadcast pass): the old title ".NET: the same three
 levers."
 
-9:00-12:00 of the block. Program.cs and the README are on screen.
+9:00-12:00 of the block. The slide uses a standalone Python Responses API
+runner inspired by the sample; it does not import Agent Framework. The .NET
+sample and its transcript rollback are reference material, not slide behavior.
 Direct ChatClientAgent; sample-defined FileChatHistoryProvider and
 UsageMeterChatClient (DelegatingChatClient registered with .UseUsageMeter),
 plus existing shell/framework APIs (DockerShellExecutor in
@@ -723,8 +757,12 @@ recommending a Python install on air.
 https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/
 TODO (prep): set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL, and pricing
 constants per the runbook.
-TODO (live result): the acceptance-check slide after this one is hidden until
-a rehearsal run fills its three values.
+REHEARSAL (Dec 13): GPT-6 Luna (Data Zone Standard), pinned .NET sample:
+all 10 ledger tests passed; transcript edits 0 (reverted 0); 11 turns,
+1m52s; 131,551 input tokens (111,879 cached) and 5,179 output tokens. The
+sample meter printed $0.155 using its unchanged illustrative rates, not
+verified Azure rates. Use token totals on air; leave the acceptance slide
+hidden rather than presenting that dollar figure as the deployment cost.
 
 Sources:
 https://github.com/microsoft/agent-framework/blob/334885d2aa6cd94f3ab546df1edcd072417a5908/dotnet/samples/02-agents/Harness/Harness_Step06_Freehand/Program.cs
@@ -941,8 +979,9 @@ Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted):
   reverse.
 - skills.ts: `tsc --noEmit` passes against @azure/ai-projects 2.12.0 types;
   the same file with `project.beta.skills` fails (TS2339).
-TODO (work laptop): run snippets/skills.py and snippets/skills.ts against your
-subscription; see README "SDK snippets". Delete the test skill afterwards.
+REHEARSAL (Dec 13): Python 2.12.0 GA create and read succeeded with a unique
+disposable skill name; deletion was verified. The JS equivalent remains
+offline-checked only. Keep the slide's product-support name illustrative.
 
 Sources:
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md

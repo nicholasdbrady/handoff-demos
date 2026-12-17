@@ -1,7 +1,10 @@
 """Loopback-only adapter for slide 12: call an hf-azure deployment live.
 
-The endpoint URL and key stay in this process. The browser picks one of two
+The endpoint URL and key stay in this process: set OPENAI_BASE_URL and
+OPENAI_API_KEY, or leave them empty and the adapter asks hf-azure for them
+(AZURE_SUBSCRIPTION_ID and FOUNDRY_ACCOUNT_NAME). The browser picks one of two
 allow-listed deployment names and receives the streamed reply as NDJSON.
+Run it with `npm run live:hf` (reads .env).
 """
 
 import json
@@ -21,15 +24,33 @@ PROMPT = (
     "payment duplicates."
 )
 DEPLOYMENTS = {
-    "live": os.environ.get("HF_LIVE_DEPLOYMENT", "gemma-4-live"),
-    "backup": os.environ.get("HF_BACKUP_DEPLOYMENT", "handoff-dec14-gemma4"),
+    "live": os.environ.get("HF_LIVE_DEPLOYMENT", "").strip() or "gemma-4-live",
+    "backup": os.environ.get("HF_BACKUP_DEPLOYMENT", "").strip(),
 }
 # The runbook's pinned hf-azure 0.4.0; set HF_AZURE_CMD="hf azure" to use the installed extension.
 PINNED = "hf-azure @ git+https://github.com/huggingface/hf-azure@3281edd9cda6ee5c304df9e8337b0873450f387d"
 HF_AZURE = (os.environ["HF_AZURE_CMD"].split() if os.environ.get("HF_AZURE_CMD")
             else ["uv", "run", "--no-project", "--isolated", "--with", PINNED, "hf-azure"])
 busy = Lock()
-states = {name: "Checking…" for name in DEPLOYMENTS.values()}
+states = {name: "Checking…" for name in DEPLOYMENTS.values() if name}
+
+
+def hf_json(*args):
+    done = subprocess.run([*HF_AZURE, "microsoft-foundry", *args, "-o", "json"],
+                          capture_output=True, text=True, timeout=120,
+                          env={**os.environ, "HF_HUB_DISABLE_TELEMETRY": "1"})
+    if done.returncode != 0:
+        raise SystemExit(f"hf-azure {' '.join(args)} failed. Check AZURE_SUBSCRIPTION_ID, "
+                         "FOUNDRY_ACCOUNT_NAME, and `az login`.")
+    return json.loads(done.stdout)
+
+
+def resolve_account():
+    # Fetch the account endpoint and key once, in memory; they are never printed.
+    if not os.environ.get("OPENAI_BASE_URL", "").strip():
+        os.environ["OPENAI_BASE_URL"] = hf_json("accounts", "info")["openai_base_url"]
+    if not os.environ.get("OPENAI_API_KEY", "").strip():
+        os.environ["OPENAI_API_KEY"] = hf_json("accounts", "keys")["key1"]
 
 
 def status(name):
@@ -49,7 +70,7 @@ def status(name):
 
 def poll():
     while True:
-        for name in DEPLOYMENTS.values():
+        for name in states:
             states[name] = status(name)
         time.sleep(15)
 
@@ -85,9 +106,11 @@ class Handler(BaseHTTPRequestHandler):
         return DEPLOYMENTS.get(key)
 
     def do_GET(self):
-        if urlsplit(self.path).path != "/api/hf/status" or not (name := self._target()):
+        key = parse_qs(urlsplit(self.path).query).get("deployment", [""])[0]
+        if urlsplit(self.path).path != "/api/hf/status" or key not in DEPLOYMENTS:
             return self._send(404, "{}")
-        self._send(200, json.dumps({"name": name, "state": states[name]}))
+        name = DEPLOYMENTS[key]
+        self._send(200, json.dumps({"name": name, "state": states[name] if name else "Not set"}))
 
     def do_POST(self):
         if (urlsplit(self.path).path != "/api/hf/chat" or self.headers.get("X-Hf-Demo") != "1"
@@ -121,9 +144,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    missing = [v for v in ("OPENAI_BASE_URL", "OPENAI_API_KEY") if not os.environ.get(v, "").strip()]
-    if missing:
-        raise SystemExit(f"Set these variables off-screen: {', '.join(missing)}")
+    resolve_account()
     Thread(target=poll, daemon=True).start()
     with ThreadingHTTPServer(("127.0.0.1", PORT), Handler) as server:
         print(f"hf-azure live adapter: loopback port {PORT}", flush=True)

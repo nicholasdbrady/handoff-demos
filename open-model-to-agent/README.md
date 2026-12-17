@@ -1,16 +1,18 @@
 # Open model to working agent
 
-**DRAFT for The Handoff, Monday, December 14, 2026, 8:00–9:00 AM PT.**
+Deck for The Handoff, Monday, December 14, 2026, 8:00–9:00 AM PT (aired).
 A 20-slide deck, plus two hidden slides, with three demo segments: Hugging
 Face's hf-azure on Microsoft Foundry, Freehand in Microsoft Agent Framework, and
 this week's SDK and sample updates. The SDK desk reads like release notes: each
-item shows a status badge, a scenario, a benefit, the focused lines of a
-runnable file in `snippets\`, and, on the next click, a diagram.
+item shows a status badge, a scenario, a benefit, and a Code / Flow / Output
+panel whose **Run live** button runs the snippet against your own Foundry
+project.
 
 The deck follows the Broadcast frame rules in the repository's `DESIGN.md`:
 one assertion headline per slide, text and code at 33 canvas px (36px at 1080p
 in the Side-by-side scene), and 6–10 code lines. Notes run `SAY:`, `DEMO:`,
-`FALLBACK:`, `SCENE:`, then caveats, TODOs, and dated sources.
+`FALLBACK:`, `SCENE:`, then caveats, `CHECK:` items to verify before you
+present, and dated sources.
 
 That floor is a house target for the landscape 1080p stream, not a phone
 guarantee: on a 360px-wide portrait view, code renders at about 7px. Phone
@@ -19,9 +21,7 @@ viewers need landscape or full screen; the full runnable files are in
 
 The December 13 rehearsal ran the .NET Freehand ledger and the GA Skills
 create/read flow. The ledger passed 10/10 tests with zero transcript edits;
-the temporary skill was deleted. No provisioning recording was made. Keep
-the cold-open wording aligned with the endpoint smoke test and recording
-that are actually available on show morning.
+the temporary skill was deleted. Each slide's notes keep its dated results.
 
 ## Present the slides
 
@@ -65,6 +65,38 @@ view until you change them to `hide: false`:
 
 Slide numbers after a hidden slide increase by one when you show it.
 
+## Run the live demos yourself
+
+The live slides call your own Azure resources through small loopback adapters
+in `snippets\`. Each adapter reads one local `.env` file; nothing is typed into
+a slide, and the browser never sees a key or endpoint.
+
+You need Python tooling [`uv`](https://docs.astral.sh/uv/) (it builds each
+adapter's pinned environment on first run), the Azure CLI signed in with
+`az login`, and, for slide 11, Docker in Linux-container mode.
+
+```powershell
+# Inside open-model-to-agent
+Copy-Item .env.example .env   # then fill in only the groups you want to run
+npm run dev                   # the slides, http://localhost:3140/
+```
+
+Start the adapters you need, each in its own terminal, from the same folder:
+
+| Slides | Start | Fill in `.env` | Port |
+| --- | --- | --- | --- |
+| 9–11 Freehand | `docker pull python:3.13-slim`, then `npm run live:freehand` | `FOUNDRY_PROJECT_ENDPOINT`, `FOUNDRY_MODEL` | 3141 |
+| 12 hf-azure call | `npm run live:hf` | `AZURE_SUBSCRIPTION_ID`, `FOUNDRY_ACCOUNT_NAME`, `HF_LIVE_DEPLOYMENT` (and optional `HF_BACKUP_DEPLOYMENT`); the adapter fetches the account's endpoint and key itself | 3142 |
+| 14–18 SDK desk | `npm run live:sdk` | `FOUNDRY_PROJECT_ENDPOINT`; plus `FOUNDRY_AGENT_CONTAINER_IMAGE` (16) and `FOUNDRY_AGENT_NAME`, `FOUNDRY_OAUTH_CONNECTION_NAME` (15) | 3143 |
+
+`.env.example` explains every variable. A demo whose variables are missing
+shows that on its slide instead of failing silently, and the others still run.
+`vite.config.ts` proxies `/api/freehand/run`, `/api/hf`, and `/api/sdk` to
+these ports; all of them listen on `127.0.0.1` only. Live runs can incur
+charges: slide 5 creates a GPU deployment, slides 11–12 make model calls, and
+slides 14 and 16 create (then delete) disposable resources. Section 8 lists
+what to clean up.
+
 ## Build-out runbook
 
 Do these steps in order on the work laptop, with your own subscription. Keep
@@ -85,7 +117,7 @@ Copy-Item .env.example .env
 | `<FOUNDRY_ACCOUNT_NAME>` | Foundry resource used by hf-azure and the project |
 | `<FOUNDRY_PROJECT_NAME>` | Foundry project for the Freehand model deployment |
 | `<HF_MODEL_ID>` | Hugging Face model in the Foundry collection |
-| `<DEPLOYMENT_NAME>` | hf-azure deployment name; the live deployment is `gemma-4-live` on slides 5 and 12 and the hidden coding-agent slide; the backup is `handoff-dec14-gemma4` |
+| `<DEPLOYMENT_NAME>` | hf-azure deployment name; slides 5 and 12 and the hidden coding-agent slide use `gemma-4-live` (`HF_LIVE_DEPLOYMENT`); the optional prepared backup is `HF_BACKUP_DEPLOYMENT` |
 | `<FREEHAND_MODEL>` | Model deployment name for the Freehand samples |
 
 ### 1. Subscription, resource group, and region
@@ -177,31 +209,28 @@ sends one fixed synthetic status-update prompt, and streams the structured reply
 to the slide through the Vite proxy on loopback port 3142. Never show this terminal.
 
 ```powershell
-$env:AZURE_SUBSCRIPTION_ID = '<subscription id>'
-$env:FOUNDRY_ACCOUNT_NAME = '<FOUNDRY_ACCOUNT_NAME>'
-$env:HF_HUB_DISABLE_TELEMETRY = '1'
-$pin = 'hf-azure @ git+https://github.com/huggingface/hf-azure@3281edd9cda6ee5c304df9e8337b0873450f387d'
-$env:OPENAI_BASE_URL = (uv run --no-project --isolated --with $pin hf-azure microsoft-foundry accounts info -o json | ConvertFrom-Json).openai_base_url
-$env:OPENAI_API_KEY = (uv run --no-project --isolated --with $pin hf-azure microsoft-foundry accounts keys -o json | ConvertFrom-Json).key1
-uv run --no-project --isolated --python 3.13 --with openai==3.65.0 snippets\hf_live.py
+npm run live:hf
 ```
 
-It checks both deployments' status every 15 seconds with the pinned
-hf-azure (override with `HF_AZURE_CMD="hf azure"`). Deployment names default
-to `gemma-4-live` and `handoff-dec14-gemma4` (`HF_LIVE_DEPLOYMENT`,
-`HF_BACKUP_DEPLOYMENT`). Restart Slidev after changing `vite.config.ts`.
+It reads `.env`. When `OPENAI_BASE_URL` and `OPENAI_API_KEY` are empty, it
+asks the pinned hf-azure for them once at start (`AZURE_SUBSCRIPTION_ID`,
+`FOUNDRY_ACCOUNT_NAME`) and never prints them. It checks each deployment's
+status every 15 seconds (override the CLI with `HF_AZURE_CMD="hf azure"`).
+`HF_LIVE_DEPLOYMENT` defaults to `gemma-4-live`; leave `HF_BACKUP_DEPLOYMENT`
+empty to show the backup chip as "Not set". Restart Slidev after changing
+`vite.config.ts`.
 
 ### 6. Freehand model deployment, pricing, and runs
 
 **Slide 11 (Python, Windows PowerShell or a shell on the same host as
 Slidev):** Start Docker in Linux-container mode, then run the following in a
-separate terminal from `open-model-to-agent`. Set the two Foundry variables
-in that terminal and use the existing Azure CLI sign-in. Do not expose the
-runner or enable remote Slidev access.
+separate terminal from `open-model-to-agent`. It reads `FOUNDRY_PROJECT_ENDPOINT`
+and `FOUNDRY_MODEL` from `.env` and uses the existing Azure CLI sign-in. Do not
+expose the runner or enable remote Slidev access.
 
 ```powershell
 docker pull python:3.13-slim
-uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\freehand_live.py
+npm run live:freehand
 ```
 
 In the Slidev dev server, open slide 11 and click **Run live** to make a bounded
@@ -245,33 +274,21 @@ proxy; use the presenter-note fallback there.
 
 ### 7. SDK desk: sources and snippets
 
-- [ ] On Sunday or Monday, recheck the registries and official feeds named in
-      the editorial brief. Add only verified material changes.
-- [ ] Find Microsoft Learn pages for preview connection authorization and
-      hosted-agent egress credential rules; add them to the notes of slides 15
-      and 16. On December 12, only the AgentBlueprint endpoint page (default
-      scope `api://<agent-blueprint-client-id>/access_agent`) and adjacent
-      RAI-policy egress pages were found. Slide 15's scope is an inference from
-      the SDK wording; verify it.
-- [ ] Decide whether to add the Agent Framework migration ledger and the .NET
-      Foundry Local sample (microsoft/agent-framework#10644) to slides 13–18.
-- [ ] Rehearse the live runs below off stream before the show. All five ran
-      on December 13; see each slide's `LIVE RUN` note for the exact result.
-      The JS Skills flow has not been verified against Azure.
+- [ ] Before presenting again, recheck the package registries and release
+      notes; the slides describe azure-ai-projects 2.12.0 (December 2026).
+- [ ] Each slide's `LIVE RUN` note records the last real result. The JS Skills
+      flow (`snippets\skills.ts`) has not been verified against Azure.
 
 #### Live runs in the slides (slides 14–18)
 
 Each SDK slide has a Code / Flow / Output panel with a **Run live** button.
 The button calls a loopback adapter that runs the snippet code for real and
-streams its output into the slide; nothing is replayed. Start the adapter
-from this folder, signed in with `az login`, before the show:
+streams its output into the slide; nothing is replayed. Fill in the SDK desk
+group in `.env`, sign in with `az login`, then start the adapter from this
+folder:
 
 ```powershell
-$env:FOUNDRY_PROJECT_ENDPOINT = '<PROJECT_ENDPOINT>'
-$env:FOUNDRY_AGENT_CONTAINER_IMAGE = '<ACR>.azurecr.io/<image>@sha256:<digest>'
-$env:FOUNDRY_AGENT_NAME = '<HOSTED_AGENT_WITH_A_BLUEPRINT>'
-$env:FOUNDRY_OAUTH_CONNECTION_NAME = '<OAUTH2_CONNECTION>'
-uv run --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets\sdk_live.py
+npm run live:sdk
 ```
 
 It listens on `127.0.0.1:3143` only; `vite.config.ts` proxies `/api/sdk` to
@@ -287,6 +304,19 @@ its demo reports ready. One run at a time; every run requires the
 | 16 Egress | Builds the definition from `egress_rules.py`, shows the rule, and calls `create_version` on `handoff-egress-<random>`; if created, reads the stored rule and deletes the agent. On December 13 the service answered 400 "Credential rules are not enabled for this subscription", which the panel shows | Nothing |
 | 17 Snapshot hooks | Starts `snapshot_hooks.py` on `127.0.0.1:8098` and calls `/responses`, `/_agent/before-snapshot`, `/_agent/after-restore`, `/responses`; shows the hooks closing and reopening clients. The snapshot itself happens only in Foundry | Nothing; the child process tree is stopped |
 | 18 Routines | Runs `routines_mention.py` over six synthetic Teams activities | Nothing |
+
+Slides 15 and 16 call preview APIs that the service enables per subscription.
+On a subscription that isn't enabled, the panel shows the real service reply
+rather than a fake success:
+
+- **16 Egress credential rules:** the Foundry Agent Service team must enable
+  the feature for your subscription and region (azd agents README, "Hosted
+  agent token protection"). The panel then shows the stored rule.
+- **15 Connection authorization:** the subscription must be enabled for
+  `ConnectionAuthorizations=V1Preview`. A Blueprint owner or tenant admin
+  must also pre-authorize your client app for `access_agent`. Then allow the
+  AgentBlueprint scheme on the agent endpoint, as described in
+  [Configure agent endpoint authorization](https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent-endpoint-authorization).
 
 #### Run a snippet on its own
 
@@ -306,8 +336,7 @@ nothing is installed into the repository:
 | 17 | `snippets\snapshot_hooks.py` | `uv run --no-project --python 3.13 --with azure-ai-agentserver-responses==2.4.0 --with azure-ai-agentserver-core==2.3.0 --with azure-ai-projects==2.11.0 --with azure-identity snippets\snapshot_hooks.py` with `$env:AGENT_HOST='127.0.0.1'` (it binds 0.0.0.0 otherwise), then POST to `http://127.0.0.1:8088/responses` | `FOUNDRY_PROJECT_ENDPOINT`. To test the hooks for real, deploy with snapshots enabled as the foundry-samples #1226 README describes | A local server; stop it. Delete any hosted agent you deploy |
 | 18 | `snippets\routines_mention.py` | `uv run --no-project --python 3.13 --with microsoft-agents-activity==1.10.0 --with pyjwt snippets\routines_mention.py` (1.10.0 imports `jwt` without declaring PyJWT; the sample gets it through azure-identity) | Nothing; it prints the routing table offline | Nothing |
 
-- [ ] Record each result (pass or the exact error) in the slide's notes, and
-      remove that slide's `TODO (work laptop)` line only after a real run.
+- [ ] Record each result (pass or the exact error) in the slide's notes.
 - [ ] Slide 14's Monaco diff shows an excerpt of `skills_beta.py` and
       `skills.py` (the version pin and the `create` call). If you edit those
       lines in either file, edit the diff in `slides.md` too; `npm run dev`
@@ -318,8 +347,8 @@ nothing is installed into the repository:
 
 ### 8. Cleanup after the show
 
-- [ ] Delete both hf-azure deployments, `gemma-4-live` and
-      `handoff-dec14-gemma4`:
+- [ ] Delete the hf-azure deployments you created (`HF_LIVE_DEPLOYMENT` and,
+      if set, `HF_BACKUP_DEPLOYMENT`):
       `hf azure microsoft-foundry deployments delete <DEPLOYMENT_NAME> --wait`.
       Verify each exact name off screen first. Closing the terminal is not cleanup.
 - [ ] Run `hf azure microsoft-foundry deployments list` to confirm deletion.

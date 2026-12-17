@@ -53,7 +53,7 @@ stays empty for the Standout facecam.
 Full names, moved from screen: Hugging Face's hf-azure on Microsoft Foundry;
 Freehand in Microsoft Agent Framework.
 
-TODO (prep): if the hf-azure preparation gate has not passed, say
+CHECK: if the hf-azure preparation gate has not passed, say
 "I'll walk through" instead of "we'll use".
 REHEARSAL STATUS (Dec 13): .NET Freehand and GA Skills ran successfully.
 Use the prepared hf-azure endpoint only after the show-morning smoke test.
@@ -78,7 +78,7 @@ Foundry Managed Compute. The harness is what gives the model tools, files, and
 a session. Agent hosting is where the agent process runs. This demo covers the
 first choice."
 
-FALLBACK: the prepared deployment `handoff-dec14-gemma4` stays up as the
+FALLBACK: the prepared deployment the backup deployment (`HF_BACKUP_DEPLOYMENT`) stays up as the
 backup for the return beat. Start the live deploy by 08:11 at the latest;
 hard out of this block 08:13.
 
@@ -225,17 +225,15 @@ Both quota and capacity appear in `hf azure --help` in the README:
 compute quota) and "capacity: Show the available accelerators" (comment moved
 from screen: available accelerators).
 
-TODO (live result): replace "gemma 4" and google/gemma-4-26B-A4B-it with the
+CHECK: replace "gemma 4" and google/gemma-4-26B-A4B-it with the
 model chosen in rehearsal, on this slide, slides 5 and 12, and the hidden
 coding-agent slide. Recheck current templates; do not promise arbitrary Hub
 models or fixed capacity. If the chooser is unavailable, use the authors'
 static example and say so.
-TODO (prep): run quota and capacity with --help on the work laptop and confirm
+CHECK: run quota and capacity with --help on the work laptop and confirm
 arguments. Check whether their output prints subscription or tenant
 identifiers. If it does, run them off-screen and show only the redacted
 conclusion.
-TODO (live result): record the region and remaining quota for the chosen
-accelerator in the runbook before Monday.
 REHEARSAL (Dec 13): Gemma 4 26B A4B IT, one NVIDIA A100 80 GB,
 256k-nvidia-a100 template (262,144 tokens), Sweden Central, estimated
 $3.95/hour as listed by hf-azure. Not a contract price. Do not show the
@@ -284,7 +282,7 @@ It returns once the deployment is accepted. Optionally show
 `hf azure microsoft-foundry deployments status gemma-4-live` once, then move on.
 Note the clock time aloud: "it's 8:10, we'll check back around 8:30."
 
-FALLBACK: the prepared deployment `handoff-dec14-gemma4` (same model and
+FALLBACK: the prepared deployment the backup deployment (`HF_BACKUP_DEPLOYMENT`) (same model and
 template) stays up as the backup. If the deploy command errors (quota,
 capacity, name in use), say what it said and continue; the return slide calls
 the backup. Do not retry on air.
@@ -297,7 +295,7 @@ no-provisioning rule. `--no-wait` and `--template` (alias of
 --deployment-template, accepts the suffix) are from
 `hf azure microsoft-foundry deploy --help` (v0.4.0, checked Dec 14).
 
-QUOTA (checked Dec 14 00:30 PT, swdn-resource): A100_80GB used 1 of 8 (the
+QUOTA (checked Dec 14 00:30 PT, show account): A100_80GB used 1 of 8 (the
 backup), so a second deployment fits. Recheck `quota` off-screen before 07:30.
 
 The name `gemma-4-live` is new; do not reuse the backup's name. Billing runs
@@ -342,7 +340,7 @@ The --wait form is from the Hugging Face blog.
 Do not improvise destructive commands on stream. Verify the exact resource
 name off-screen before deleting.
 
-TODO (live result): after the show, run the delete, confirm the deployment is
+CHECK: after the show, run the delete, confirm the deployment is
 gone with `hf azure microsoft-foundry deployments list`, and record the time.
 -->
 
@@ -548,7 +546,7 @@ in the sample uses OpenAI's public gpt-6-astra standard rates checked
 2026-12-07; the sample itself says to adjust for your Foundry deployment and
 pricing tier. Meter dollars are list-price estimates.
 
-TODO (prep): set the meter's pricing constants for the Freehand deployment
+CHECK: set the meter's pricing constants for the Freehand deployment
 (see runbook). Do not present meter output as an invoice.
 
 Source: https://github.com/microsoft/agent-framework/blob/70243ae1fd36da432cd62a6885abfabeb4cac40b/python/samples/02-agents/harness/freehand_harness.py#L161-L247
@@ -593,7 +591,7 @@ sample: DEFAULT_TIMEOUT_S = 600, OUTPUT_LIMIT_BYTES = 16,000 per stream,
 The sample comment: "The sandbox is a host boundary: no network, no host
 environment, only the workspace."
 
-TODO (prep): verify DockerShellTool's default container flags (network,
+CHECK: verify DockerShellTool's default container flags (network,
 filesystem, user) in agent-framework-tools source or Microsoft Learn before
 stating them as framework defaults. Until then, attribute them to the sample.
 
@@ -702,12 +700,12 @@ Python requires POSIX UID/GID support: on Windows, run in WSL with Docker.
 net10.0 host, and Linux containers including Docker Desktop on Windows.
 Both use az login (Python: AzureCliCredential; .NET: DefaultAzureCredential).
 
-TODO (prep): resolve Python package guidance first. The Agent Framework
+CHECK: resolve Python package guidance first. The Agent Framework
 repository advisory still says to pin agent-framework==1.26.0 until further
 guidance, while python-1.27.0 contains this sample. Reconcile before
 recommending a Python install on air.
 https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/
-TODO (prep): set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL, and pricing
+CHECK: set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL, and pricing
 constants per the runbook.
 REHEARSAL (Dec 13): GPT-6 Luna (Data Zone Standard), pinned .NET sample:
 all 10 ledger tests passed; transcript edits 0 (reverted 0); 11 turns,
@@ -767,7 +765,7 @@ running (README).
 
 FALLBACK: if live is not Ready, say what it shows ("still loading"),
 select the backup chip, and say "here's the one I started before the show."
-The Python call then names handoff-dec14-gemma4. Never present the backup as
+The Python call then names the backup deployment (`HF_BACKUP_DEPLOYMENT`). Never present the backup as
 the new one. Terminal fallback: snippets/hf_chat.py.
 
 SCENE: Side-by-side.
@@ -789,7 +787,7 @@ off-screen; the request uses Chat Completions with stream=True.
 Chat Completions compatibility is documented; Responses support depends on the
 model and template. One reply is not evidence that every API or tool works.
 
-TODO (live result): run once against the prepared endpoint in rehearsal and
+CHECK: run once against the prepared endpoint in rehearsal and
 on air. If it fails, show the request/response shape and say so. Do not claim
 a live run from a recording.
 Source: https://github.com/huggingface/hf-azure#use-the-endpoint
@@ -831,9 +829,9 @@ are third-party projects. Credit them, not Microsoft.
 Never run a shell agent against this repository, a work account, or private
 files. Use a disposable synthetic project.
 
-TODO (live result): decide whether to include this beat after rehearsal.
+CHECK: decide whether to include this beat after rehearsal.
 Verify the chosen model supports tool calling with the chosen harness.
-TODO (live result): if rehearsal passes, change this slide's frontmatter to
+CHECK: if rehearsal passes, change this slide's frontmatter to
 hide: false.
 -->
 
@@ -860,7 +858,7 @@ SCENE: Standout or Side-by-side.
 Moved from screen (broadcast pass): the old title "Our acceptance check." and
 the caption "Our rehearsal run."
 
-TODO (live result): fill all three from our own rehearsal run, with model,
+CHECK: fill all three from our own rehearsal run, with model,
 date, and pricing constants recorded in the runbook, then change this slide's
 frontmatter to hide: false. If no rehearsal run exists, keep it hidden. Never
 present the authors' sample output as our run.
@@ -923,10 +921,9 @@ Do not include the JS realtime startup-close fix (Azure/azure-sdk-for-js#41072,
 merged after npm publication) as shipped in 2.12.0.
 .NET Azure.AI.Projects: no new release in the window (3.0.0 latest).
 
-TODO (prep): this draft covers AI Projects and the two foundry-samples items
-only. Decide whether to add the Agent Framework migration ledger (Python
-1.27.0 / .NET 1.29.0, Foundry 2.0.0, A2A 1.29.0-rc1) and the .NET Foundry
-Local sample (microsoft/agent-framework#10644) from the brief.
+Not included on air (from the brief): the Agent Framework migration ledger
+(Python 1.27.0 / .NET 1.29.0, Foundry 2.0.0, A2A 1.29.0-rc1) and the .NET
+Foundry Local sample (microsoft/agent-framework#10644).
 
 Sources:
 https://pypi.org/project/azure-ai-projects/2.12.0/
@@ -995,7 +992,7 @@ attachment: preview" (now spoken above) and the Scenario/Benefit wording
 "Version a support skill from code." / "Stable API, no preview opt-in."
 
 LIVE RUN, Dec 13 (sdk_live.py, AzureCliCredential, azure-ai-projects
-2.12.0): created product-support-1254fe v1 and v2 (default v2), no
+2.12.0): created product-support-<random> v1 and v2 (default v2), no
 Foundry-Features header on either create, deleted; 9.2 s.
 
 Polish pass: the diff is read-only, so a click or Tab returns focus to the
@@ -1110,11 +1107,20 @@ IF IT FAILS: read the error line aloud; it's the real service reply.
 
 SCENE: Side-by-side.
 
-LIVE RUN, Dec 13 (sdk_live.py): "agent maf-harness-agent · Blueprint found",
-"connection github-oauth-conn · OAuth2", then "user sign-in: set
+LIVE RUN, Dec 13 (sdk_live.py): "agent <FOUNDRY_AGENT_NAME> · Blueprint found",
+"connection <FOUNDRY_OAUTH_CONNECTION_NAME> · OAuth2", then "user sign-in: set
 AZURE_TENANT_ID, CLIENT_APP_ID" / "stopped before get_authorization".
-TODO (prep): register a public client app for a test user and set both
-variables to complete the user half; never use a work account on stream.
+CHECK: completing the user half needs three things this demo subscription
+doesn't have yet (research, Dec 14):
+1. The service team allow-lists the subscription for
+   ConnectionAuthorizations=V1Preview; the API spec lists a 403 for
+   subscriptions without the feature.
+2. A Blueprint owner or tenant admin pre-authorizes a client app for
+   `access_agent`; Azure CLI is not pre-authorized.
+3. The agent endpoint allows the AgentBlueprint scheme. PATCH
+   `agent_endpoint.authorization_schemes` to AzureRbac + AgentBlueprint, and
+   keep AzureRbac.
+Then set AZURE_TENANT_ID and CLIENT_APP_ID. Never use a work account on stream.
 
 Live pass: the diagram moved from a click-switch into the panel's Flow tab;
 Scenario was "An agent's OAuth connection needs consent."; Benefit was
@@ -1148,20 +1154,20 @@ authorization exists.
 
 The scope `api://<blueprint-client-id>/access_agent` is the Learn default for
 the AgentBlueprint endpoint scheme (preview), and matches
-decisions/demos/agent-obo-tools/obo_client.py in this repo. Using it for
-connection authorization is an inference from the SDK wording.
-TODO (prep): verify the Blueprint scope for connection authorization on Learn;
-no Learn page specific to connection authorization was found on Dec 12.
+decisions/demos/agent-obo-tools/obo_client.py in this repo. The SDK says the
+service accepts only a user token issued for the agent's Blueprint.
 
 On air, start the user half only with a test user, never a work account.
-TODO (prep): confirm Learn docs for both features before air; cite them here.
+Learn (Dec 14): https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent-endpoint-authorization
+and https://learn.microsoft.com/azure/foundry/agents/concepts/agent-endpoint-authorization.
+No Learn how-to for connection authorization itself was found.
 
 Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted;
 webbrowser.open patched): GET .../agents/<agent>/endpoint/authorizations/<conn>
 then POST ...:grant, both with Foundry-Features:
 ConnectionAuthorizations=V1Preview; token requested for
 api://<blueprint>/access_agent; browser opened once; link not printed.
-TODO (work laptop): run snippets/connection_authorization.py against your
+OPTIONAL: run snippets/connection_authorization.py against your
 subscription with a test user and a test OAuth connection, off stream.
 
 Sources:
@@ -1231,8 +1237,14 @@ returned 400 outbound_identity_requires_protocol_2 ("Protocol entry 0 must
 have a version greater than or equal to 2.0.0"); the snippet now declares
 responses 2.0.0. Second attempt: 400 bad_request "Credential rules are not
 enabled for this subscription." No agent was created either time.
-TODO (prep): ask the egress feature team to enable credential rules on the
-demo subscription, then rerun; the panel will show the stored rule.
+CHECK: credential rules are allow-listed per subscription and region by the
+service team. There is no feature flag or portal toggle. The azd agents
+README ("Hosted agent token protection") says "The service must enable the
+feature for the subscription and region." Request enablement, then rerun; the
+panel will show the stored rule. A working alternative today is an RAI-policy
+egress Transform rule with `managedIdentityRef` (preview): the proxy injects
+the agent identity's token, so code never handles it. See
+microsoft-foundry/foundry-samples hosted-agents/.../18-egress-control.
 
 Live pass: the diagram moved from a click-switch into the panel's Flow tab;
 Scenario was "A hosted agent calls Microsoft Graph."; Benefit was "Code sees
@@ -1271,14 +1283,15 @@ platform audience. `create_version` sends Foundry-Features with
 EgressCredentialRules=V1Preview only when the client has allow_preview=True.
 The file's full HostedAgentDefinition (cpu, memory, image, responses
 protocol) is below the region; the 2.12.0 from-image sample also passes
-metadata {"enableVnextExperience": "true"}, which the snippet omits.
-TODO (prep): confirm whether enableVnextExperience metadata is required.
+metadata {"enableVnextExperience": "true"}, which the snippet omits. azd
+treats it as a normalization default; it is not the cause of the 400.
 
 Related Learn pages describe RAI-policy network egress controls (GA, except
 preview Transform rules) and preview secretRef header injection. They are
 separate from SDK egress credential rules; don't conflate them on air.
-TODO (prep): confirm Learn docs for both features before air; cite them here.
-No Learn page for HostedAgentDefinition.egress_policy was found on Dec 12.
+Learn (Dec 14): https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails
+(Transform request headers). No Learn page for
+HostedAgentDefinition.egress_policy was found.
 
 Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted): POST
 .../agents/<agent>/versions with Foundry-Features including
@@ -1402,7 +1415,7 @@ Offline check, Dec 12 (no Azure): with a fake credential, open_clients() built
 3, and no HTTP request left the process. Running the file locally served
 GET /readiness -> 200 {"status":"healthy"} and POST /responses -> 200
 completed (echo) on localhost:8088; the server was stopped afterwards.
-TODO (work laptop): deploy the snippet or the sample as a hosted agent with
+OPTIONAL: deploy the snippet or the sample as a hosted agent with
 snapshots enabled, off stream, and confirm both hooks run.
 
 Sources:
@@ -1506,7 +1519,7 @@ routing decision, with synthetic Activity objects and no Teams connection.
 Offline check, Dec 12 (microsoft-agents-activity 1.10.0; no network):
 personal -> routed with or without a mention; groupChat and channel -> routed
 only when the bot is @mentioned.
-TODO (work laptop): if you show the full sample, run it in a test tenant off
+OPTIONAL: if you show the full sample, run it in a test tenant off
 stream; never on work data.
 
 Sources:
@@ -1538,5 +1551,5 @@ the URL is 52 canvas px (57px at 1080p in Side-by-side, 78px in Standout).
 08:58-09:00 close. The 08:45-08:58 Q&A segments (retention versus network
 isolation, live Q&A) are not drafted in this deck; see the editorial brief.
 
-TODO (prep): confirm the hf-azure deployment is deleted after the show.
+After presenting, delete the hf-azure deployments (README, section 8).
 -->

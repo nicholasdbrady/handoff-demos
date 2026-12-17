@@ -24,6 +24,7 @@ from urllib.request import Request, urlopen
 
 from azure.ai.projects import AIProjectClient
 from azure.ai.projects.models import SkillInlineContent
+from azure.core.credentials import AccessToken
 from azure.core.exceptions import AzureError, HttpResponseError
 from azure.identity import AzureCliCredential, InteractiveBrowserCredential
 
@@ -35,6 +36,43 @@ PORT = 3143
 SNAPSHOT_PORT = 8098
 ENDPOINT = os.environ.get("FOUNDRY_PROJECT_ENDPOINT", "")
 BUSY = threading.Lock()
+
+
+class CliCredential:
+    """One Azure CLI sign-in for every run, cached in memory and kept warm.
+
+    A fresh AzureCliCredential starts `az` on every request with a 10 s limit;
+    after a long idle `az` can exceed that while it refreshes its own token.
+    """
+
+    def __init__(self):
+        self._cli = AzureCliCredential(process_timeout=60)
+        self._tokens = {}
+        self._lock = threading.Lock()
+
+    def get_token_info(self, *scopes, options=None):
+        with self._lock:
+            token = self._tokens.get(scopes)
+            if not token or token.expires_on - time.time() < 300:
+                token = self._tokens[scopes] = self._cli.get_token_info(*scopes)
+            return token
+
+    def get_token(self, *scopes, **kwargs):
+        info = self.get_token_info(*scopes)
+        return AccessToken(info.token, info.expires_on)
+
+    def keep_warm(self):
+        while True:
+            for scopes in list(self._tokens) or [("https://ai.azure.com/.default",)]:
+                try:
+                    self.get_token_info(*scopes)
+                except AzureError as error:
+                    print(f"Azure CLI sign-in check failed: {type(error).__name__}. Run `az login`.",
+                          flush=True)
+            time.sleep(600)
+
+
+CREDENTIAL = CliCredential()
 CHILDREN = {
     "snapshot": ("snapshot_hooks.py", [
         "azure-ai-agentserver-responses==2.4.0", "azure-ai-agentserver-core==2.3.0",
@@ -93,7 +131,7 @@ def cleanup(emit, label, delete):
 def demo_skills(emit):
     name = f"product-support-{uuid.uuid4().hex[:6]}"
     seen, hook = headers_seen()
-    with AzureCliCredential() as credential, AIProjectClient(ENDPOINT, credential) as project:
+    with AIProjectClient(ENDPOINT, CREDENTIAL) as project:
         try:
             content = SkillInlineContent(
                 description="Answer product support questions.",
@@ -125,8 +163,7 @@ def demo_egress(emit):
     emit("line", text=f"rule {rule['name']} · {rule['mode']} · identity {rule['identity']}")
     emit("line", text=f"token added only for {', '.join(hosts)}", tone="ok")
     emit("line", text=f"protocol responses {body['protocol_versions'][0]['version']}")
-    with (AzureCliCredential() as credential,
-          AIProjectClient(ENDPOINT, credential, allow_preview=True) as project):
+    with AIProjectClient(ENDPOINT, CREDENTIAL, allow_preview=True) as project:
         made = None
         try:
             try:
@@ -157,7 +194,7 @@ def demo_egress(emit):
 def demo_oauth(emit):
     agent = os.environ["FOUNDRY_AGENT_NAME"]
     conn = os.environ["FOUNDRY_OAUTH_CONNECTION_NAME"]
-    with AzureCliCredential() as cli, AIProjectClient(ENDPOINT, cli) as project:
+    with AIProjectClient(ENDPOINT, CREDENTIAL) as project:
         details = project.agents.get(agent).as_dict()
         blueprint = (os.environ.get("AGENT_BLUEPRINT_CLIENT_ID")
                      or (details.get("blueprint") or {}).get("client_id"))
@@ -340,6 +377,8 @@ def main():
                      or not re.fullmatch(r"/api/projects/[^/]+/?", url.path)):
         raise SystemExit("FOUNDRY_PROJECT_ENDPOINT must be an https://<account>.services.ai.azure.com/api/projects/<project> URL.")
     threading.Thread(target=warm_up, daemon=True).start()
+    if ENDPOINT:
+        threading.Thread(target=CREDENTIAL.keep_warm, daemon=True).start()
     with ThreadingHTTPServer(("127.0.0.1", PORT), Handler) as server:
         print(f"SDK desk live adapter: loopback port {PORT}", flush=True)
         server.serve_forever()

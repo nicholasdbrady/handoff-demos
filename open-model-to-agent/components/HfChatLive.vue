@@ -6,7 +6,7 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 
 type Key = 'live' | 'backup'
 type State = 'ready' | 'running' | 'done' | 'failed' | 'stopped'
-type DeploymentState = 'Checking' | 'Ready' | 'Provisioning' | 'Not deployed' | 'Failed' | 'Status unavailable'
+type DeploymentState = 'Checking' | 'Ready' | 'Provisioning' | 'Not deployed' | 'Not set' | 'Failed' | 'Status unavailable'
 type HfEvent =
   | { kind: 'start'; name: string }
   | { kind: 'delta'; text: string }
@@ -15,7 +15,8 @@ type HfEvent =
 
 const props = defineProps<{ renderContext: string }>()
 const OFFLINE = 'Adapter offline. Start snippets/hf_live.py (README, slide 12).'
-const names: Record<Key, string> = { live: 'gemma-4-live', backup: 'handoff-dec14-gemma4' }
+// The adapter owns the deployment names (HF_LIVE_DEPLOYMENT, HF_BACKUP_DEPLOYMENT in .env).
+const names = ref<Record<Key, string>>({ live: 'gemma-4-live', backup: '' })
 const prompt = 'JSON: service, status, impact, action, evidence. Newest wins; flag conflicts; do not guess. Checkout recovering; search 12m -> 4m; payment duplicates.'
 const deployment = ref<Key>('live')
 const states = ref<Record<Key, DeploymentState>>({ live: 'Checking', backup: 'Checking' })
@@ -31,7 +32,7 @@ let timer: ReturnType<typeof setInterval> | undefined
 const code = computed(() => `from openai import OpenAI
 prompt = ${JSON.stringify(prompt)}
 for c in OpenAI().chat.completions.create(
-    model="${names[deployment.value]}", messages=[{"role":"user","content":prompt}],
+    model="${names.value[deployment.value]}", messages=[{"role":"user","content":prompt}],
     max_completion_tokens=300, stream=True):
     print(c.choices[0].delta.content or "", end="")`)
 const fenced = computed(() => reply.value.match(/```\w*\n([\s\S]*?)```/)?.[1].trim())
@@ -73,11 +74,14 @@ async function check(key: Key) {
       states.value[key] = 'Status unavailable'
       return
     }
-    const found: string = (await response.json()).state
-    if (found === 'Succeeded') states.value[key] = 'Ready'
-    else if (['Creating', 'Updating', 'Provisioning', 'Running'].includes(found)) states.value[key] = 'Provisioning'
-    else if (found === 'Not found') states.value[key] = 'Not deployed'
-    else if (found === 'Failed') states.value[key] = 'Failed'
+    const found: { name: string; state: string } = await response.json()
+    names.value[key] = found.name
+    const state = found.state
+    if (state === 'Succeeded') states.value[key] = 'Ready'
+    else if (['Creating', 'Updating', 'Provisioning', 'Running'].includes(state)) states.value[key] = 'Provisioning'
+    else if (state === 'Not found') states.value[key] = 'Not deployed'
+    else if (state === 'Not set') states.value[key] = 'Not set'
+    else if (state === 'Failed') states.value[key] = 'Failed'
     else states.value[key] = 'Status unavailable'
   } catch {
     states.value[key] = 'Status unavailable'
@@ -175,7 +179,7 @@ onBeforeUnmount(() => {
             v-for="key in (['live', 'backup'] as const)" :key="key" type="button"
             :aria-pressed="deployment === key" :aria-label="`${key} deployment: ${states[key]}`"
             :data-state="states[key].toLowerCase().replaceAll(' ', '-')"
-            :title="names[key]" @click.stop="pick(key)"
+            :title="names[key] || 'Set HF_BACKUP_DEPLOYMENT in .env'" @click.stop="pick(key)"
           ><span>{{ key === 'live' ? 'Live' : 'Backup' }}</span><span>{{ states[key] }}</span></button>
         </div>
       </div>

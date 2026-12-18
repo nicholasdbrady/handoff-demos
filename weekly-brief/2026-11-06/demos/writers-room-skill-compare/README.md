@@ -104,7 +104,7 @@ for the caller; group grants and policy restrictions were not inspected.
 The hosted log streams timed out after partial capture. Both contain an
 OpenAI Agents instrumentation warning, `ModuleNotFoundError: No module named
 'agents'`; complete distributed traces were not established. The hosted
-response JSON, outputs, events, and state are under
+response JSON, outputs, and state are under
 [`evidence/hosted`](evidence/hosted).
 
 ## Resources, costs, and cleanup
@@ -135,7 +135,7 @@ their deletion was **not confirmed**. Both errors are preserved in
   sanitized coding responses; `writers_room.py` is the generated app.
 - `evidence/{baseline,skill}/run.stderr.txt` and `run.corrected.*.txt`:
   original failures and corrected local outputs.
-- `evidence/hosted/`: the hosted state, response payloads, outputs, and events.
+- `evidence/hosted/`: the hosted state, response payloads, and outputs.
   Raw hosted log streams are not included in the public archive.
 - `../../public/demos/writers-room-skill-compare/comparison.json`: the
   sanitized summary read by the slide.

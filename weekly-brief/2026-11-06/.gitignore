@@ -6,3 +6,4 @@ dist/
 __pycache__/
 *.pyc
 browser-captures/
+demos/writers-room-skill-compare/evidence/hosted/events.log

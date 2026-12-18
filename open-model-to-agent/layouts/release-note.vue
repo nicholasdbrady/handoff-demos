@@ -11,6 +11,7 @@ defineProps<{
     <slot />
     <div class="rn-head">
       <p class="badge">{{ status }}</p>
+      <slot name="references" />
     </div>
     <dl class="rn-facts">
       <dt>Scenario</dt><dd>{{ scenario }}</dd>

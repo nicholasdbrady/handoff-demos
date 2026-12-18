@@ -58,6 +58,8 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .slidev-layout.release-note .rn-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 24px; row-gap: 4px; margin: 0 0 8px; }
 .slidev-layout.release-note .rn-facts dt { font-family: var(--font-mono); color: var(--ink-soft); }
 .slidev-layout.release-note .rn-facts dd { color: var(--ink); }
+.slidev-layout.release-note .rn-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-left: auto; }
+.slidev-layout.release-note .rn-links a { color: var(--accent-strong); text-decoration: underline; border: 0; }
 .slidev-layout.release-note .rn-diagram { margin: 0; }
 .slidev-layout.release-note .rn-diagram .mermaid { width: 100%; }
 .slidev-layout .slidev-monaco-container { border: 1px solid var(--rule); border-radius: var(--radius-panel); overflow: hidden; }
@@ -136,7 +138,7 @@ html.dark { --slidev-code-background: var(--surface-raised); }
 .hf-live .hf-feedback p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .hf-live .hf-feedback .hf-recovery { color: var(--ink-soft); }
 .hf-live[data-state='running'] .hf-empty { color: var(--ink); }
-/* SDK desk (slides 14-18): the tabs and run button share the status badge's
+/* Live SDK demos: the tabs and run button share the status badge's
    row, so the code keeps the room under Scenario and Benefit. */
 .slidev-layout.release-note { display: flex; flex-direction: column; }
 .slidev-layout.release-note .rn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 60px; }

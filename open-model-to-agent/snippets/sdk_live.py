@@ -1,4 +1,4 @@
-"""Loopback-only adapter for the SDK desk (slides 14-18): run each update live.
+"""Loopback-only adapter for live SDK demos (slides 14, 17, and 18).
 
 Each run executes the code on its slide against the project in
 FOUNDRY_PROJECT_ENDPOINT (Azure CLI sign-in) or, for snapshot hooks and
@@ -11,11 +11,9 @@ import os
 import queue
 import re
 import subprocess
-import sys
 import threading
 import time
 import uuid
-import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import URLError
@@ -25,12 +23,10 @@ from urllib.request import Request, urlopen
 from azure.ai.projects import AIProjectClient
 from azure.ai.projects.models import SkillInlineContent
 from azure.core.credentials import AccessToken
-from azure.core.exceptions import AzureError, HttpResponseError
-from azure.identity import AzureCliCredential, InteractiveBrowserCredential
+from azure.core.exceptions import AzureError
+from azure.identity import AzureCliCredential
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-from egress_rules import graph, hosted_agent  # noqa: E402  (the rule shown on slide 16)
 
 PORT = 3143
 SNAPSHOT_PORT = 8098
@@ -96,19 +92,12 @@ def warm_up():
         warm[name] = "Ready" if done.returncode == 0 else "Install failed"
 
 
-def missing(*names):
-    return [n for n in names if not os.environ.get(n, "").strip()]
-
-
 def status(demo):
+    if demo != "routines" and not ENDPOINT.strip():
+        return False, "Set FOUNDRY_PROJECT_ENDPOINT"
     if demo in CHILDREN:
-        if demo == "snapshot" and missing("FOUNDRY_PROJECT_ENDPOINT"):
-            return False, "Set FOUNDRY_PROJECT_ENDPOINT"
         return warm[demo] == "Ready", warm[demo]
-    need = {"skills": [], "egress": ["FOUNDRY_AGENT_CONTAINER_IMAGE"],
-            "oauth": ["FOUNDRY_AGENT_NAME", "FOUNDRY_OAUTH_CONNECTION_NAME"]}[demo]
-    gaps = missing("FOUNDRY_PROJECT_ENDPOINT", *need)
-    return (False, "Set " + ", ".join(gaps)) if gaps else (True, "Ready")
+    return True, "Ready"
 
 
 def headers_seen():
@@ -151,76 +140,6 @@ def demo_skills(emit):
                  else f"Foundry-Features header: {preview[0]}")
         finally:
             cleanup(emit, f"skills.delete {name}", lambda: project.skills.delete(name))
-
-
-def demo_egress(emit):
-    name = f"handoff-egress-{uuid.uuid4().hex[:6]}"
-    seen, hook = headers_seen()
-    image = os.environ["FOUNDRY_AGENT_CONTAINER_IMAGE"]
-    body = hosted_agent(image).as_dict()
-    rule = body["egress_policy"]["credential_rules"][0]
-    hosts = [m["host"] for d in rule["destinations"] for m in d["match"]]
-    emit("line", text=f"rule {rule['name']} · {rule['mode']} · identity {rule['identity']}")
-    emit("line", text=f"token added only for {', '.join(hosts)}", tone="ok")
-    emit("line", text=f"protocol responses {body['protocol_versions'][0]['version']}")
-    with AIProjectClient(ENDPOINT, CREDENTIAL, allow_preview=True) as project:
-        made = None
-        try:
-            try:
-                made = project.agents.create_version(
-                    agent_name=name, definition=hosted_agent(image), raw_request_hook=hook)
-            except HttpResponseError as error:
-                if "not enabled for this subscription" not in str(error):
-                    raise
-                feature = next((f for h in seen for f in h.split(",") if "Egress" in f), "none")
-                emit("line", text=f"sent Foundry-Features: {feature.strip()}")
-                print(f"egress gated: {error.message}", flush=True)
-                emit("line", tone="warn", text="service 400: credential rules not enabled")
-                emit("line", tone="warn", text="for this subscription (preview gate)")
-                return
-            emit("line", text=f"create_version {name} -> v{made.version}")
-            feature = next((f for h in seen for f in h.split(",") if "Egress" in f), "none")
-            emit("line", text=f"sent Foundry-Features: {feature.strip()}")
-            stored = project.agents.get_version(name, made.version).as_dict()
-            saved = stored["definition"]["egress_policy"]["credential_rules"][0]
-            emit("line", text=f"stored rule {saved['name']} · {saved['mode']}",
-                 tone="ok" if saved["mode"] == graph.mode else "warn")
-        finally:
-            if made:
-                cleanup(emit, f"agents.delete {name}",
-                        lambda: project.agents.delete(name, force=True))
-
-
-def demo_oauth(emit):
-    agent = os.environ["FOUNDRY_AGENT_NAME"]
-    conn = os.environ["FOUNDRY_OAUTH_CONNECTION_NAME"]
-    with AIProjectClient(ENDPOINT, CREDENTIAL) as project:
-        details = project.agents.get(agent).as_dict()
-        blueprint = (os.environ.get("AGENT_BLUEPRINT_CLIENT_ID")
-                     or (details.get("blueprint") or {}).get("client_id"))
-        emit("line", text=f"agent {agent} · Blueprint {'found' if blueprint else 'missing'}",
-             tone="ok" if blueprint else "warn")
-        kind = getattr(project.connections.get(conn).credentials, "type", "unknown")
-        emit("line", text=f"connection {conn} · {kind}", tone="ok" if kind == "OAuth2" else "warn")
-    gaps = missing("AZURE_TENANT_ID", "CLIENT_APP_ID")
-    if not blueprint or gaps:
-        print("oauth stopped before user sign-in: set " + ", ".join(gaps or ["a Blueprint"]),
-              flush=True)
-        emit("line", tone="warn", text="user sign-in: set " + ", ".join(gaps or ["a Blueprint"]))
-        emit("line", tone="warn", text="stopped before get_authorization")
-        return
-    user = InteractiveBrowserCredential(tenant_id=os.environ["AZURE_TENANT_ID"],
-                                        client_id=os.environ["CLIENT_APP_ID"],
-                                        redirect_uri="http://localhost")
-    scope = f"api://{blueprint}/access_agent"
-    with AIProjectClient(ENDPOINT, user, credential_scopes=[scope]) as project:
-        auth = project.agents.get_authorization(agent, conn)
-        emit("line", text=f"get_authorization -> {auth.status}",
-             tone="ok" if auth.status == "authorized" else "warn")
-        if auth.status == "authorization_required":
-            grant = project.agents.grant_authorization(agent, conn)
-            webbrowser.open(grant.url)  # never print or log the link
-            emit("line", text="grant_authorization -> consent page opened", tone="ok")
 
 
 def child_lines(process, sink):
@@ -304,8 +223,7 @@ def demo_routines(emit):
         emit("line", text=line, tone="ok" if line.endswith("-> routed") else "info")
 
 
-DEMOS = {"skills": demo_skills, "egress": demo_egress, "oauth": demo_oauth,
-         "snapshot": demo_snapshot, "routines": demo_routines}
+DEMOS = {"skills": demo_skills, "snapshot": demo_snapshot, "routines": demo_routines}
 
 
 class Handler(BaseHTTPRequestHandler):

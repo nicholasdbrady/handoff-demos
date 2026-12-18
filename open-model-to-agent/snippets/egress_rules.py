@@ -15,12 +15,11 @@ from azure.identity import DefaultAzureCredential
 
 # region rule
 host = CredentialMatch(host="graph.microsoft.com")
+destination = CredentialDestination(match=[host])
 graph = EntraCredentialRule(
-    name="graph-read",
+    name="graph-read", identity="agent", mode="mask",
     resource="https://graph.microsoft.com",
-    identity="agent",
-    mode="mask",
-    destinations=[CredentialDestination(match=[host])],
+    destinations=[destination],
 )
 # endregion rule
 policy = EgressPolicy(credential_rules=[graph])

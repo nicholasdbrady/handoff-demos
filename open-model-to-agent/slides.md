@@ -1055,7 +1055,7 @@ https://github.com/Azure/azure-sdk-for-java/blob/54e8637980f647ebcd9b3d7700e7554
 
 ---
 layout: release-note
-status: Preview · Python & JS 2.12.0
+status: Preview · gated
 scenario: An agent needs a user's GitHub consent first.
 benefit: Check, grant, or revoke consent from code.
 ---
@@ -1064,21 +1064,19 @@ benefit: Check, grant, or revoke consent from code.
 
 ::code::
 
-<SdkLive demo="oauth" :render-context="$renderContext">
-
 <<< @/snippets/connection_authorization.py#authorize python
 
-<template #flow>
+::references::
 
-```mermaid {theme: 'base'}
-flowchart LR
-  G[get_authorization] --> R["grant_authorization<br>if required"]:::focus
-  R --> U["User consents<br>in the browser"]
-```
+<p class="rn-links">
+  <a :href="sampleUrl" download="connection_authorization.py">Download Python</a>
+  <a href="https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/azure/ai/projects/operations/_patch_agents.py#L471-L550" target="_blank" rel="noopener noreferrer">SDK source</a>
+  <a href="https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent-endpoint-authorization" target="_blank" rel="noopener noreferrer">Blueprint setup</a>
+</p>
 
-</template>
-
-</SdkLive>
+<script setup lang="ts">
+import sampleUrl from './snippets/connection_authorization.py?url&no-inline'
+</script>
 
 <!--
 SAY: "You can now check, grant, and revoke a user's authorization for an
@@ -1092,53 +1090,22 @@ SAY (benefit): "Before this, consent lived in a portal or a one-off redirect
 you built yourself. Now it's three calls in your own app: check before the
 tool call, prompt only when required, and revoke when the user leaves."
 
-DEMO: LIVE, first half. Click Run live. The adapter reads our real agent
-(FOUNDRY_AGENT_NAME) and finds its Blueprint, then reads the real
-connection (FOUNDRY_OAUTH_CONNECTION_NAME) and confirms it is OAuth2. The
-user half needs a test user sign-in: with AZURE_TENANT_ID and CLIENT_APP_ID
-set, it signs in for `api://<blueprint>/access_agent`, calls
-get_authorization, and on `authorization_required` calls
-grant_authorization and opens the browser. Without them it stops before
-get_authorization and says so in a warning line. Tonight's run
-stopped there: no client app registration exists for the user sign-in. Say
-that plainly. Click Flow to show the three steps.
-
-IF IT FAILS: read the error line aloud; it's the real service reply.
+DEMO: Code example only. Walk through the status check, then the conditional
+grant that opens the browser. The download includes the test-user sign-in;
+README section 7 has the command. After consenting, rerun to check for
+`authorized`. Opening the link alone does not prove consent.
 
 SCENE: Side-by-side.
 
-LIVE RUN, Dec 13 (sdk_live.py): "agent <FOUNDRY_AGENT_NAME> · Blueprint found",
-"connection <FOUNDRY_OAUTH_CONNECTION_NAME> · OAuth2", then "user sign-in: set
-AZURE_TENANT_ID, CLIENT_APP_ID" / "stopped before get_authorization".
-CHECK: completing the user half needs three things this demo subscription
-doesn't have yet (research, Dec 14):
-1. The service team allow-lists the subscription for
-   ConnectionAuthorizations=V1Preview; the API spec lists a 403 for
-   subscriptions without the feature.
-2. A Blueprint owner or tenant admin pre-authorizes a client app for
-   `access_agent`; Azure CLI is not pre-authorized.
-3. The agent endpoint allows the AgentBlueprint scheme. PATCH
-   `agent_endpoint.authorization_schemes` to AzureRbac + AgentBlueprint, and
-   keep AzureRbac.
-Then set AZURE_TENANT_ID and CLIENT_APP_ID. Never use a work account on stream.
+REHEARSAL, Dec 13: Found the agent Blueprint and OAuth2 connection, but
+stopped before `get_authorization` because no authorized client app was
+configured. No user grant was verified.
 
-Live pass: the diagram moved from a click-switch into the panel's Flow tab;
-Scenario was "An agent's OAuth connection needs consent."; Benefit was
-"Check, grant, or revoke it from code."
-
-Polish pass: the two SAY blocks are merged into one passage above. The
-trim-pass wording it came from, kept for the record (not a second read):
-"In Python and JavaScript, you can now get, grant, and revoke a user's
-authorization for an agent's OAuth connection. It requires a user token issued
-for the agent's Blueprint. A stable package can contain preview features."
-
-Moved from screen (broadcast pass): the old title "Connection authorization.",
-the file label `snippets/connection_authorization.py#authorize`, and the
-flow's "authorized -> Agent uses the connection" branch (the diagram keeps
-three nodes at the 33px floor). The comment now reads "never print the link";
-the SDK says to treat the URL as a secret and never print or log it.
-Moved from screen (old slide "New, and in preview."): "Connection
-authorization: Python and JS: manage a user's OAuth grant."
+To run: use a subscription enabled for `ConnectionAuthorizations=V1Preview`
+and a version of the agent that uses the OAuth2 connection. Configure the
+AgentBlueprint endpoint scheme and a public client permitted to request
+`access_agent`; keep existing endpoint schemes you still use. Sign in with
+a test user. Never print or log the grant URL.
 
 Python 2.12.0: preview .agents.get_authorization(), .grant_authorization(),
 .revoke_authorization(); sends Foundry-Features:
@@ -1158,28 +1125,24 @@ decisions/demos/agent-obo-tools/obo_client.py in this repo. The SDK says the
 service accepts only a user token issued for the agent's Blueprint.
 
 On air, start the user half only with a test user, never a work account.
-Learn (Dec 14): https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent-endpoint-authorization
-and https://learn.microsoft.com/azure/foundry/agents/concepts/agent-endpoint-authorization.
-No Learn how-to for connection authorization itself was found.
-
 Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted;
 webbrowser.open patched): GET .../agents/<agent>/endpoint/authorizations/<conn>
 then POST ...:grant, both with Foundry-Features:
 ConnectionAuthorizations=V1Preview; token requested for
 api://<blueprint>/access_agent; browser opened once; link not printed.
-OPTIONAL: run snippets/connection_authorization.py against your
-subscription with a test user and a test OAuth connection, off stream.
 
 Sources:
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/azure/ai/projects/operations/_patch_agents.py
 https://github.com/Azure/azure-sdk-for-js/blob/893c3337eac8ede4f1abd09dec623bce57b56181/sdk/ai/ai-projects/CHANGELOG.md
+https://github.com/Azure/azure-rest-api-specs/blob/main/specification/ai-foundry/data-plane/Foundry/src/agents-connection-authorizations/routes.tsp
+https://learn.microsoft.com/azure/foundry/agents/how-to/configure-agent-endpoint-authorization
 https://learn.microsoft.com/azure/foundry/agents/concepts/agent-endpoint-authorization
 -->
 
 ---
 layout: release-note
-status: Preview · Python & JS 2.12.0
+status: Preview · gated
 scenario: A triage agent calls Microsoft Graph.
 benefit: Code never holds the token; Foundry adds it.
 ---
@@ -1188,21 +1151,18 @@ benefit: Code never holds the token; Foundry adds it.
 
 ::code::
 
-<SdkLive demo="egress" :render-context="$renderContext">
-
 <<< @/snippets/egress_rules.py#rule python
 
-<template #flow>
+::references::
 
-```mermaid {theme: 'base'}
-flowchart LR
-  C["Agent code<br>gets a placeholder"] --> E["Foundry egress<br>adds the token"]:::focus
-  E --> G["graph.microsoft.com<br>only"]
-```
+<p class="rn-links">
+  <a :href="sampleUrl" download="egress_rules.py">Download Python</a>
+  <a href="https://github.com/Azure/azure-dev/blob/1c65df0993a1cf605e41db9732e5744115ab7e88/cli/azd/extensions/azure.ai.agents/README.md#hosted-agent-token-protection" target="_blank" rel="noopener noreferrer">Token protection recipe</a>
+</p>
 
-</template>
-
-</SdkLive>
+<script setup lang="ts">
+import sampleUrl from './snippets/egress_rules.py?url&no-inline'
+</script>
 
 <!--
 SAY: "You can now attach credentials to a hosted agent's outbound requests by
@@ -1216,56 +1176,18 @@ SAY (why): "Agent code runs model-written tool calls. If a prompt injection
 tells it to print its token or post it somewhere, mask mode means there's
 nothing real to leak, and the token only ever leaves for the host you named."
 
-DEMO: LIVE. Click Run live. The adapter builds the hosted-agent definition
-from this exact rule (it imports `graph` and `hosted_agent` from
-snippets/egress_rules.py), shows the serialized rule, then calls
-create_version on a disposable agent `handoff-egress-<random>`. Tonight our
-subscription returned 400 "Credential rules are not enabled for this
-subscription": the preview is gated per subscription. The panel says so in
-two warning lines after showing the request went out with
-`Foundry-Features: EgressCredentialRules=V1Preview`. Say it plainly: this is
-the real service answer for our subscription. Where it's enabled, the same
-run reads back the stored rule and deletes the agent version. Click Flow to
-show where the token is added.
-
-IF IT FAILS: read the error line aloud; it's the real service reply.
+DEMO: Code example only. Point to `mode="mask"` and the destination match.
+The download attaches the policy to a hosted-agent definition and calls
+`create_version`; README section 7 has the command. This is a deployment
+example, not a runtime call to Graph.
 
 SCENE: Side-by-side.
 
-LIVE RUN, Dec 13 (sdk_live.py): first attempt with protocol responses 1.0.0
-returned 400 outbound_identity_requires_protocol_2 ("Protocol entry 0 must
-have a version greater than or equal to 2.0.0"); the snippet now declares
-responses 2.0.0. Second attempt: 400 bad_request "Credential rules are not
-enabled for this subscription." No agent was created either time.
-CHECK: credential rules are allow-listed per subscription and region by the
-service team. There is no feature flag or portal toggle. The azd agents
-README ("Hosted agent token protection") says "The service must enable the
-feature for the subscription and region." Request enablement, then rerun; the
-panel will show the stored rule. A working alternative today is an RAI-policy
-egress Transform rule with `managedIdentityRef` (preview): the proxy injects
-the agent identity's token, so code never handles it. See
-microsoft-foundry/foundry-samples hosted-agents/.../18-egress-control.
-
-Live pass: the diagram moved from a click-switch into the panel's Flow tab;
-Scenario was "A hosted agent calls Microsoft Graph."; Benefit was "Code sees
-a placeholder, not the token."
-
-Polish pass: the three SAY blocks are merged into one passage above. The
-slide shows the `rule` region only, not a whole program. The runnable file
-attaches it with `policy = EgressPolicy(credential_rules=[graph])`, builds
-the definition in `hosted_agent(image)` with `egress_policy=policy`, and
-opts in with `AIProjectClient(endpoint, credential, allow_preview=True)`
-under `if __name__ == "__main__":`.
-Trim-pass wording it came from, kept for the record (not a second read):
-"Hosted agents can attach credentials to outbound requests by rule. Mask keeps
-credentials out of sandbox code; real passes the token. Both are in preview."
-and "To opt in, create the client with allow_preview=True."
-
-Moved from screen (broadcast pass): the old title "Egress credential rules.",
-the file label `snippets/egress_rules.py#rule`, the caption "Opt in:
-`allow_preview=True`", and the flow's separate "Sandbox token endpoint" node.
-Moved from screen (old slide "New, and in preview."): "Egress credential
-rules: Credentials for hosted-agent outbound requests."
+REHEARSAL, Dec 13: The initial responses 1.0.0 request returned
+`outbound_identity_requires_protocol_2`. With 2.0.0, the service returned
+400 "Credential rules are not enabled for this subscription." No agent was
+created. The service team enables the preview for the subscription and region;
+client-side `allow_preview=True` only adds the feature header.
 
 Egress: preview HostedAgentDefinition.egress_policy / EgressPolicy with
 Entra, Entra wildcard, and connection credential rules (Python, JS); Java
@@ -1281,17 +1203,8 @@ rules together allow at most 100 matches. When credential rules are present,
 the sandbox token endpoint serves only resources covered by a rule or a
 platform audience. `create_version` sends Foundry-Features with
 EgressCredentialRules=V1Preview only when the client has allow_preview=True.
-The file's full HostedAgentDefinition (cpu, memory, image, responses
-protocol) is below the region; the 2.12.0 from-image sample also passes
-metadata {"enableVnextExperience": "true"}, which the snippet omits. azd
-treats it as a normalization default; it is not the cause of the 400.
-
-Related Learn pages describe RAI-policy network egress controls (GA, except
-preview Transform rules) and preview secretRef header injection. They are
-separate from SDK egress credential rules; don't conflate them on air.
-Learn (Dec 14): https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails
-(Transform request headers). No Learn page for
-HostedAgentDefinition.egress_policy was found.
+RAI-policy Transform rules (including `managedIdentityRef`) are a separate
+preview, not evidence that SDK credential rules are enabled.
 
 Offline check, Dec 12 (no Azure; fake credential; HTTP intercepted): POST
 .../agents/<agent>/versions with Foundry-Features including
@@ -1304,6 +1217,7 @@ Sources:
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/CHANGELOG.md
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/azure/ai/projects/models/_models.py
 https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-projects_2.12.0/sdk/ai/azure-ai-projects/azure/ai/projects/operations/_patch_agents.py
+https://github.com/Azure/azure-dev/blob/1c65df0993a1cf605e41db9732e5744115ab7e88/cli/azd/extensions/azure.ai.agents/README.md#hosted-agent-token-protection
 Related, separate features:
 https://learn.microsoft.com/azure/foundry/agents/how-to/add-hosted-agent-guardrails#network-egress-controls
 https://learn.microsoft.com/azure/foundry/agents/how-to/configure-hosted-agent-secret-references

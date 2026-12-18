@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useSlots } from 'vue'
 
-type Demo = 'skills' | 'oauth' | 'egress' | 'snapshot' | 'routines'
+type Demo = 'skills' | 'snapshot' | 'routines'
 type Tab = 'code' | 'flow' | 'response'
 type State = 'checking' | 'ready' | 'unavailable' | 'running' | 'done' | 'failed' | 'stopped'
 type Tone = 'ok' | 'info' | 'warn'
@@ -12,7 +12,7 @@ type SdkEvent =
   | { kind: 'error'; message: string }
 
 const props = defineProps<{ demo: Demo; renderContext: string }>()
-const OFFLINE = 'Adapter offline. Start snippets/sdk_live.py (README, SDK desk).'
+const OFFLINE = 'Adapter offline. Run npm run live:sdk (README, SDK desk).'
 
 const slots = useSlots()
 const root = ref<HTMLElement>()

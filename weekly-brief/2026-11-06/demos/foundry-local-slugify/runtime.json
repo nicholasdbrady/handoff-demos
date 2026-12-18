@@ -1,0 +1,41 @@
+{
+  "npus": [
+    {
+      "name": "AMD Ryzen AI 7 PRO 350 w/ Radeon 860M",
+      "vendor": "Advanced Micro Devices"
+    },
+    {
+      "name": "NPU Compute Accelerator Device",
+      "vendor": "AMD"
+    }
+  ],
+  "cpu": "AMD Ryzen AI 7 PRO 350 w/ Radeon 860M",
+  "service": {
+    "state": "ready",
+    "ready": true,
+    "webUrls": [
+      "http://127.0.0.1:55696"
+    ],
+    "cliVersion": "0.13.0",
+    "daemonVersion": "0.13.0",
+    "protocolVersion": 3,
+    "sdkPackageVersion": "2.3.0",
+    "runtimePackageVersion": "2.3.0",
+    "ortPackageVersion": "1.31.0",
+    "ortGenAiPackageVersion": "0.18.0",
+    "foundryLocalSdkVersion": "2.3.0",
+    "foundryLocalRuntimeVersion": "2.3.0",
+    "foundryLocalCoreVersion": "2.3.0",
+    "ortVersion": "1.31.0",
+    "ortGenAiVersion": "0.18.0"
+  },
+  "connectivity": {
+    "localServiceReachable": true,
+    "modelRegistryReachable": true
+  },
+  "models": {
+    "available": 95,
+    "loaded": 1,
+    "cached": 3
+  }
+}

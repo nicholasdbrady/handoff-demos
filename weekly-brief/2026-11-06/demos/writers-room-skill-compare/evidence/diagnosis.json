@@ -1,0 +1,12 @@
+{
+  "kind": "post-hoc diagnostic, not a measured run",
+  "method": "Ran an instrumented copy of the unedited baseline script once; it logged each workflow event and the collected per-agent text to stderr. No skill-variant rerun.",
+  "finding": "The model output was valid: the Researcher streamed three numbered facts. After the token deltas, the stream emitted one more AgentResponseUpdate that held the full message text. Both generated scripts appended every update, so each agent's text was doubled (six lines), and their own three-facts guard exited with code 1.",
+  "evidence": {
+    "researcher_text_updates": "29 deltas, then 1 full-text update with the same author_name",
+    "collected_researcher_text_starts_with": "1. Lighthouses provide a backup ... 3. They offer a visual reference to cross-check a vessel's position.1. Lighthouses provide ...",
+    "diagnostic_exit_code": 1
+  },
+  "applies_to": ["baseline", "skill"],
+  "fix_not_applied": "Keep only the final AgentResponse per executor, or skip updates whose text equals the accumulated text. The measured runs are unchanged."
+}

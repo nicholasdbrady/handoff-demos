@@ -1,0 +1,12 @@
+{
+  "temperature": 0,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Write a JavaScript function named slugify(text). Input is a string. Convert ASCII letters to lowercase, replace each run of characters other than a-z or 0-9 with one hyphen, then remove leading and trailing hyphens. Return only the function, without Markdown or explanation. Examples: \"Hello, Foundry!\" -> \"hello-foundry\"; \"  A   B  \" -> \"a-b\"; \"---\" -> \"\"."
+    }
+  ],
+  "max_tokens": 256,
+  "stream": false,
+  "model": "qwen2.5-7b-instruct-vitis-npu:2"
+}

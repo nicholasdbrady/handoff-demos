@@ -1,0 +1,30 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "```javascript\nfunction slugify(text) {\n    return text\n        .toLowerCase()\n        .replace(/[^a-z0-9]+/g, '-')\n        .replace(/^-+|-+$/g, '');\n}\n```",
+        "refusal": null,
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1794280659,
+  "id": "chatcmpl-64fa6b3ac7a0e688",
+  "model": "qwen2.5-7b-instruct-vitis-npu:2",
+  "object": "chat.completion",
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 46,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 117,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 163
+  }
+}

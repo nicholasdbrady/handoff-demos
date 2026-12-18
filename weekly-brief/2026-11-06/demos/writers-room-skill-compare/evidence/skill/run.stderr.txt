@@ -1,0 +1,2 @@
+Installed 49 packages in 856ms
+Error: Researcher must return exactly three numbered facts.

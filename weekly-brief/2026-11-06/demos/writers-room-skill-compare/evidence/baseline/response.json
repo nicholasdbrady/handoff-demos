@@ -1,0 +1,457 @@
+{
+  "id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+  "access_programs": null,
+  "created_at": 1794417658.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {
+    "x-ms-telemetry-agent-kind": "prompt",
+    "x-ms-telemetry-agent-harness": "microsoft_copilot_preview",
+    "x-ms-telemetry-user-agent": "AIProjectClient OpenAI/Python 3.45.0",
+    "x-ms-telemetry-response-start-time": "2026-11-11T17:20:55.7003217+00:00",
+    "x-ms-telemetry-agent-name": "writers-room-1106",
+    "x-ms-telemetry-agent-version": "1",
+    "x-ms-telemetry-is-streaming": "false",
+    "x-ms-telemetry-protocol": "Responses",
+    "x-ms-telemetry-protocol-handling-mode": "PassThrough"
+  },
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+    {
+      "id": "ws_0c876c2fbc22503700jKEBJOrTZIfTXARkXDh9CmOWqBehGmXq",
+      "action": {
+        "type": "search",
+        "queries": null,
+        "query": "site:learn.microsoft.com/en-us/agent-framework Python Azure AI Foundry project endpoint AzureCliCredential agent framework ChatAgent workflow",
+        "sources": null
+      },
+      "status": "completed",
+      "type": "web_search_call",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "ws_0c876c2fbc22503700NVeS6mGXFKRaYQumeoYdTth9T1EQE7Yq",
+      "action": {
+        "type": "search",
+        "queries": null,
+        "query": "Microsoft Agent Framework Python workflow executor sequential workflow API @executor @workflow",
+        "sources": null
+      },
+      "status": "completed",
+      "type": "web_search_call",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "ws_0c876c2fbc22503700H69gh2HaOV0Af41xXHXXQrYbhQ7u7OZ4",
+      "action": {
+        "type": "search",
+        "queries": null,
+        "query": "agent-framework-core PyPI latest package Python Microsoft Agent Framework",
+        "sources": null
+      },
+      "status": "completed",
+      "type": "web_search_call",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "ws_0c876c2fbc225037007ieoe5pRQsvwr0Qn2eCfEzQeUJRb4yVU",
+      "action": {
+        "type": "search",
+        "queries": null,
+        "query": "PyPI agent-framework-azure-ai Python Azure AI Foundry project client Agent Framework example",
+        "sources": null
+      },
+      "status": "completed",
+      "type": "web_search_call",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://pypi.org/project/agent-framework-foundry/\", \"max_length\": 5000}",
+      "call_id": "call_DaQMb4BlVUjr9JzIpqlRIuQr",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc22503700f5MyeeNM6FpdFk9IIfkZb01jGOScokN1",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc22503700EQrMw6gJRyEit9d0Pno7drOacKeHgfbc",
+      "output": "Contents of https://pypi.org/project/agent-framework-foundry/:\n# Agent Framework Foundry[](about:blank#user-content-agent-framework-foundry)\n\nThis package contains the Microsoft Foundry integrations for Microsoft Agent Framework, including Foundry chat clients, preconfigured Foundry agents, Foundry embedding clients, and Foundry memory providers.\n\n## SDK compatibility[](about:blank#user-content-sdk-compatibility)\n\nThis package supports `azure-ai-projects>=2.2.0,<2.8.0`. Projects 2.5 and later require `openai>=3.0.0`, so `agent-framework-foundry` requires `agent-framework-openai>=1.14.2`, which supports both OpenAI 2.x and 3.x.\n\n## Chat client lifecycle[](about:blank#user-content-chat-client-lifecycle)\n\nUse `async with FoundryChatClient(...)` or `async with FoundryAgent(...)` to release owned connections, or call `await client.close()` explicitly when using a chat client without a context manager. Chat clients close their derived OpenAI connection, including when a timeout-configured copy shares its transport. They also close the project connection if they created it. A supplied `project_client` and credential remain caller-owned; manage the credential's context outside the chat client or agent. Cleanup does not delete remote agents or conversations.\n\n## Tool ownership for preconfigured Foundry agents[](about:blank#user-content-tool-ownership-for-preconfigured-foundry-agents)\n\n`FoundryAgent` connects to a PromptAgent or HostedAgent whose instructions, tool declarations, and tool-selection behavior are configured in Microsoft Foundry. The `tools=` argument supplies only the local Python implementations for function declarations already present on that remote agent; it does not replace or restrict the remote tool inventory.\n\nPer-run `tool_choice` restrictions and `allow_multiple_tool_calls` values cannot be sent with an agent reference and are ignored with a warning. The framework's unrestricted `tool_choice=\"auto\"` default is omitted silently. Configure tool behavior on the remote Foundry agent, or use `FoundryChatClient` when tool selection must vary per request. `FunctionMiddleware` and tool approval policies can authorize local Python execution, but they do not change tools that execute inside the remote Foundry agent.\n\n## Tracing an existing Foundry agent[](about:blank#user-content-tracing-an-existing-foundry-agent)\n\nInstall Azure Monitor to connect client and service traces:\n\npipinstall--upgradeagent-framework-foundry\"azure-monitor-opentelemetry>=1.8.10,<2\"\n\nWith Application Insights connected to your project, call `await agent.configure_azure_monitor()` before invoking a `FoundryAgent`. See [the tracing sample](../../samples/02-agents/observability/foundry_agent_tracing.py) for streaming and non-streaming examples.\n\n## Embeddings[](about:blank#user-content-embeddings)\n\n`FoundryEmbeddingClient` supports OpenAI text embedding deployments exposed through a Microsoft Foundry project. Pass an existing `AIProjectClient`, or provide the project endpoint and an async Azure credential:\n\nimportosfromagent_framework.foundryimportFoundryEmbeddingClientfromazure.identity.aioimportAzureCliCredentialasyncwithAzureCliCredential()ascredential:asyncwithFoundryEmbeddingClient(project_endpoint=os.environ[\"FOUNDRY_PROJECT_ENDPOINT\"],model=os.environ[\"FOUNDRY_EMBEDDING_MODEL\"],credential=credential,)asclient:result=awaitclient.get_embeddings([\"Hello, world!\"])print(result[0].dimensions)\n\nSet `FOUNDRY_PROJECT_ENDPOINT` to the project endpoint and `FOUNDRY_EMBEDDING_MODEL` to the embedding deployment name. When an `AIProjectClient` is already available, pass it as `project_client` and omit the endpoint and credential.\n\nThe client uses the project for authentication and converts a `https://<resource>.services.ai.azure.com/api/projects/<project>` endpoint to the documented resource-scoped `https://<resource>.openai.azure.com/openai/v1/` model route. The existing `FOUNDRY_MODELS_ENDPOINT` and `FOUNDRY_MODELS_API_KEY` configuration remains available for Foundry Models inference endpoints. A Models endpoint is required for image embedding models unless an `ImageEmbeddingsClient` is supplied. If both project and Models endpoints are configured only through environment variables, the Models endpoint is retained for backward compatibility; pass `project_endpoint` explicitly to select the project OpenAI deployment.\n\nA preconfigured `EmbeddingsClient` or `ImageEmbeddingsClient` can be passed as `text_client` or `image_client`. The injected client is the transport for that modality and takes precedence over constructor connection settings, environment settings, and framework defaults, so no endpoint, API key, credential, or Foundry environment is required for it. `model` and `image_model` keep their usual explicit-argument, environment, then default resolution. The other modality is created only when a request needs it and enough settings are available. For example, an injected `image_client` can be combined with project configuration for text embeddings; the project text transport is initialized on\n\n<note>Content truncated. Call the fetch tool with a start_index of 5000 to get more content.</note>",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_DaQMb4BlVUjr9JzIpqlRIuQr",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry\", \"max_length\": 12000}",
+      "call_id": "call_TqBXkQvgu5aNhDWUPfF1sMVN",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc22503700iGr0tf65uFITJY9hm1K9XykF15tyWrZF",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc22503700Lx2mnhezjWWolITzIIzu30eE1QYBjiVc",
+      "output": "Contents of https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry:\n---\nlayout: Conceptual\ntitle: Microsoft Foundry model provider | Microsoft Learn\ncanonicalUrl: https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry\n'zone_pivot_group_filename:': zone_pivot_group.json\nuhfHeaderId: MSDocsHeader-AgentFramework\nbreadcrumb_path: /agent-framework/breadcrumb/agent-framework/toc.json\nfeedback_system: Standard\npermissioned-type: public\nms.collection: ce-skilling-ai-copilot\nms.update-cycle: 180-days\ndescription: Learn how to use Microsoft Agent Framework for direct model inference through Microsoft Foundry project endpoints.\nzone_pivot_groups: programming-languages\nauthor: westey-m\nms.topic: tutorial\nms.author: westey\nms.date: 2026-11-10T00:00:00.0000000Z\nms.service: agent-framework\nai-usage: ai-assisted\nlocale: en-us\ndocument_id: [redacted-guid]\ndocument_version_independent_id: [redacted-guid]\nupdated_at: 2026-11-10T23:12:00.0000000Z\noriginal_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/agent-framework/integrations/by-component/model-providers/microsoft-foundry.md\ngitcommit: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/30c34b422437667e32f9991331f7a6f50a43d1ab/agent-framework/integrations/by-component/model-providers/microsoft-foundry.md\ngit_commit_id: 30c34b422437667e32f9991331f7a6f50a43d1ab\nsite_name: Docs\ndepot_name: Learn.agent-framework-docs\npage_type: conceptual\ntoc_rel: ../../../toc.json\nfeedback_product_url: ''\nfeedback_help_link_type: ''\nfeedback_help_link_url: ''\nword_count: 2660\nasset_id: integrations/by-component/model-providers/microsoft-foundry\nmoniker_range_name: \nmonikers: []\nitem_type: Content\nsource_path: agent-framework/integrations/by-component/model-providers/microsoft-foundry.md\ncmProducts:\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\n- https://authoring-docs-microsoft.poolparty.biz/devrel/[redacted-guid]\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\nspProducts:\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\n- https://authoring-docs-microsoft.poolparty.biz/devrel/[redacted-guid]\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\nplatformId: [redacted-guid]\n---\n\n# Microsoft Foundry model provider | Microsoft Learn\n\nMicrosoft Agent Framework supports direct model inference from Microsoft Foundry project endpoints while your application owns the agent definition, tools, and orchestration.\r\n\r\nWarning\r\n\r\nTreat model or embedding output, and model-generated tool calls when supported, as untrusted application input. Validate them before code performs side effects or renders content. If you configure a custom endpoint, verify that you trust its URL and operator.\r\n\r\nFor service-managed Prompt and Hosted Agents, see [Microsoft Foundry Agent Service](../agent-services/foundry).\r\n\r\n::: zone pivot=\"programming-language-csharp\"\r\n\r\n## Getting Started\r\n\r\nAdd the required NuGet package to your project.\r\n\r\n```dotnetcli\r\ndotnet add package Microsoft.Agents.AI.Foundry --prerelease\r\n```\r\n\r\n## Two integration patterns\r\n\r\nThe Microsoft Foundry integration exposes two distinct usage patterns:\r\n\r\n| Pattern | Produced type | Description | Use when |\r\n| --- | --- | --- | --- |\r\n| **Responses Agent** | `ChatClientAgent` | Your app programmatically provides a model, instructions, and tools at runtime via `AIProjectClient.AsAIAgent(...)`. No server-side agent resource is created. | You own the agent definition and want a simple, flexible setup. This is the pattern used in most samples. |\r\n| **Foundry Agent** (Prompt or Hosted) | `FoundryAgent` | Server-managed \u2014 Prompt Agents are named and versioned definitions; Hosted Agents are deployed applications reached through an agent-specific endpoint. | Foundry owns the agent definition or hosted runtime. See [Microsoft Foundry Agent Service](../agent-services/foundry). |\r\n\r\n## Responses Agent (direct inference)\r\n\r\nUse `AsAIAgent` on `AIProjectClient` directly with a model and instructions. This is the recommended starting point for most scenarios.\r\n\r\n```csharp\r\nusing Azure.AI.Projects;\r\nusing Azure.Identity;\r\nusing Microsoft.Agents.AI;\r\n\r\nAIAgent agent = new AIProjectClient(\r\n    new Uri(\"<your-foundry-project-endpoint>\"),\r\n    new DefaultAzureCredential())\r\n        .AsAIAgent(\r\n            model: \"gpt-4o-mini\",\r\n            name: \"Joker\",\r\n            instructions: \"You are good at telling jokes.\");\r\n\r\nConsole.WriteLine(await agent.RunAsync(\"Tell me a joke about a pirate.\"));\r\n```\r\n\r\nWarning\r\n\r\n`DefaultAzureCredential` is convenient for development but requires careful consideration in production. In production, consider using a specific credential (e.g., `ManagedIdentityCredential`) to avoid latency issues, unintended credential probing, and potential security risks from fallback mechanisms.\r\n\r\nThis path is code-first and does not create a server-managed agent resource.\r\n\r\n## Using the agent\r\n\r\nThe Responses Agent is a standard `AIAgent` and supports sessions, tools, middleware, and streaming.\r\n\r\n```csharp\r\nAgentSession session = await agent.CreateSessionAsync();\r\nConsole.WriteLine(await agent.RunAsync(\"Tell me a joke.\", session));\r\nConsole.WriteLine(await agent.RunAsync(\"Now make it funnier.\", session));\r\n```\r\n\r\nFor more information on how to run and interact with agents, see the [Agent getting started tutorials](../../../get-started/your-first-agent).\r\n\r\n## Tools\r\n\r\nFoundry Responses Agents created from `AIProjectClient.AsAIAgent(...)` support the standard Agent Framework tool surface. See the [Tools overview](../../../agents/tools/) for the complete feature matrix.\r\n\r\n| Tool | Notes |\r\n| --- | --- |\r\n| [Function Tools](../../../agents/tools/function-tools) | Supported. |\r\n| [Tool Approval](../../../agents/tools/tool-approval) | Supported. Provided by the framework's function-invoking chat client. |\r\n| [Code Interpreter](../../../agents/tools/code-interpreter) | Supported. |\r\n| [File Search](../../../agents/tools/file-search) | Supported. |\r\n| [Hosted MCP Tools](../../../agents/tools/hosted-mcp-tools) | Supported. |\r\n| [Local MCP Tools](../../../agents/tools/local-mcp-tools) | Supported. |\r\n| [Microsoft Foundry Toolbox](../tools/foundry-toolbox) | Supported. |\r\n\r\n::: zone-end\r\n\r\n::: zone pivot=\"programming-language-python\"\r\n\r\n## Foundry in Python\r\n\r\nIn Python, all Foundry-specific clients now live under `agent_framework.foundry`.\r\n\r\n- `agent-framework-foundry` provides the cloud Foundry connectors: `FoundryChatClient`, `FoundryAgent`, `FoundryEmbeddingClient`, and `FoundryMemoryProvider`.\r\n- `agent-framework-foundry-local` provides `FoundryLocalClient` for local model execution.\r\n\r\nImportant\r\n\r\nThis page covers Microsoft Foundry project and models endpoints. For the Foundry Agent Service, see [Microsoft Foundry Agent Service](../agent-services/foundry). If you have a standalone Azure OpenAI resource endpoint (`https://<your-resource>.openai.azure.com`), use the Python guidance on the [OpenAI provider page](openai). If you want to run supported models locally, see the [Foundry Local provider page](foundry-local).\r\n\r\n## Foundry chat and agent patterns in Python\r\n\r\n| Scenario | Python shape | Use when |\r\n| --- | --- | --- |\r\n| Plain inference with the Foundry Responses endpoint | `Agent(client=FoundryChatClient(...))` | Your app owns the agent definition, tools, and conversation loop, and you want a model deployed in a Foundry project. |\r\n| Service-managed agents in the Foundry Agent Service | `FoundryAgent(...)` | You want to connect to a PromptAgent or HostedAgent that is created and configured in the Foundry portal or through the service APIs. |\r\n\r\n## Installation\r\n\r\n```bash\r\npip install agent-framework-foundry\r\n```\r\n\r\nThe same `agent-framework-foundry` package also includes `FoundryEmbeddingClient` for text embeddings through a Foundry project or text and image embeddings through a Foundry Models endpoint.\r\n\r\n## Configuration\r\n\r\n### `FoundryChatClient`\r\n\r\n```bash\r\nFOUNDRY_PROJECT_ENDPOINT=\"https://<your-account>.services.ai.azure.com/api/projects/<your-project>\"\r\nFOUNDRY_MODEL=\"gpt-4o-mini\"\r\n```\r\n\r\n### `FoundryEmbeddingClient` with a project endpoint\r\n\r\n```bash\r\nFOUNDRY_PROJECT_ENDPOINT=\"https://<resource>.services.ai.azure.com/api/projects/<project>\"\r\nFOUNDRY_EMBEDDING_MODEL=\"text-embedding-3-small\"\r\n```\r\n\r\nProject-backed embeddings use an OpenAI embedding deployment in the Foundry project. Authenticate with an async token credential, such as `AzureCliCredential`.\r\n\r\n### `FoundryEmbeddingClient` with a models endpoint\r\n\r\n```bash\r\nFOUNDRY_MODELS_ENDPOINT=\"https://<apim-instance>.azure-api.net/<foundry-instance>/models\"\r\nFOUNDRY_MODELS_API_KEY=\"<api-key>\"\r\nFOUNDRY_EMBEDDING_MODEL=\"text-embedding-3-small\"\r\nFOUNDRY_IMAGE_EMBEDDING_MODEL=\"Cohere-embed-v3-english\"  # optional\r\n```\r\n\r\nUse the Foundry Models endpoint for image embeddings or for text models deployed to that endpoint. If both endpoint environment variables are set and you don't pass an explicit endpoint or project client, `FOUNDRY_MODELS_ENDPOINT` takes precedence.\r\n\r\n`FoundryChatClient` uses the project endpoint. `FoundryEmbeddingClient` supports project-backed text embeddings and models-endpoint text or image embeddings.\r\n\r\n### Choose the right Python client\r\n\r\n| Scenario | Preferred client | Notes |\r\n| --- | --- | --- |\r\n| Azure OpenAI resource | `OpenAIChatCompletionClient` / `OpenAIChatClient` | Use the [OpenAI provider page](openai). |\r\n| Microsoft Foundry project inference | `Agent(client=FoundryChatClient(...))` | Uses the Foundry Responses endpoint. |\r\n| Microsoft Foundry service-managed agent | `FoundryAgent` | Recommended for Prompt Agents and HostedAgents. |\r\n| Microsoft Foundry project text embeddings | `FoundryEmbeddingClient` | Uses `FOUNDRY_PROJECT_ENDPOINT`, `FOUNDRY_EMBEDDING_MODEL`, and a token credential. |\r\n| Microsoft Foundry models-endpoint text or image embeddings | `FoundryEmbeddingClient` | Uses `FOUNDRY_MODELS_ENDPOINT` plus `FOUNDRY_EMBEDDING_MODEL` / `FOUNDRY_IMAGE_EMBEDDING_MODEL`. |\r\n| Foundry Local runtime | `Agent(client=FoundryLocalClient(...))` | See [Foundry Local](foundry-local). |\r\n\r\n## Create an agent with `FoundryChatClient`\r\n\r\n`FoundryChatClient` connects to a deployed model in a Foundry project and uses the Responses endpoint. Pair it with a standard `Agent` when your app should own instructions, tools, and session handling.\r\n\r\n```python\r\nfrom agent_framework import Agent\r\nfrom agent_framework.foundry import FoundryChatClient\r\nfrom azure.identity import AzureCliCredential\r\n\r\nagent = Agent(\r\n    client=FoundryChatClient(\r\n        project_endpoint=\"https://your-account.services.ai.azure.com/api/projects/your-project\",\r\n        model=\"gpt-4o-mini\",\r\n        credential=AzureCliCredential(),\r\n    ),\r\n    name=\"FoundryWeatherAgent\",\r\n    instructions=\"You are a helpful assistant.\",\r\n)\r\n```\r\n\r\n`FoundryChatClient` is the Foundry-first Python path for direct inference and supports tools, structured outputs, and streaming.\r\n\r\nSet `timeout` to an HTTP timeout in seconds when a request needs a bound that differs from the OpenAI SDK defaults. The same parameter is available on `RawFoundryChatClient`. When omitted, the SDK uses a five-second connection timeout and a 600-second total timeout.\r\n\r\n### Reuse the client concurrently\r\n\r\nOne `FoundryChatClient` instance can serve concurrent asynchronous calls on the same event loop, including overlapping streaming and non-streaming calls.\r\n\r\nCreate a separate `Agent` and `AgentSession` for each concurrent run, and pass separate messages and options. User-supplied middleware, tools, and callbacks must also support concurrency. Don't share the client across OS threads or event loops, or mutate its configuration while calls are active.\r\n\r\n### Opt in to encrypted reason\n\n<note>Content truncated. Call the fetch tool with a start_index of 12000 to get more content.</note>",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_TqBXkQvgu5aNhDWUPfF1sMVN",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://github.com/microsoft/agent-framework/blob/main/python/samples/03-workflows/orchestrations/sequential.py\", \"max_length\": 8000}",
+      "call_id": "call_ptKjXkHvKV9CDelgCo815KUN",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc22503700WhhcM2Ggd3mqdzB3DOsJbDSedfHoDYBI",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc22503700hqRRrjCuJG8vgmXXftFX42bJicTrr3cI",
+      "output": "{\"error\":{\"code\":\"failure\",\"message\":\"Error: Failed to fetch https://github.com/microsoft/agent-framework/blob/main/python/samples/03-workflows/orchestrations/sequential.py - status code 404\"}}",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_ptKjXkHvKV9CDelgCo815KUN",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential\", \"max_length\": 10000}",
+      "call_id": "call_vTLWmXSjScvuCNJdwGDWGhaN",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc22503700hJvGKwZosEpgCFa45mpbX5UF7c5Q5Kcj",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc22503700Jkj84h5tR4AuyQIEYpdw0MsbczkMID88",
+      "output": "Contents of https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential:\n---\nlayout: Conceptual\ntitle: Microsoft Agent Framework Workflows Orchestrations - Sequential | Microsoft Learn\ncanonicalUrl: https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential\n'zone_pivot_group_filename:': zone_pivot_group.json\nuhfHeaderId: MSDocsHeader-AgentFramework\nbreadcrumb_path: /agent-framework/breadcrumb/agent-framework/toc.json\nfeedback_system: Standard\npermissioned-type: public\ndescription: In-depth look at Sequential Orchestrations in Microsoft Agent Framework Workflows.\nzone_pivot_groups: programming-languages\nauthor: eavanvalkenburg\nms.topic: tutorial\nms.author: edvan\nms.date: 2026-10-23T00:00:00.0000000Z\nms.service: agent-framework\nai-usage: ai-assisted\nlocale: en-us\ndocument_id: [redacted-guid]\ndocument_version_independent_id: [redacted-guid]\nupdated_at: 2026-10-28T22:11:00.0000000Z\noriginal_content_git_url: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/live/agent-framework/workflows/orchestrations/sequential.md\ngitcommit: https://github.com/MicrosoftDocs/azure-ai-docs-pr/blob/769f0e986cf8ad837e7a0e9ae228c512ced613ab/agent-framework/workflows/orchestrations/sequential.md\ngit_commit_id: 769f0e986cf8ad837e7a0e9ae228c512ced613ab\nsite_name: Docs\ndepot_name: Learn.agent-framework-docs\npage_type: conceptual\ntoc_rel: ../../toc.json\nfeedback_product_url: ''\nfeedback_help_link_type: ''\nfeedback_help_link_url: ''\nword_count: 3184\nasset_id: workflows/orchestrations/sequential\nmoniker_range_name: \nmonikers: []\nitem_type: Content\nsource_path: agent-framework/workflows/orchestrations/sequential.md\ncmProducts:\n- https://authoring-docs-microsoft.poolparty.biz/devrel/[redacted-guid]\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\nspProducts:\n- https://authoring-docs-microsoft.poolparty.biz/devrel/[redacted-guid]\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\n- https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/[redacted-guid]\nplatformId: [redacted-guid]\n---\n\n# Microsoft Agent Framework Workflows Orchestrations - Sequential | Microsoft Learn\n\nIn sequential orchestration, agents are organized in a pipeline. Each agent processes the task in turn, passing its output to the next agent in the sequence. This is ideal for workflows where each step builds upon the previous one, such as document review, data processing pipelines, or multi-stage reasoning.\r\n\r\n![Sequential Orchestration](../resources/images/orchestration-sequential.png)\r\n\r\nImportant\r\n\r\nBy default, each agent in the sequence consumes the previous agent's full conversation \u2014 both the input messages provided to the previous agent and its response messages. You can configure agents to consume only the previous agent's response messages instead. See Controlling Context Between Agents for details.\r\n\r\n## What You'll Learn\r\n\r\n- How to create a sequential pipeline of agents\r\n- How to chain agents where each builds upon the previous output\r\n- How to add human-in-the-loop approval for sensitive tool calls\r\n- How to mix agents with custom executors for specialized tasks\r\n- How to track the conversation flow through the pipeline\r\n\r\n## Define Your Agents\r\n\r\n::: zone pivot=\"programming-language-csharp\"\r\n\r\nIn sequential orchestration, agents are organized in a pipeline where each agent processes the task in turn, passing output to the next agent in the sequence.\r\n\r\n## Set Up the Azure OpenAI Client\r\n\r\n```csharp\r\nusing System;\r\nusing System.Collections.Generic;\r\nusing System.Linq;\r\nusing System.Threading.Tasks;\r\nusing Azure.AI.Projects;\r\nusing Azure.Identity;\r\nusing Microsoft.Agents.AI.Workflows;\r\nusing Microsoft.Extensions.AI;\r\nusing Microsoft.Agents.AI;\r\n\r\n// 1) Set up the Azure OpenAI client\r\nvar endpoint = Environment.GetEnvironmentVariable(\"AZURE_OPENAI_ENDPOINT\") ??\r\n    throw new InvalidOperationException(\"AZURE_OPENAI_ENDPOINT is not set.\");\r\nvar deploymentName = Environment.GetEnvironmentVariable(\"AZURE_OPENAI_DEPLOYMENT_NAME\") ?? \"gpt-4o-mini\";\r\nvar client = new AIProjectClient(new Uri(endpoint), new DefaultAzureCredential())\r\n    .GetProjectOpenAIClient()\r\n    .GetProjectResponsesClient()\r\n    .AsIChatClient(deploymentName);\r\n```\r\n\r\nWarning\r\n\r\n`DefaultAzureCredential` is convenient for development but requires careful consideration in production. In production, consider using a specific credential (e.g., `ManagedIdentityCredential`) to avoid latency issues, unintended credential probing, and potential security risks from fallback mechanisms.\r\n\r\nCreate specialized agents that will work in sequence:\r\n\r\n```csharp\r\n// 2) Helper method to create translation agents\r\nstatic ChatClientAgent GetTranslationAgent(string targetLanguage, IChatClient chatClient) =>\r\n    new(chatClient,\r\n        $\"You are a translation assistant who only responds in {targetLanguage}. Respond to any \" +\r\n        $\"input by outputting the name of the input language and then translating the input to {targetLanguage}.\");\r\n\r\n// Create translation agents for sequential processing\r\nvar translationAgents = (from lang in (string[])[\"French\", \"Spanish\", \"English\"]\r\n                         select GetTranslationAgent(lang, client));\r\n```\r\n\r\n## Set Up the Sequential Orchestration\r\n\r\nBuild the workflow using `AgentWorkflowBuilder`:\r\n\r\n```csharp\r\n// 3) Build sequential workflow\r\nvar workflow = AgentWorkflowBuilder.BuildSequential(translationAgents);\r\n```\r\n\r\n## Run the Sequential Workflow\r\n\r\nExecute the workflow and process the events:\r\n\r\n```csharp\r\n// 4) Run the workflow\r\nvar messages = new List<ChatMessage> { new(ChatRole.User, \"Hello, world!\") };\r\n\r\nawait using StreamingRun run = await InProcessExecution.RunStreamingAsync(workflow, messages);\r\nawait run.TrySendMessageAsync(new TurnToken(emitEvents: true));\r\n\r\nstring? lastExecutorId = null;\r\nList<ChatMessage> result = [];\r\nawait foreach (WorkflowEvent evt in run.WatchStreamAsync())\r\n{\r\n    if (evt is AgentResponseUpdateEvent e)\r\n    {\r\n        if (e.ExecutorId != lastExecutorId)\r\n        {\r\n            lastExecutorId = e.ExecutorId;\r\n            Console.WriteLine();\r\n            Console.Write($\"{e.ExecutorId}: \");\r\n        }\r\n\r\n        Console.Write(e.Update.Text);\r\n    }\r\n    else if (evt is WorkflowOutputEvent outputEvt)\r\n    {\r\n        result = outputEvt.As<List<ChatMessage>>()!;\r\n        break;\r\n    }\r\n}\r\n\r\n// Display final result\r\nConsole.WriteLine();\r\nforeach (var message in result)\r\n{\r\n    Console.WriteLine($\"{message.Role}: {message.Text}\");\r\n}\r\n```\r\n\r\n## Sample Output\r\n\r\n```plaintext\r\nFrench_Translation: User: Hello, world!\r\nFrench_Translation: Assistant: English detected. Bonjour, le monde !\r\nSpanish_Translation: Assistant: French detected. \u00a1Hola, mundo!\r\nEnglish_Translation: Assistant: Spanish detected. Hello, world!\r\n```\r\n\r\n## Sequential Orchestration with Human-in-the-Loop\r\n\r\nSequential orchestrations support human-in-the-loop interactions through tool approval. When agents use tools wrapped with `ApprovalRequiredAIFunction`, the workflow pauses and emits a `RequestInfoEvent` containing a `ToolApprovalRequestContent`. External systems (such as a human operator) can inspect the tool call, approve or reject it, and the workflow resumes accordingly.\r\n\r\n![Sequential Orchestration with Human-in-the-Loop](../resources/images/orchestration-sequential-hitl.png)\r\n\r\nTip\r\n\r\nFor more details on the request and response model, see [Human-in-the-Loop](../human-in-the-loop).\r\n\r\n### Define Agents with Approval-Required Tools\r\n\r\nCreate agents where sensitive tools are wrapped with `ApprovalRequiredAIFunction`:\r\n\r\n```csharp\r\nChatClientAgent deployAgent = new(\r\n    client,\r\n    \"You are a DevOps engineer. Check staging status first, then deploy to production.\",\r\n    \"DeployAgent\",\r\n    \"Handles deployments\",\r\n    [\r\n        AIFunctionFactory.Create(CheckStagingStatus),\r\n        new ApprovalRequiredAIFunction(AIFunctionFactory.Create(DeployToProduction))\r\n    ]);\r\n\r\nChatClientAgent verifyAgent = new(\r\n    client,\r\n    \"You are a QA engineer. Verify that the deployment was successful and summarize the results.\",\r\n    \"VerifyAgent\",\r\n    \"Verifies deployments\");\r\n```\r\n\r\n### Build and Run with Approval Handling\r\n\r\nBuild the sequential workflow normally. The approval flow is handled through the event stream:\r\n\r\n```csharp\r\nvar workflow = AgentWorkflowBuilder.BuildSequential([deployAgent, verifyAgent]);\r\n\r\nawait foreach (WorkflowEvent evt in run.WatchStreamAsync())\r\n{\r\n    if (evt is RequestInfoEvent e &&\r\n        e.Request.TryGetDataAs(out ToolApprovalRequestContent? approvalRequest))\r\n    {\r\n        await run.SendResponseAsync(\r\n            e.Request.CreateResponse(approvalRequest.CreateResponse(approved: true)));\r\n    }\r\n}\r\n```\r\n\r\nNote\r\n\r\n`AgentWorkflowBuilder.BuildSequential()` supports tool approval out of the box \u2014 no additional configuration is needed. When an agent calls a tool wrapped with `ApprovalRequiredAIFunction`, the workflow automatically pauses and emits a `RequestInfoEvent`.\r\n\r\nTip\r\n\r\nFor a complete runnable example of this approval flow, see the [`GroupChatToolApproval` sample](https://github.com/microsoft/agent-framework/tree/main/dotnet/samples/03-workflows/Agents/GroupChatToolApproval). The same `RequestInfoEvent` handling pattern applies to other orchestrations.\r\n\r\n### Beyond Tool Approval: Interactive Feedback\r\n\r\nTool approval lets a human accept or reject a specific tool call, but a sequential orchestration does not include a built-in step to pause for free-form user feedback between agents, and it cannot return control to a previous agent. When an agent needs to interactively ask the user for more information and iterate before continuing; for example, collecting booking details before it calls a reservation tool; use one of the following approaches instead:\r\n\r\n\n<note>Content truncated. Call the fetch tool with a start_index of 10000 to get more content.</note>",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_vTLWmXSjScvuCNJdwGDWGhaN",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential\", \"start_index\": 18000, \"max_length\": 10000}",
+      "call_id": "call_AF9cGAn2rVA1hbjZjF0aQULp",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc22503700Z37RqLfqbGorFMyYI3thvnb0T42mClv4",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc22503700Bny99GC6dpgjKzvFShTwJ2uqx4SmluXG",
+      "output": "Contents of https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential:\n It also works with `chain_only_agent_responses=True` and request-info-wrapped agents.\r\n\r\n## Intermediate Outputs\r\n\r\nBy default, `SequentialBuilder` designates the **last participant** as the terminal output source (`output_from`). Only that participant's output surfaces as an `\"output\"` event.\r\n\r\nTo surface earlier participants' outputs as well, pass `intermediate_output_from` with the participants you want to designate as intermediate sources. This implicitly demotes those participants from the default-final set \u2014 they emit `\"intermediate\"` events instead of `\"output\"` events:\r\n\r\n```python\r\nworkflow = SequentialBuilder(\r\n    participants=[writer, reviewer, editor],\r\n    intermediate_output_from=[writer, reviewer],\r\n).build()\r\n```\r\n\r\nYou can handle both `\"intermediate\"` and `\"output\"` events in real-time in streaming mode:\r\n\r\n```python\r\nfrom agent_framework import AgentResponseUpdate\r\n\r\n# Track the last author to format streaming output.\r\nlast_author: str | None = None\r\n\r\nasync for event in workflow.run(\"Write a tagline for a budget-friendly eBike.\", stream=True):\r\n    if event.type in (\"output\", \"intermediate\") and isinstance(event.data, AgentResponseUpdate):\r\n        update = event.data\r\n        author = update.author_name\r\n        if author != last_author:\r\n            if last_author is not None:\r\n                print()  # Newline between different authors\r\n            label = \"FINAL\" if event.type == \"output\" else \"intermediate\"\r\n            print(f\"[{label}] {author}: {update.text}\", end=\"\", flush=True)\r\n            last_author = author\r\n        else:\r\n            print(update.text, end=\"\", flush=True)\r\n```\r\n\r\nWhen streamed updates are combined into messages, a change between two nonempty `author_name` values starts a new message. This change keeps each agent's streamed output separate in the final response. A missing author doesn't start a new message.\r\n\r\n## Sequential Orchestration with Human-in-the-Loop\r\n\r\nSequential orchestrations support human-in-the-loop interactions in two ways: **tool approval** for controlling sensitive tool calls, and **request info** for pausing after each agent response to gather feedback.\r\n\r\n![Sequential Orchestration with Human-in-the-Loop](../resources/images/orchestration-sequential-hitl.png)\r\n\r\nTip\r\n\r\nFor more details on the request and response model, see [Human-in-the-Loop](../human-in-the-loop).\r\n\r\n### Tool Approval in Sequential Workflows\r\n\r\nUse `@tool(approval_mode=\"always_require\")` to mark tools that need human approval before execution. The workflow pauses and emits a `request_info` event when the agent tries to call the tool.\r\n\r\n```python\r\n@tool(approval_mode=\"always_require\")\r\ndef execute_database_query(query: str) -> str:\r\n    return f\"Query executed successfully: {query}\"\r\n\r\ndatabase_agent = Agent(\r\n    client=chat_client,\r\n    name=\"DatabaseAgent\",\r\n    instructions=\"You are a database assistant.\",\r\n    tools=[execute_database_query],\r\n)\r\n\r\nworkflow = SequentialBuilder(participants=[database_agent]).build()\r\n```\r\n\r\nProcess the event stream and handle approval requests:\r\n\r\n```python\r\nasync def process_event_stream(stream):\r\n    responses = {}\r\n    async for event in stream:\r\n        if event.type == \"request_info\" and event.data.type == \"function_approval_request\":\r\n            responses[event.request_id] = event.data.to_function_approval_response(approved=True)\r\n    return responses if responses else None\r\n\r\nstream = workflow.run(\"Check the schema and update all pending orders\", stream=True)\r\n\r\npending_responses = await process_event_stream(stream)\r\nwhile pending_responses is not None:\r\n    stream = workflow.run(stream=True, responses=pending_responses)\r\n    pending_responses = await process_event_stream(stream)\r\n```\r\n\r\nTip\r\n\r\nFor a complete runnable example, see [`sequential_builder_tool_approval.py`](https://github.com/microsoft/agent-framework/blob/main/python/samples/03-workflows/tool-approval/sequential_builder_tool_approval.py). Tool approval works with `SequentialBuilder` without any extra builder configuration.\r\n\r\n### Request Info for Agent Feedback\r\n\r\nUse `.with_request_info()` to pause after specific agents respond, allowing external input (such as human review) before the next agent begins:\r\n\r\nValues in `agents` must exactly match orchestration agent identifiers, including case. The workflow raises `ValueError` during construction for an unknown or case-mismatched identifier.\r\n\r\nThe `request_info` event includes the response under review. The workflow doesn't emit that response as normal output until you approve it. If resuming the workflow reaches another request-info pause, the workflow still emits no output for the newly pending response.\r\n\r\n```python\r\ndrafter = Agent(\r\n    client=chat_client,\r\n    name=\"drafter\",\r\n    instructions=\"You are a document drafter. Create a brief draft on the given topic.\",\r\n)\r\n\r\neditor = Agent(\r\n    client=chat_client,\r\n    name=\"editor\",\r\n    instructions=\"You are an editor. Review and improve the draft. Incorporate any human feedback.\",\r\n)\r\n\r\nfinalizer = Agent(\r\n    client=chat_client,\r\n    name=\"finalizer\",\r\n    instructions=\"You are a finalizer. Create a polished final version.\",\r\n)\r\n\r\n# Enable request info for the editor agent only\r\nworkflow = (\r\n    SequentialBuilder(participants=[drafter, editor, finalizer])\r\n    .with_request_info(agents=[\"editor\"])\r\n    .build()\r\n)\r\n\r\nasync def process_event_stream(stream):\r\n    responses = {}\r\n    async for event in stream:\r\n        if event.type == \"request_info\":\r\n            responses[event.request_id] = AgentRequestInfoResponse.approve()\r\n    return responses if responses else None\r\n\r\nstream = workflow.run(\"Write a brief introduction to artificial intelligence.\", stream=True)\r\n\r\npending_responses = await process_event_stream(stream)\r\nwhile pending_responses is not None:\r\n    stream = workflow.run(stream=True, responses=pending_responses)\r\n    pending_responses = await process_event_stream(stream)\r\n```\r\n\r\nTip\r\n\r\nSee the full samples: [sequential tool approval](https://github.com/microsoft/agent-framework/blob/main/python/samples/03-workflows/tool-approval/sequential_builder_tool_approval.py) and [sequential request info](https://github.com/microsoft/agent-framework/blob/main/python/samples/03-workflows/human-in-the-loop/sequential_request_info.py).\r\n\r\n## Key Concepts\r\n\r\n- **Shared Context**: By default, each agent consumes the previous agent's full conversation, including input and response messages\r\n- **Context Control**: Use `chain_only_agent_responses=True` to configure agents to consume only the previous agent's response messages\r\n- **AgentResponse Output**: The workflow's terminal output is an `AgentResponse` containing the last agent's response (not the full conversation)\r\n- **Order Matters**: Agents execute strictly in the order specified in the `participants` list\r\n- **Flexible Participants**: You can mix agents and custom executors in any order\r\n- **Custom Terminator Contract**: A custom executor used as the last participant must call `ctx.yield_output(AgentResponse(...))` to produce the terminal output\r\n- **Intermediate Outputs**: Use `intermediate_output_from=[...]` or `intermediate_output_from=\"all_other\"` to surface participant progress as intermediate workflow events, not just the last participant's terminal output\r\n- **Tool Approval**: Use `@tool(approval_mode=\"always_require\")` for sensitive operations that need human review\r\n- **Request Info**: Use `.with_request_info(agents=[...])` to pause after specific agents for external feedback\r\n\r\n::: zone-end\r\n\r\n::: zone pivot=\"programming-language-go\"\r\n\r\nGo can build sequential agent workflows with `workflow/agentworkflow`. `NewSequentialWorkflowBuilder` hosts each agent as a workflow executor, connects them in order, and yields the final message batch as workflow output.\r\n\r\n## Set Up Foundry Configuration\r\n\r\n```go\r\nendpoint := os.Getenv(\"FOUNDRY_PROJECT_ENDPOINT\")\r\nmodel := cmp.Or(os.Getenv(\"FOUNDRY_MODEL\"), \"gpt-4o-mini\")\r\n\r\ntoken, err := azidentity.NewDefaultAzureCredential(nil)\r\nif err != nil {\r\n    return err\r\n}\r\n```\r\n\r\nWarning\r\n\r\n`azidentity.NewDefaultAzureCredential` is convenient for development but requires careful consideration in production. In production, consider using a specific credential, such as `azidentity.NewManagedIdentityCredential`, to avoid latency issues, unintended credential probing, and potential security risks from fallback mechanisms.\r\n\r\n## Define Your Go Agents\r\n\r\nCreate specialized agents that will work in sequence:\r\n\r\n```go\r\nnewTranslationAgent := func(language string) *agent.Agent {\r\n    return foundryprovider.NewAgent(\r\n        endpoint,\r\n        token,\r\n        foundryprovider.ModelDeployment(model),\r\n        foundryprovider.AgentConfig{\r\n            Instructions: fmt.Sprintf(\r\n                \"You are a translation assistant who only responds in %s. Respond to any input by outputting the name of the input language and then translating the input to %s.\",\r\n                language,\r\n                language,\r\n            ),\r\n            Config: agent.Config{Name: language},\r\n        },\r\n    )\r\n}\r\n\r\nfrenchAgent := newTranslationAgent(\"French\")\r\nspanishAgent := newTranslationAgent(\"Spanish\")\r\nenglishAgent := newTranslationAgent(\"English\")\r\n```\r\n\r\n## Set Up the Sequential Orchestration\r\n\r\n```go\r\nwf, err := agentworkflow.NewSequentialWorkflowBuilder(\r\n    frenchAgent,\r\n    spanishAgent,\r\n    englishAgent,\r\n).\r\n    WithName(\"translation-pipeline\").\r\n    Build()\r\nif err != nil {\r\n    return err\r\n}\r\n```\r\n\r\n## Run the Sequential Workflow\r\n\r\nExecute the workflow and process the output events:\r\n\r\n```go\r\nrun, err := inproc.Default.RunStreaming(ctx, wf, []*message.Message{message.NewText(\"Hello, world!\")})\r\nif err != nil {\r\n    return err\r\n}\r\ndefer run.Close(ctx)\r\n\r\nemitEvents := true\r\nif accepted, err := run.TrySendMessage(ctx, workflow.TurnToken{EmitEvents: &emitEvents}); err != nil {\r\n    return err\r\n} else if !accepted {\r\n    return fmt.Errorf(\"workflow doesn't accept turn tokens\")\r\n\n<note>Content truncated. Call the fetch tool with a start_index of 28000 to get more content.</note>",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_AF9cGAn2rVA1hbjZjF0aQULp",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential\", \"start_index\": 9000, \"max_length\": 9000}",
+      "call_id": "call_7KCGdgYukIBoC67OXYm2VnAm",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc225037001YLzFdxUI73Lj1w8RL8H1AG1iwtJKVSx",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc225037001blXasSHrrw5b1xehlaEiDMRc1dajh9d",
+      "output": "Contents of https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/sequential:\nut of the box \u2014 no additional configuration is needed. When an agent calls a tool wrapped with `ApprovalRequiredAIFunction`, the workflow automatically pauses and emits a `RequestInfoEvent`.\r\n\r\nTip\r\n\r\nFor a complete runnable example of this approval flow, see the [`GroupChatToolApproval` sample](https://github.com/microsoft/agent-framework/tree/main/dotnet/samples/03-workflows/Agents/GroupChatToolApproval). The same `RequestInfoEvent` handling pattern applies to other orchestrations.\r\n\r\n### Beyond Tool Approval: Interactive Feedback\r\n\r\nTool approval lets a human accept or reject a specific tool call, but a sequential orchestration does not include a built-in step to pause for free-form user feedback between agents, and it cannot return control to a previous agent. When an agent needs to interactively ask the user for more information and iterate before continuing; for example, collecting booking details before it calls a reservation tool; use one of the following approaches instead:\r\n\r\n- **[Handoff orchestration](handoff)** is interactive by default: when an agent responds without handing off, control returns to the user for the next input, enabling multi-turn back-and-forth within the orchestration. Restrict each agent to a single handoff target to approximate a sequential flow that still pauses for user input.\r\n- A **custom workflow** built with `WorkflowBuilder` and a [`RequestPort`](../human-in-the-loop) lets you send a typed request to the user at any point and route the response back to an executor, which you can place before or after your agents in the pipeline.\r\n\r\n## Key Concepts\r\n\r\n- **Sequential Processing**: Each agent processes the output of the previous agent in order\r\n- **AgentWorkflowBuilder.BuildSequential()**: Creates a pipeline workflow from a collection of agents\r\n- **ChatClientAgent**: Represents an agent backed by a chat client with specific instructions\r\n- **InProcessExecution.RunStreamingAsync()**: Runs the workflow and returns a `StreamingRun` for real-time event streaming\r\n- **Event Handling**: Monitor agent progress through `AgentResponseUpdateEvent` and completion through `WorkflowOutputEvent`\r\n- **Tool Approval**: Wrap sensitive tools with `ApprovalRequiredAIFunction` to require human approval before execution\r\n- **RequestInfoEvent**: Emitted when a tool requires approval; contains `ToolApprovalRequestContent` with the tool call details\r\n- **Interactive HITL**: Sequential orchestration covers tool approval; for interactive back-and-forth where an agent gathers more information from the user, use [handoff orchestration](handoff) or a custom `RequestPort` workflow\r\n\r\n::: zone-end\r\n\r\n::: zone pivot=\"programming-language-python\"\r\n\r\nIn sequential orchestration, each agent processes the task in turn, with output flowing from one to the next. Start by defining agents for a two-stage process:\r\n\r\n```python\r\nimport os\r\nfrom agent_framework.foundry import FoundryChatClient\r\nfrom azure.identity import AzureCliCredential\r\n\r\n# 1) Create agents using FoundryChatClient\r\nchat_client = FoundryChatClient(\r\n    project_endpoint=os.environ[\"FOUNDRY_PROJECT_ENDPOINT\"],\r\n    model=os.environ[\"FOUNDRY_MODEL\"],\r\n    credential=AzureCliCredential(),\r\n)\r\n\r\nwriter = chat_client.as_agent(\r\n    instructions=(\r\n        \"You are a concise copywriter. Provide a single, punchy marketing sentence based on the prompt.\"\r\n    ),\r\n    name=\"writer\",\r\n)\r\n\r\nreviewer = chat_client.as_agent(\r\n    instructions=(\r\n        \"You are a thoughtful reviewer. Give brief feedback on the previous assistant message.\"\r\n    ),\r\n    name=\"reviewer\",\r\n)\r\n```\r\n\r\n## Set Up the Sequential Orchestration\r\n\r\nThe `SequentialBuilder` class creates a pipeline where agents process tasks in order. Each agent sees the full conversation history and adds their response:\r\n\r\n```python\r\nfrom agent_framework.orchestrations import SequentialBuilder\r\n\r\n# 2) Build sequential workflow: writer -> reviewer\r\nworkflow = SequentialBuilder(participants=[writer, reviewer]).build()\r\n```\r\n\r\n## Run the Sequential Workflow\r\n\r\nExecute the workflow and collect the final output. The terminal output is an `AgentResponse` containing the last agent's response messages:\r\n\r\n```python\r\nfrom agent_framework import AgentResponse\r\n\r\n# 3) Run and print the last agent's response\r\nevents = await workflow.run(\"Write a tagline for a budget-friendly eBike.\")\r\noutputs = events.get_outputs()\r\n\r\nif outputs:\r\n    print(\"===== Final Response =====\")\r\n    final: AgentResponse = outputs[0]\r\n    for msg in final.messages:\r\n        name = msg.author_name or \"assistant\"\r\n        print(f\"[{name}]\\n{msg.text}\")\r\n```\r\n\r\n## Sample Output\r\n\r\n```plaintext\r\n===== Final Response =====\r\n[reviewer]\r\nThis tagline clearly communicates affordability and the benefit of extended travel, making it\r\nappealing to budget-conscious consumers. It has a friendly and motivating tone, though it could\r\nbe slightly shorter for more punch. Overall, a strong and effective suggestion!\r\n```\r\n\r\n## Advanced: Mixing Agents with Custom Executors\r\n\r\nSequential orchestration supports mixing agents with custom executors for specialized processing. This is useful when you need custom logic that doesn't require an LLM:\r\n\r\n### Define a Custom Executor\r\n\r\nNote\r\n\r\nWhen a custom executor follows an agent in the sequence, its handler receives an `AgentExecutorResponse` (because agents are internally wrapped by `AgentExecutor`). Use `agent_response.full_conversation` to access the full conversation history. A custom executor used as the **last participant** (terminator) must call `ctx.yield_output(AgentResponse(...))` so its output becomes the workflow's terminal output.\r\n\r\n```python\r\nfrom agent_framework import AgentExecutorResponse, AgentResponse, Executor, WorkflowContext, handler\r\nfrom agent_framework import Message\r\nfrom typing_extensions import Never\r\n\r\nclass Summarizer(Executor):\r\n    \"\"\"Terminator custom executor: consumes full conversation and yields a summary as the workflow's final answer.\"\"\"\r\n\r\n    @handler\r\n    async def summarize(\r\n        self,\r\n        agent_response: AgentExecutorResponse,\r\n        ctx: WorkflowContext[Never, AgentResponse]\r\n    ) -> None:\r\n        if not agent_response.full_conversation:\r\n            await ctx.yield_output(AgentResponse(messages=[Message(\"assistant\", [\"No conversation to summarize.\"])]))\r\n            return\r\n\r\n        users = sum(1 for m in agent_response.full_conversation if m.role == \"user\")\r\n        assistants = sum(1 for m in agent_response.full_conversation if m.role == \"assistant\")\r\n        summary = Message(\"assistant\", [f\"Summary -> users:{users} assistants:{assistants}\"])\r\n        await ctx.yield_output(AgentResponse(messages=[summary]))\r\n```\r\n\r\n### Build a Mixed Sequential Workflow\r\n\r\n```python\r\n# Create a content agent\r\ncontent = chat_client.as_agent(\r\n    instructions=\"Produce a concise paragraph answering the user's request.\",\r\n    name=\"content\",\r\n)\r\n\r\n# Build sequential workflow: content -> summarizer\r\nsummarizer = Summarizer(id=\"summarizer\")\r\nworkflow = SequentialBuilder(participants=[content, summarizer]).build()\r\n```\r\n\r\n### Sample Output with Custom Executor\r\n\r\n```plaintext\r\n===== Final Summary =====\r\nSummary -> users:1 assistants:1\r\n```\r\n\r\n## Controlling Context Between Agents\r\n\r\nBy default, each agent in a `SequentialBuilder` workflow consumes the previous agent's full conversation (input + response messages). Setting `chain_only_agent_responses=True` configures all agents in the sequence to consume only the previous agent's response messages instead:\r\n\r\n```python\r\nworkflow = SequentialBuilder(\r\n    participants=[writer, translator, reviewer],\r\n    chain_only_agent_responses=True,\r\n).build()\r\n```\r\n\r\nThis is useful for translation pipelines, progressive refinement, and other scenarios where each agent should focus solely on transforming the prior agent's output without being influenced by earlier conversation turns.\r\n\r\nFor a complete example, see [sequential_chain_only_agent_responses.py](https://github.com/microsoft/agent-framework/blob/main/python/samples/03-workflows/orchestrations/sequential_chain_only_agent_responses.py) in the Agent Framework repository.\r\n\r\nTip\r\n\r\nFor more fine-grained control over context flow \u2014 including custom filter functions \u2014 see [Context Modes](../../concepts/workflows/advanced/agent-executor#context-modes) in the Agent Executor reference.\r\n\r\n### Add a trailing user turn for provider compatibility\r\n\r\nSome chat-completions providers return an empty response when a chained conversation ends with an assistant message. For those providers, set `ensure_trailing_user_turn=True`.\r\n\r\n```python\r\nworkflow = SequentialBuilder(\r\n    participants=[writer, reviewer],\r\n    ensure_trailing_user_turn=True,\r\n).build()\r\n```\r\n\r\nThe builder appends a synthetic `\"please continue.\"` user message only to the invocation copy sent to the next agent. It doesn't mutate the stored conversation. The option defaults to `False`. Enable it only when the provider requires a trailing user message.\n\n<note>Content truncated. Call the fetch tool with a start_index of 18000 to get more content.</note>",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_7KCGdgYukIBoC67OXYm2VnAm",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://raw.githubusercontent.com/microsoft/agent-framework/main/python/samples/03-workflows/sequential_builder.py\", \"max_length\": 10000}",
+      "call_id": "call_CEUdqYcYN4J4QeNV3Cj7vHel",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc22503700A4BChBaA3Q9noWWWiN9TusMPcjtTylSF",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc22503700SsF996HQJph7RGyir11bskRXHXzfzaeh",
+      "output": "{\"error\":{\"code\":\"failure\",\"message\":\"Error: Failed to fetch https://raw.githubusercontent.com/microsoft/agent-framework/main/python/samples/03-workflows/sequential_builder.py - status code 404\"}}",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_CEUdqYcYN4J4QeNV3Cj7vHel",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "ws_0c876c2fbc22503700pk4CK97vyb40Axuj0a9WVGZ8OwRXXkgk",
+      "action": {
+        "type": "search",
+        "queries": null,
+        "query": "\"intermediate_output_from\" \"get_outputs\" agent framework Python event data workflow.run sequential builder",
+        "sources": null
+      },
+      "status": "completed",
+      "type": "web_search_call",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "arguments": "{\"url\": \"https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry\", \"start_index\": 8000, \"max_length\": 4000}",
+      "call_id": "call_gb5vNL7hB8ztFWwhKODmOyQA",
+      "name": "web_fetch",
+      "type": "function_call",
+      "id": "fc_0c876c2fbc22503700AnfeDK6Q7LOhn0aY6v229DSwB8mqkbGq",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "fco_0c876c2fbc22503700GnX5JtUrPATsBab3zM3CFADbzL2l928u",
+      "output": "Contents of https://learn.microsoft.com/en-us/agent-framework/integrations/by-component/model-providers/microsoft-foundry:\ns `FoundryEmbeddingClient` for text embeddings through a Foundry project or text and image embeddings through a Foundry Models endpoint.\r\n\r\n## Configuration\r\n\r\n### `FoundryChatClient`\r\n\r\n```bash\r\nFOUNDRY_PROJECT_ENDPOINT=\"https://<your-account>.services.ai.azure.com/api/projects/<your-project>\"\r\nFOUNDRY_MODEL=\"gpt-4o-mini\"\r\n```\r\n\r\n### `FoundryEmbeddingClient` with a project endpoint\r\n\r\n```bash\r\nFOUNDRY_PROJECT_ENDPOINT=\"https://<resource>.services.ai.azure.com/api/projects/<project>\"\r\nFOUNDRY_EMBEDDING_MODEL=\"text-embedding-3-small\"\r\n```\r\n\r\nProject-backed embeddings use an OpenAI embedding deployment in the Foundry project. Authenticate with an async token credential, such as `AzureCliCredential`.\r\n\r\n### `FoundryEmbeddingClient` with a models endpoint\r\n\r\n```bash\r\nFOUNDRY_MODELS_ENDPOINT=\"https://<apim-instance>.azure-api.net/<foundry-instance>/models\"\r\nFOUNDRY_MODELS_API_KEY=\"<api-key>\"\r\nFOUNDRY_EMBEDDING_MODEL=\"text-embedding-3-small\"\r\nFOUNDRY_IMAGE_EMBEDDING_MODEL=\"Cohere-embed-v3-english\"  # optional\r\n```\r\n\r\nUse the Foundry Models endpoint for image embeddings or for text models deployed to that endpoint. If both endpoint environment variables are set and you don't pass an explicit endpoint or project client, `FOUNDRY_MODELS_ENDPOINT` takes precedence.\r\n\r\n`FoundryChatClient` uses the project endpoint. `FoundryEmbeddingClient` supports project-backed text embeddings and models-endpoint text or image embeddings.\r\n\r\n### Choose the right Python client\r\n\r\n| Scenario | Preferred client | Notes |\r\n| --- | --- | --- |\r\n| Azure OpenAI resource | `OpenAIChatCompletionClient` / `OpenAIChatClient` | Use the [OpenAI provider page](openai). |\r\n| Microsoft Foundry project inference | `Agent(client=FoundryChatClient(...))` | Uses the Foundry Responses endpoint. |\r\n| Microsoft Foundry service-managed agent | `FoundryAgent` | Recommended for Prompt Agents and HostedAgents. |\r\n| Microsoft Foundry project text embeddings | `FoundryEmbeddingClient` | Uses `FOUNDRY_PROJECT_ENDPOINT`, `FOUNDRY_EMBEDDING_MODEL`, and a token credential. |\r\n| Microsoft Foundry models-endpoint text or image embeddings | `FoundryEmbeddingClient` | Uses `FOUNDRY_MODELS_ENDPOINT` plus `FOUNDRY_EMBEDDING_MODEL` / `FOUNDRY_IMAGE_EMBEDDING_MODEL`. |\r\n| Foundry Local runtime | `Agent(client=FoundryLocalClient(...))` | See [Foundry Local](foundry-local). |\r\n\r\n## Create an agent with `FoundryChatClient`\r\n\r\n`FoundryChatClient` connects to a deployed model in a Foundry project and uses the Responses endpoint. Pair it with a standard `Agent` when your app should own instructions, tools, and session handling.\r\n\r\n```python\r\nfrom agent_framework import Agent\r\nfrom agent_framework.foundry import FoundryChatClient\r\nfrom azure.identity import AzureCliCredential\r\n\r\nagent = Agent(\r\n    client=FoundryChatClient(\r\n        project_endpoint=\"https://your-account.services.ai.azure.com/api/projects/your-project\",\r\n        model=\"gpt-4o-mini\",\r\n        credential=AzureCliCredential(),\r\n    ),\r\n    name=\"FoundryWeatherAgent\",\r\n    instructions=\"You are a helpful assistant.\",\r\n)\r\n```\r\n\r\n`FoundryChatClient` is the Foundry-first Python path for direct inference and supports tools, structured outputs, and streaming.\r\n\r\nSet `timeout` to an HTTP timeout in seconds when a request needs a bound that differs from the OpenAI SDK defaults. The same parameter is available on `RawFoundryChatClient`. When omitted, the SDK uses a five-second connection timeout and a 600-second total timeout.\r\n\r\n### Reuse the client concurrently\r\n\r\nOne `FoundryChatClient` instance can serve concurrent asynchronous calls on the same event loop, including overlapping streaming and non-streaming calls.\r\n\r\nCreate a separate `Agent` and `AgentSession` for each concurrent run, and pass separate messages and options. User-supplied middleware, tools, and callbacks must also support concurrency. Don't share the client across OS threads or event loops, or mutate its configuration while calls are active.\r\n\r\n### Opt in to encrypted reason\n\n<note>Content truncated. Call the fetch tool with a start_index of 12000 to get more content.</note>",
+      "status": "completed",
+      "type": "function_call_output",
+      "call_id": "call_gb5vNL7hB8ztFWwhKODmOyQA",
+      "caller": null,
+      "created_by": null,
+      "name": null,
+      "namespace": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    },
+    {
+      "id": "msg_0c876c2fbc22503700dJ6SZ98PtXkPxWZNKAMRAB1h2fVoElYG",
+      "content": [
+        {
+          "annotations": [
+            {
+              "end_index": 3598,
+              "start_index": 0,
+              "title": "learn.microsoft.com",
+              "type": "url_citation",
+              "url": "https://learn.microsoft.com/en-us/agent-framework/overview/"
+            }
+          ],
+          "text": "```python\n# /// script\n# requires-python = \">=3.11\"\n# dependencies = [\n#   \"agent-framework-foundry\",\n#   \"agent-framework-orchestrations\",\n#   \"azure-identity\",\n# ]\n# ///\n\nimport asyncio\nimport json\nimport os\nimport re\nimport sys\n\nfrom agent_framework import AgentResponseUpdate\nfrom agent_framework.foundry import FoundryChatClient\nfrom agent_framework.orchestrations import SequentialBuilder\nfrom azure.identity import AzureCliCredential\n\n\nTOPIC = \"Why lighthouses still matter in the age of GPS\"\n\n\nasync def run_writers_room() -> dict[str, object]:\n    endpoint = os.environ[\"FOUNDRY_PROJECT_ENDPOINT\"]\n    model = os.environ[\"FOUNDRY_MODEL\"]\n\n    with AzureCliCredential() as credential:\n        async with FoundryChatClient(\n            project_endpoint=endpoint,\n            model=model,\n            credential=credential,\n        ) as chat_client:\n            researcher = chat_client.as_agent(\n                name=\"Researcher\",\n                instructions=(\n                    \"Give exactly 3 short, accurate factual points about the topic. \"\n                    \"Return only a numbered list with one fact per line.\"\n                ),\n            )\n            writer = chat_client.as_agent(\n                name=\"Writer\",\n                instructions=(\n                    \"Write a polished draft of at most 120 words about the topic, \"\n                    \"using the research facts. Return only the draft.\"\n                ),\n            )\n            editor = chat_client.as_agent(\n                name=\"Editor\",\n                instructions=(\n                    \"Tighten the draft into a polished final piece of at most 100 words. \"\n                    \"Preserve its meaning and return only the final piece.\"\n                ),\n            )\n\n            workflow = SequentialBuilder(\n                participants=[researcher, writer, editor],\n                intermediate_output_from=[researcher, writer],\n            ).build()\n\n            responses = {\"Researcher\": \"\", \"Writer\": \"\", \"Editor\": \"\"}\n            async for event in workflow.run(TOPIC, stream=True):\n                if event.type in (\"intermediate\", \"output\") and isinstance(\n                    event.data, AgentResponseUpdate\n                ):\n                    update = event.data\n                    if update.author_name in responses:\n                        responses[update.author_name] += update.text\n\n    facts_text = responses[\"Researcher\"].strip()\n    fact_lines = [line.strip() for line in facts_text.splitlines() if line.strip()]\n    facts = [\n        re.sub(r\"^(?:\\d+[.)]|[-*])\\s*\", \"\", line).strip()\n        for line in fact_lines\n    ]\n    if len(facts) != 3 or any(not fact for fact in facts):\n        raise RuntimeError(\"Researcher did not return exactly three short facts.\")\n\n    draft = responses[\"Writer\"].strip()\n    if not draft or len(draft.split()) > 120:\n        raise RuntimeError(\"Writer returned an empty draft or exceeded 120 words.\")\n\n    final = responses[\"Editor\"].strip()\n    if not final or len(final.split()) > 100:\n        raise RuntimeError(\"Editor returned an empty piece or exceeded 100 words.\")\n\n    return {\n        \"participants\": [\"Researcher\", \"Writer\", \"Editor\"],\n        \"facts\": facts,\n        \"draft\": draft,\n        \"final\": final,\n    }\n\n\ndef main() -> int:\n    try:\n        result = asyncio.run(run_writers_room())\n    except Exception as exc:\n        print(f\"Error: {exc}\", file=sys.stderr)\n        return 1\n\n    print(\"WRITERS_ROOM_RESULT=\" + json.dumps(result, ensure_ascii=False))\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n```",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message",
+      "phase": null,
+      "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-1106",
+        "version": "1"
+      }
+    }
+  ],
+  "parallel_tool_calls": false,
+  "temperature": null,
+  "tool_choice": null,
+  "tools": null,
+  "top_p": null,
+  "background": false,
+  "completed_at": 1794417785.0,
+  "conversation": {
+    "id": "conv_0c876c2fbc2250370038r88pDpmB9ArbiMt18P6VWbyyQhBl8X"
+  },
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": null,
+  "reasoning": null,
+  "safety_identifier": null,
+  "service_tier": null,
+  "status": "completed",
+  "text": null,
+  "tool_usage": null,
+  "top_logprobs": null,
+  "truncation": null,
+  "usage": {
+    "input_tokens": 243836,
+    "input_tokens_details": {
+      "cache_write_tokens": null,
+      "cached_tokens": 205134,
+      "cache_write_tokens_details": null
+    },
+    "output_tokens": 5066,
+    "output_tokens_details": {
+      "reasoning_tokens": 3737
+    },
+    "total_tokens": 248902
+  },
+  "user": null,
+  "agent_reference": {
+    "type": "agent_reference",
+    "name": "writers-room-1106",
+    "version": "1"
+  },
+  "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+  "agent_session_id": "44bb7c677c79399473ac85d14b45ede4dc557b007864314bca9471338123a54"
+}

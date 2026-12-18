@@ -1,0 +1,7 @@
+[
+  {
+    "cmd": "$resources=az resource list -g example-demo-resource-group -o json | ConvertFrom-Json; az group update -n example-demo-resource-group --tags handoff=2026-11-09 azd-env-name=example-azd-environment --query \"{name:name,tags:tags}\" -o json; foreach($r in $resources){az tag update --resource-id $r.id --operation Merge --tags handoff=2026-11-09 --query properties.tags -o json}",
+    "output": "{\r\n  \"name\": \"example-demo-resource-group\",\r\n  \"tags\": {\r\n    \"azd-env-name\": \"example-azd-environment\",\r\n    \"handoff\": \"2026-11-09\"\r\n  }\r\n}\r\n{\r\n  \"azd-env-name\": \"example-azd-environment\",\r\n  \"handoff\": \"2026-11-09\"\r\n}\r\n{\r\n  \"handoff\": \"2026-11-09\"\r\n}",
+    "seconds": 60.872
+  }
+]

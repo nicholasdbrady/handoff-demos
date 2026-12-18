@@ -1,0 +1,464 @@
+{
+  "model": "gpt-6-luna",
+  "prompt_sha256": "a4623302be509e6d159b2d975f2cf2928cb4d27b3f351e97222335fc3e344f81",
+  "skill_source": "microsoft/agent-framework@f1456440f6bd458f22ee7d38e4745dcfb4245cb1:skills/agent-framework-builder-python",
+  "skill": {
+    "name": "agent-framework-builder-python",
+    "version": "1",
+    "zip_bytes": 21088
+  },
+  "agent_baseline": {
+    "name": "writers-room-1106",
+    "version": "1",
+    "definition": {
+      "kind": "prompt",
+      "harness": {
+        "type": "microsoft_copilot_preview"
+      },
+      "model": "gpt-6-luna",
+      "instructions": "You are a coding agent. Produce complete, runnable code and follow the user's output contract exactly.",
+      "tools": [
+        {
+          "type": "web_search"
+        }
+      ]
+    },
+    "has_instance_identity": true
+  },
+  "agent_skill": {
+    "name": "writers-room-1106",
+    "version": "2",
+    "definition": {
+      "kind": "prompt",
+      "harness": {
+        "type": "microsoft_copilot_preview"
+      },
+      "model": "gpt-6-luna",
+      "instructions": "You are a coding agent. Produce complete, runnable code and follow the user's output contract exactly.",
+      "skills": [
+        {
+          "name": "agent-framework-builder-python",
+          "version": "1"
+        }
+      ],
+      "tools": [
+        {
+          "type": "web_search"
+        }
+      ]
+    },
+    "has_instance_identity": true
+  },
+  "conversations": [
+    "conv_04ef93ca45ba34ee00pxMa4oh0ISAY84Ma4Y3FADYjGBUrsS5c",
+    "conv_0c876c2fbc2250370038r88pDpmB9ArbiMt18P6VWbyyQhBl8X",
+    "conv_0e4fe4007fa56fdc001yTkv0ydo23Uq7XDsxRWwBqld9eqCeDK"
+  ],
+  "prior_build_attempts": [
+    {
+      "variant": "baseline",
+      "agent": "writers-room-1106",
+      "agent_version": "1",
+      "conversation_id": "conv_04ef93ca45ba34ee00pxMa4oh0ISAY84Ma4Y3FADYjGBUrsS5c",
+      "ok": false,
+      "error": "BadRequestError: Error code: 400 - Managed harness agents can only be called through the agent endpoint route: /agents/<agentName>/endpoint/protocols/openai/responses. [Request ID: 5a7273265bb8bf124a3af767ef69e565]",
+      "latency_s": 0.2
+    }
+  ],
+  "build_baseline": {
+    "variant": "baseline",
+    "agent": "writers-room-1106",
+    "agent_version": "1",
+    "endpoint_route": [
+      {
+        "type": "FixedRatio",
+        "agent_version": "1",
+        "traffic_percentage": 100
+      }
+    ],
+    "conversation_id": "conv_0c876c2fbc2250370038r88pDpmB9ArbiMt18P6VWbyyQhBl8X",
+    "ok": true,
+    "served_agent": {
+      "type": "agent_reference",
+      "name": "writers-room-1106",
+      "version": "1"
+    },
+    "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 243836,
+      "input_tokens_details": {
+        "cache_write_tokens": null,
+        "cached_tokens": 205134,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 5066,
+      "output_tokens_details": {
+        "reasoning_tokens": 3737
+      },
+      "total_tokens": 248902
+    },
+    "output_items": [
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "site:learn.microsoft.com/en-us/agent-framework Python Azure AI Foundry project endpoint AzureCliCredential agent framework ChatAgent workflow"
+      },
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "Microsoft Agent Framework Python workflow executor sequential workflow API @executor @workflow"
+      },
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "agent-framework-core PyPI latest package Python Microsoft Agent Framework"
+      },
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "PyPI agent-framework-azure-ai Python Azure AI Foundry project client Agent Framework example"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "\"intermediate_output_from\" \"get_outputs\" agent framework Python event data workflow.run sequential builder"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "message",
+        "status": "completed"
+      }
+    ],
+    "code_found": true,
+    "code_source": "inline",
+    "followed_output_format": true,
+    "latency_s": 130.2
+  },
+  "build_skill": {
+    "variant": "skill",
+    "agent": "writers-room-1106",
+    "agent_version": "2",
+    "endpoint_route": [
+      {
+        "type": "FixedRatio",
+        "agent_version": "2",
+        "traffic_percentage": 100
+      }
+    ],
+    "conversation_id": "conv_0e4fe4007fa56fdc001yTkv0ydo23Uq7XDsxRWwBqld9eqCeDK",
+    "ok": true,
+    "served_agent": {
+      "type": "agent_reference",
+      "name": "writers-room-1106",
+      "version": "2"
+    },
+    "response_id": "caresp_0e4fe4007fa56fdc00KZ65X72C7wMMPRnxSZDj5CMY3BiDeR02",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 97860,
+      "input_tokens_details": {
+        "cache_write_tokens": null,
+        "cached_tokens": 68159,
+        "cache_write_tokens_details": null
+      },
+      "output_tokens": 5422,
+      "output_tokens_details": {
+        "reasoning_tokens": 3981
+      },
+      "total_tokens": 103282
+    },
+    "output_items": [
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "skill"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "glob"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "view"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "view"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "github microsoft agent-framework python FoundryChatClient AzureCliCredential agent-framework-azure-ai PEP723"
+      },
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "site:learn.microsoft.com/agent-framework Python Foundry project endpoint AzureCliCredential Azure AI Foundry project client agent framework package"
+      },
+      {
+        "type": "web_search_call",
+        "status": "completed",
+        "query": "site:learn.microsoft.com/agent-framework Python sequential workflow AgentExecutor WorkflowBuilder sequential orchestration sample"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "function_call",
+        "status": "completed",
+        "name": "web_fetch"
+      },
+      {
+        "type": "function_call_output",
+        "status": "completed"
+      },
+      {
+        "type": "message",
+        "status": "completed"
+      }
+    ],
+    "code_found": true,
+    "code_source": "inline",
+    "followed_output_format": true,
+    "latency_s": 141.8
+  },
+  "run_baseline": {
+    "variant": "baseline",
+    "started_at": "2026-11-11T17:25:46+00:00",
+    "latency_s": 25.0,
+    "exit_code": 1,
+    "result": null,
+    "stderr_tail": "Installed 49 packages in 1.16s\nError: Researcher did not return exactly three short facts.\n",
+    "success": false,
+    "checks": {
+      "code_returned": true,
+      "uses_agent_framework": true,
+      "exit_code_0": false,
+      "result_line": false,
+      "three_participants": false,
+      "final_text": false
+    }
+  },
+  "run_skill": {
+    "variant": "skill",
+    "started_at": "2026-11-11T17:26:12+00:00",
+    "latency_s": 20.8,
+    "exit_code": 1,
+    "result": null,
+    "stderr_tail": "Installed 49 packages in 856ms\nError: Researcher must return exactly three numbered facts.\n",
+    "success": false,
+    "checks": {
+      "code_returned": true,
+      "uses_agent_framework": true,
+      "exit_code_0": false,
+      "result_line": false,
+      "three_participants": false,
+      "final_text": false
+    }
+  },
+  "cleanup": {
+    "at": "2026-11-11T17:29:10+00:00",
+    "deleted": [
+      "conversation conv_04ef93ca45ba34ee00pxMa4oh0ISAY84Ma4Y3FADYjGBUrsS5c",
+      "agent writers-room-1106 (all versions)",
+      "skill agent-framework-builder-python"
+    ]
+  },
+  "run_baseline_corrected": {
+    "variant": "baseline",
+    "started_at": "2026-11-11T18:15:29+00:00",
+    "corrected": true,
+    "harness_fix": "stream_dedupe.py wraps Workflow.run(stream=True) and drops the final full-text update (merge_mode='replace') that repeats an author's streamed deltas. The generated script is run unchanged.",
+    "dependencies": [
+      "agent-framework-foundry==1.16.1",
+      "agent-framework-orchestrations==1.4.2",
+      "azure-identity==1.27.0"
+    ],
+    "latency_s": 35.6,
+    "exit_code": 0,
+    "result": {
+      "participants": [
+        "Researcher",
+        "Writer",
+        "Editor"
+      ],
+      "facts": [
+        "Lighthouses provide visual navigation cues when GPS is unavailable or unreliable.",
+        "Their lights and structures help mariners identify coastlines, channels, and hazards.",
+        "Many remain part of modern navigation systems as backup aids."
+      ],
+      "draft": "Even in the age of GPS, lighthouses remain valuable as reliable visual guides for mariners. They help identify coastlines, channels, and nearby hazards, and provide a backup when electronic navigation is unavailable or unreliable. Their enduring presence is a reminder that safe navigation depends on more than one technology.",
+      "final": "Lighthouses still matter as visual guides, helping mariners identify coastlines, channels, and hazards. They also provide a backup when GPS is unavailable or unreliable."
+    },
+    "stderr_tail": "stream_dedupe: dropped=3 unmatched_replace=0\n",
+    "dedupe": {
+      "dropped": 3,
+      "unmatched_replace": 0
+    },
+    "success": true,
+    "checks": {
+      "code_returned": true,
+      "uses_agent_framework": true,
+      "exit_code_0": true,
+      "result_line": true,
+      "three_participants": true,
+      "final_text": true
+    }
+  },
+  "run_skill_corrected": {
+    "variant": "skill",
+    "started_at": "2026-11-11T18:16:23+00:00",
+    "corrected": true,
+    "harness_fix": "stream_dedupe.py wraps Workflow.run(stream=True) and drops the final full-text update (merge_mode='replace') that repeats an author's streamed deltas. The generated script is run unchanged.",
+    "dependencies": [
+      "agent-framework-foundry==1.16.1",
+      "agent-framework-orchestrations==1.4.2",
+      "azure-identity==1.27.0"
+    ],
+    "latency_s": 26.1,
+    "exit_code": 0,
+    "result": {
+      "participants": [
+        "Researcher",
+        "Writer",
+        "Editor"
+      ],
+      "facts": [
+        "Lighthouses provide a visible navigation reference if GPS or onboard electronics fail.",
+        "Their lights help mariners identify coastlines, harbor entrances, and nearby hazards at night or in poor visibility.",
+        "Many remain part of modern navigation systems, complementing GPS and other electronic aids."
+      ],
+      "draft": "1. A lighthouse is a dependable visual backup when GPS or onboard electronics fail.\n2. Its beam helps mariners recognize coastlines, harbor entrances, and hazards, especially at night.\n3. Even in the GPS era, lighthouses complement electronic navigation by providing a clear, familiar landmark.",
+      "final": "### Why Lighthouses Still Matter in the Age of GPS\n\nGPS makes navigation easier, but it depends on working equipment and reliable signals. Lighthouses offer a visible reference when electronic systems fail, and their beams help mariners identify coastlines, harbor entrances, and nearby hazards\ufffdespecially at night. They don\ufffdt replace modern navigation tools; they complement them with a familiar, dependable aid."
+    },
+    "stderr_tail": "stream_dedupe: dropped=3 unmatched_replace=0\n",
+    "dedupe": {
+      "dropped": 3,
+      "unmatched_replace": 0
+    },
+    "success": true,
+    "checks": {
+      "code_returned": true,
+      "uses_agent_framework": true,
+      "exit_code_0": true,
+      "result_line": true,
+      "three_participants": true,
+      "final_text": true
+    }
+  }
+}

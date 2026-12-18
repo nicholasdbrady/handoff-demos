@@ -6,13 +6,19 @@
     "dev": "slidev slides.md --port 3140 --bind 127.0.0.1",
     "build": "slidev build slides.md",
     "typecheck": "vue-tsc --noEmit",
-    "mcp": "slidev mcp slides.md"
+    "mcp": "slidev mcp slides.md",
+    "live:freehand": "uv run --env-file .env --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets/freehand_live.py",
+    "live:hf": "uv run --env-file .env --no-project --isolated --python 3.13 --with openai==3.65.0 snippets/hf_live.py",
+    "live:sdk": "uv run --env-file .env --no-project --python 3.13 --with azure-ai-projects==2.12.0 --with azure-identity snippets/sdk_live.py"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
+    "@shikijs/magic-move": "4.5.0",
     "@slidev/cli": "53.0.0",
+    "@slidev/rough-notation": "0.1.0",
     "@slidev/theme-default": "^0.25.0",
+    "shiki": "4.5.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {

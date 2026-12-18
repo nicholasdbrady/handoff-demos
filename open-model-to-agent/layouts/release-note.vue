@@ -9,7 +9,10 @@ defineProps<{
 <template>
   <div class="slidev-layout release-note">
     <slot />
-    <p class="badge">{{ status }}</p>
+    <div class="rn-head">
+      <p class="badge">{{ status }}</p>
+      <slot name="references" />
+    </div>
     <dl class="rn-facts">
       <dt>Scenario</dt><dd>{{ scenario }}</dd>
       <dt>Benefit</dt><dd>{{ benefit }}</dd>

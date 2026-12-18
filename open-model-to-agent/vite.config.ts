@@ -42,6 +42,11 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     strictPort: true,
+    proxy: {
+      '/api/freehand/run': 'http://127.0.0.1:3141',
+      '/api/hf': 'http://127.0.0.1:3142',
+      '/api/sdk': 'http://127.0.0.1:3143',
+    },
     fs: {
       allow: [
         searchForWorkspaceRoot(process.cwd()),

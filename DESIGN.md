@@ -225,7 +225,7 @@ Slides that air are visual aids for the voice: the audience listens, not reads. 
 - **Contrast:** text ≥ 4.5:1 and meaningful graphics ≥ 3:1 in light and dark. Non-focal code lines dimmed by a click highlight are the only exception.
 - **SCENE cue:** every slide's notes carry `SCENE: Standout or Side-by-side`, or `SCENE: Side-by-side` when the slide cannot clear the Standout keep-outs. Code slides usually cannot.
 
-**The Broadcast Floor Rule.** One full-sentence assertion headline per slide, two lines or fewer, in present tense; key terms instead of sentences, no bullets; text and focused code at the broadcast floor. Headlines balance their lines; transitions last 0.3 s or less and never move text; slides carry no numbers, footers, or logos. Notes run `SAY:`, `DEMO:`, `FALLBACK:`, `SCENE:`, then caveats and sources.
+**The Broadcast Floor Rule.** One full-sentence assertion headline per slide, two lines or fewer, in present tense; key terms instead of sentences, no bullets; text and focused code at the broadcast floor. Headlines balance their lines; slide transitions last 0.3 s or less, and code Magic Move steps 0.8 s or less; slides carry no numbers, footers, or logos. Notes run `SAY:`, `DEMO:`, `FALLBACK:`, `SCENE:`, then caveats and sources.
 
 ## Elevation & Depth
 
@@ -278,7 +278,7 @@ Shared CSS establishes the static briefing and reusable HTML patterns; Vue is re
 
 ### Live Signal
 - **Style:** An 8px amber dot sits beside a monospaced text label; the live state may pulse for 1.8s.
-- **State:** `data-live-state="paused"` switches the marker to cobalt; stale state lowers marker opacity. Respect reduced-motion preferences.
+- **State:** `data-live-state="paused"` switches the marker to cobalt; stale state lowers marker opacity.
 
 ### Named Rules
 **The Matrix Rule.** Use surface contrast and rules to compare columns; reserve the 2px cobalt edge for the leading row.

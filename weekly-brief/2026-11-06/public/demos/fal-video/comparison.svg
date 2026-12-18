@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-labelledby="title desc">
+  <title id="title">Fast draft or final render? fal model options in Microsoft Foundry</title>
+  <desc id="desc">Source-based comparison, not generated samples or a benchmark. LTX-2.5 Fast supports rapid iteration, while Pro focuses on output quality; both support synchronized audio. MiniMax H3 Max Turbo and Max support text and image inputs; Max also supports image, video and audio references. Kling v3 Pro supports native audio and multi-shot prompts. Check preview access, region and offering, quota, cost and terms before generation. Live: one real single-take clip generated per model in East US 2 (different prompts; not a benchmark).</desc>
+  <rect width="1280" height="480" fill="#0b1026"/>
+  <rect width="1280" height="8" fill="#4e52b9"/>
+  <g font-family="IBM Plex Sans, Segoe UI, sans-serif" fill="#ecf1ff">
+    <text x="40" y="63" font-size="40" font-weight="700">Fast draft or final render?</text>
+    <text x="40" y="102" font-size="26" fill="#c5d1ff">Choose for the decision: explore a concept, then evaluate final quality.</text>
+    <path d="M40 126H1240" stroke="#5864b7"/>
+    <path d="M440 146V342M848 146V342" stroke="#5864b7"/>
+    <g font-size="26" font-weight="700" fill="#68a1ff">
+      <text x="40" y="168">LTX-2.5</text>
+      <text x="472" y="168">MiniMax H3</text>
+      <text x="880" y="168">Kling v3 Pro</text>
+    </g>
+    <g font-size="24">
+      <text x="40" y="211"><tspan font-weight="700">Fast</tspan><tspan> / rapid iteration</tspan></text>
+      <text x="40" y="249"><tspan font-weight="700">Pro</tspan><tspan> / output quality</tspan></text>
+      <text x="40" y="294" fill="#c5d1ff">Both: synchronized audio</text>
+      <text x="40" y="328" fill="#c5d1ff">Text or image to video</text>
+      <text x="472" y="211" font-weight="700">H3 Max Turbo / H3 Max</text>
+      <text x="472" y="249" fill="#c5d1ff">Both: text or image input</text>
+      <text x="472" y="294">Max adds reference-to-video</text>
+      <text x="472" y="328" fill="#c5d1ff">Image, video + audio references</text>
+      <text x="880" y="211">Native audio generation</text>
+      <text x="880" y="249">Multi-shot prompts</text>
+      <text x="880" y="294" fill="#c5d1ff">Text or image to video</text>
+      <text x="880" y="328" fill="#c5d1ff">US Data Zone offering</text>
+    </g>
+    <path d="M40 360H1240" stroke="#5864b7"/>
+    <text x="40" y="401" font-size="24" font-weight="700">Preview checks: access / region + offering / quota / cost / terms</text>
+    <circle cx="46" cy="444" r="6" fill="#f0a439"/>
+    <text x="64" y="452" font-size="24" fill="#f0a439">Live: one real clip per model, East US 2, single takes</text>
+  </g>
+</svg>

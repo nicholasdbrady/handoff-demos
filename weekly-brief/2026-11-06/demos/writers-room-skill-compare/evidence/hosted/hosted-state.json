@@ -1,0 +1,109 @@
+{
+  "agent": "writers-room-hosted-1061a0d9",
+  "toolbox": "writers-room-web-1061a0d9",
+  "model": "gpt-6-luna",
+  "created_at": "2026-11-11T19:39:06+00:00",
+  "trigger": "Run the writers room for: Why lighthouses still matter in the age of GPS",
+  "versions": {
+    "baseline": {
+      "status": "active",
+      "source_sha256": "d5e1608a61227ee437185dead26d73d7287c667adff1413df5e2300abe71b866",
+      "version": "1"
+    },
+    "skill": {
+      "status": "active",
+      "source_sha256": "b959d7327e003d81ea7a77c111af91e8c4c64e24bacc655b26f0048fefa27b18",
+      "version": "2"
+    }
+  },
+  "runs": {
+    "baseline": {
+      "setup_started_at": "2026-11-11T19:59:23+00:00",
+      "status": "completed",
+      "requested_version": "1",
+      "endpoint_route": [
+        {
+          "type": "FixedRatio",
+          "agent_version": "1",
+          "traffic_percentage": 100
+        }
+      ],
+      "session_id": "writers-room-baseline-014698c8bb8a",
+      "session_status_before_run": "active",
+      "started_at": "2026-11-11T19:59:29+00:00",
+      "response_id": "caresp_0b9131a239f9c8bf00X3KibYamaB1yXUHrEWWgpo4acsCPlHSa",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-hosted-1061a0d9",
+        "version": "1"
+      },
+      "returned_session_id": "writers-room-baseline-014698c8bb8a",
+      "result": {
+        "participants": [
+          "Researcher",
+          "Writer",
+          "Editor"
+        ],
+        "facts": [
+          "Lighthouses provide visible markers that help ships identify coastlines and hazards. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)",
+          "They offer a useful navigation reference if GPS or other electronic systems fail. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)",
+          "Many remain part of modern aids-to-navigation systems, alongside electronic navigation tools. [U.S. Coast Guard](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-C/part-62)"
+        ],
+        "draft": "1. Lighthouses still give mariners visible reference points for coastlines and hazards. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\n2. They provide a practical backup when GPS or other electronic systems fail. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\n3. They remain part of modern navigation systems, complementing electronic tools. [U.S. Coast Guard](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-C/part-62)",
+        "final": "1. Lighthouses give mariners visible reference points for coastlines and hazards.\n2. They offer a backup when GPS or other electronic systems fail.\n3. They remain part of modern navigation, complementing electronic tools."
+      },
+      "evidence": {
+        "web_search_calls": 2
+      },
+      "success": true,
+      "latency_s": 35.1,
+      "served_version": "1",
+      "log_stream_note": "ServiceResponseTimeoutError: HTTPSConnectionPool(host='example-demo-account.example.invalid', port=443): Read timed out.",
+      "session_stopped": true
+    },
+    "skill": {
+      "setup_started_at": "2026-11-11T20:00:55+00:00",
+      "status": "completed",
+      "requested_version": "2",
+      "endpoint_route": [
+        {
+          "type": "FixedRatio",
+          "agent_version": "2",
+          "traffic_percentage": 100
+        }
+      ],
+      "session_id": "writers-room-skill-00646dca9aa9",
+      "session_status_before_run": "active",
+      "started_at": "2026-11-11T20:01:00+00:00",
+      "response_id": "caresp_09c401d690e5474f00aiOrkZfhRRYmuTeMS9X26EAfbtg5WYQz",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-hosted-1061a0d9",
+        "version": "2"
+      },
+      "returned_session_id": "writers-room-skill-00646dca9aa9",
+      "result": {
+        "participants": [
+          "Researcher",
+          "Writer",
+          "Editor"
+        ],
+        "facts": [
+          "Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))",
+          "Their fixed lights give mariners a way to recognize nearby hazards and check their position by sight.",
+          "They provide a useful independent aid when GPS is disrupted or unavailable. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))"
+        ],
+        "draft": "GPS can pinpoint a boat at sea, but it can’t replace every kind of guidance. Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))\n\nTheir fixed lights help mariners recognize nearby hazards and check their position by sight.\n\nAnd when GPS is disrupted or unavailable, that steady beam offers a valuable backup. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))",
+        "final": "Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))\n\nTheir fixed lights help mariners recognize nearby hazards and check their position by sight.\n\nWhen GPS is disrupted or unavailable, lighthouses offer a valuable visual backup. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))"
+      },
+      "evidence": {
+        "web_search_calls": 3
+      },
+      "success": true,
+      "latency_s": 59.6,
+      "served_version": "2",
+      "log_stream_note": "ServiceResponseTimeoutError: HTTPSConnectionPool(host='example-demo-account.example.invalid', port=443): Read timed out.",
+      "session_stopped": true
+    }
+  }
+}

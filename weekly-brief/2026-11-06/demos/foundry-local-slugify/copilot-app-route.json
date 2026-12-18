@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-11-10T03:20:43.974Z",
+  "error_message": "search_options.cc:112 fl::ValidateGeneratorRequestBudget request requires 47406 total tokens (45358 input + 2048 output), which exceeds the model's maximum context length of 32768 tokens",
+  "error_type": "invalid_request_error",
+  "outcome": "Rejected before generation; no model output."
+}

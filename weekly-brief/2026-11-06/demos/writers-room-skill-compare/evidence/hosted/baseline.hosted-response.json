@@ -1,0 +1,68 @@
+{
+  "id": "caresp_0b9131a239f9c8bf00X3KibYamaB1yXUHrEWWgpo4acsCPlHSa",
+  "access_programs": null,
+  "created_at": 1794427182.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": null,
+  "model": "",
+  "object": "response",
+  "output": [
+    {
+      "id": "msg_0b9131a239f9c8bf001Rl7qkE0QH9kWci4ZH3EkA2O5YftBMlC",
+      "content": [
+        {
+          "annotations": [],
+          "text": "WRITERS_ROOM_RESULT={\"participants\": [\"Researcher\", \"Writer\", \"Editor\"], \"facts\": [\"Lighthouses provide visible markers that help ships identify coastlines and hazards. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\", \"They offer a useful navigation reference if GPS or other electronic systems fail. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\", \"Many remain part of modern aids-to-navigation systems, alongside electronic navigation tools. [U.S. Coast Guard](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-C/part-62)\"], \"draft\": \"1. Lighthouses still give mariners visible reference points for coastlines and hazards. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\\n2. They provide a practical backup when GPS or other electronic systems fail. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\\n3. They remain part of modern navigation systems, complementing electronic tools. [U.S. Coast Guard](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-C/part-62)\", \"final\": \"1. Lighthouses give mariners visible reference points for coastlines and hazards.\\n2. They offer a backup when GPS or other electronic systems fail.\\n3. They remain part of modern navigation, complementing electronic tools.\"}\nHOSTED_EVIDENCE={\"web_search_calls\": 2}",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message",
+      "phase": null,
+      "response_id": "caresp_0b9131a239f9c8bf00X3KibYamaB1yXUHrEWWgpo4acsCPlHSa",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-hosted-1061a0d9",
+        "version": "1"
+      }
+    }
+  ],
+  "parallel_tool_calls": false,
+  "temperature": null,
+  "tool_choice": null,
+  "tools": null,
+  "top_p": null,
+  "background": false,
+  "completed_at": 1794427213.0,
+  "conversation": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": null,
+  "reasoning": null,
+  "safety_identifier": null,
+  "service_tier": null,
+  "status": "completed",
+  "text": null,
+  "tool_usage": null,
+  "top_logprobs": null,
+  "truncation": null,
+  "usage": null,
+  "user": null,
+  "agent_reference": {
+    "type": "agent_reference",
+    "name": "writers-room-hosted-1061a0d9",
+    "version": "1"
+  },
+  "response_id": "caresp_0b9131a239f9c8bf00X3KibYamaB1yXUHrEWWgpo4acsCPlHSa",
+  "agent_session_id": "writers-room-baseline-014698c8bb8a"
+}

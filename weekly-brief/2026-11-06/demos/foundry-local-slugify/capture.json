@@ -1,0 +1,8 @@
+{
+  "startedAt": "2026-11-10T03:17:39.6275642Z",
+  "requestedModel": "qwen2.5-7b-instruct-vitis-npu:2",
+  "elapsedSeconds": 16.002,
+  "route": "Direct local HTTP request, not a Copilot app chat",
+  "coldOrWarm": "First generation after model load",
+  "endpoint": "http://127.0.0.1:55696/v1/chat/completions"
+}

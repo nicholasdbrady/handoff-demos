@@ -1,0 +1,68 @@
+{
+  "id": "caresp_09c401d690e5474f00aiOrkZfhRRYmuTeMS9X26EAfbtg5WYQz",
+  "access_programs": null,
+  "created_at": 1794427273.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": null,
+  "model": "",
+  "object": "response",
+  "output": [
+    {
+      "id": "msg_09c401d690e5474f00KoS3wdjEzyvLckaalT2DKKWeNPddBEWC",
+      "content": [
+        {
+          "annotations": [],
+          "text": "WRITERS_ROOM_RESULT={\"participants\": [\"Researcher\", \"Writer\", \"Editor\"], \"facts\": [\"Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))\", \"Their fixed lights give mariners a way to recognize nearby hazards and check their position by sight.\", \"They provide a useful independent aid when GPS is disrupted or unavailable. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))\"], \"draft\": \"GPS can pinpoint a boat at sea, but it can’t replace every kind of guidance. Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))\\n\\nTheir fixed lights help mariners recognize nearby hazards and check their position by sight.\\n\\nAnd when GPS is disrupted or unavailable, that steady beam offers a valuable backup. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))\", \"final\": \"Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))\\n\\nTheir fixed lights help mariners recognize nearby hazards and check their position by sight.\\n\\nWhen GPS is disrupted or unavailable, lighthouses offer a valuable visual backup. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))\"}\nHOSTED_EVIDENCE={\"web_search_calls\": 3}",
+          "type": "output_text",
+          "logprobs": []
+        }
+      ],
+      "role": "assistant",
+      "status": "completed",
+      "type": "message",
+      "phase": null,
+      "response_id": "caresp_09c401d690e5474f00aiOrkZfhRRYmuTeMS9X26EAfbtg5WYQz",
+      "agent_reference": {
+        "type": "agent_reference",
+        "name": "writers-room-hosted-1061a0d9",
+        "version": "2"
+      }
+    }
+  ],
+  "parallel_tool_calls": false,
+  "temperature": null,
+  "tool_choice": null,
+  "tools": null,
+  "top_p": null,
+  "background": false,
+  "completed_at": 1794427329.0,
+  "conversation": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": null,
+  "reasoning": null,
+  "safety_identifier": null,
+  "service_tier": null,
+  "status": "completed",
+  "text": null,
+  "tool_usage": null,
+  "top_logprobs": null,
+  "truncation": null,
+  "usage": null,
+  "user": null,
+  "agent_reference": {
+    "type": "agent_reference",
+    "name": "writers-room-hosted-1061a0d9",
+    "version": "2"
+  },
+  "response_id": "caresp_09c401d690e5474f00aiOrkZfhRRYmuTeMS9X26EAfbtg5WYQz",
+  "agent_session_id": "writers-room-skill-00646dca9aa9"
+}

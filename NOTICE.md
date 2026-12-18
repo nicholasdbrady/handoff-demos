@@ -33,6 +33,9 @@ those materials.
   (`azure-ai-projects_2.12.0`). Each is MIT licensed by its own copyright
   holder; the excerpts retain those terms. No recordings, captures, or
   deployment output are included.
+- Foundry weekly brief (Nov 9, 2026): created in this repository. The archived
+  replays retain measured results, with deployment identifiers and local paths
+  redacted; raw hosted log streams are not included.
 
 ## Artwork and dependencies
 
@@ -48,7 +51,10 @@ those materials.
   and corporate logos were not imported.
 - Dependencies retain their own licenses. Package installation does not grant
   rights to Microsoft brands or imply endorsement.
-- All three decks self-host IBM Plex Sans and IBM Plex Mono through Fontsource
+- Weekly brief recap artwork is attributed in its
+  [icon source list](weekly-brief/2026-11-06/public/recap-icons/SOURCES.md).
+  Third-party marks are not covered by the repository's MIT license.
+- The decks self-host IBM Plex Sans and IBM Plex Mono through Fontsource
   packages. These fonts retain their SIL Open Font License 1.1; the license
   files ship with `@fontsource-variable/ibm-plex-sans` and
   `@fontsource/ibm-plex-mono`. They are not relicensed under this repository's MIT

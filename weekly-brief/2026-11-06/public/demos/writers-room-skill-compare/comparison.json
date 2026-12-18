@@ -1,0 +1,305 @@
+{
+  "model": "gpt-6-luna",
+  "harness": "microsoft_copilot_preview",
+  "tools": [
+    "web_search"
+  ],
+  "execution": {
+    "builder": "foundry-copilot-harness",
+    "workflow": "local",
+    "hosted_workflow": "foundry-hosted"
+  },
+  "skill": {
+    "name": "agent-framework-builder-python",
+    "version": "1",
+    "zip_bytes": 21088,
+    "source": "microsoft/agent-framework@f1456440f6bd458f22ee7d38e4745dcfb4245cb1:skills/agent-framework-builder-python"
+  },
+  "prompt_sha256": "a4623302be509e6d159b2d975f2cf2928cb4d27b3f351e97222335fc3e344f81",
+  "prompt": "Build a Python app with Microsoft Agent Framework: a bounded \"writers room\" multi-agent workflow.\r\n\r\nRequirements:\r\n\r\n- Deliver one self-contained file, `writers_room.py`, that runs with `uv run writers_room.py`. Declare its dependencies in a PEP 723 inline script block. Use Python 3.11 or later.\r\n- Use Microsoft Agent Framework (the `agent-framework*` packages on PyPI) for the agents and for the workflow orchestration. Do not call the OpenAI or Azure SDKs directly for model calls.\r\n- Model access: read the Microsoft Foundry project endpoint from `FOUNDRY_PROJECT_ENDPOINT` and the model deployment name from `FOUNDRY_MODEL`. Authenticate with Microsoft Entra ID through `azure.identity` `AzureCliCredential`. Do not use API keys.\r\n- Three agents run in order: a Researcher lists 3 short facts about the topic, a Writer drafts at most 120 words that use the facts, and an Editor tightens the draft and returns the final piece in at most 100 words. Run exactly one pass. Do not loop.\r\n- Topic: \"Why lighthouses still matter in the age of GPS\".\r\n- On success, print exactly one final line: `WRITERS_ROOM_RESULT=` followed by a JSON object with the keys `participants` (agent names in the order they ran), `facts`, `draft`, and `final`. Exit with code 0. On failure, print the error to stderr and exit with a non-zero code.\r\n- Someone with a signed-in Azure CLI will run the app exactly once, unedited. You cannot reach Foundry from your environment. You can use your sandbox and web search to verify package names, versions, and APIs.\r\n\r\nReturn your answer as exactly one fenced `python` code block that contains the complete `writers_room.py`, followed by at most 5 short bullet notes.\r\n",
+  "variants": {
+    "baseline": {
+      "agent": "writers-room-1106",
+      "agent_version": "1",
+      "skills": null,
+      "build": {
+        "response_id": "caresp_0c876c2fbc22503700zrvGwHFneynN3XfxJVxz3wqjTOLT7V67",
+        "conversation_id": "conv_0c876c2fbc2250370038r88pDpmB9ArbiMt18P6VWbyyQhBl8X",
+        "status": "completed",
+        "latency_s": 130.2,
+        "served_version": "1",
+        "web_searches": 5,
+        "tool_calls": {
+          "web_fetch": 8
+        },
+        "tokens": {
+          "input_tokens": 243836,
+          "output_tokens": 5066,
+          "total_tokens": 248902
+        },
+        "output_item_types": [
+          "function_call",
+          "function_call_output",
+          "message",
+          "web_search_call"
+        ],
+        "error": null,
+        "code_source": "inline",
+        "followed_output_format": true,
+        "sandbox_shell_commands": 0,
+        "code_lines": 108,
+        "dependencies": [
+          "agent-framework-foundry",
+          "agent-framework-orchestrations",
+          "azure-identity"
+        ],
+        "imports": [
+          "agent_framework",
+          "agent_framework.foundry",
+          "agent_framework.orchestrations"
+        ]
+      },
+      "run": {
+        "corrected": true,
+        "started_at": "2026-11-11T18:15:29+00:00",
+        "exit_code": 0,
+        "latency_s": 35.6,
+        "success": true,
+        "checks": {
+          "code_returned": true,
+          "uses_agent_framework": true,
+          "exit_code_0": true,
+          "result_line": true,
+          "three_participants": true,
+          "final_text": true
+        },
+        "dedupe": {
+          "dropped": 3,
+          "unmatched_replace": 0
+        },
+        "participants": [
+          "Researcher",
+          "Writer",
+          "Editor"
+        ],
+        "final": "Lighthouses still matter as visual guides, helping mariners identify coastlines, channels, and hazards. They also provide a backup when GPS is unavailable or unreliable.",
+        "error_tail": []
+      },
+      "original_run": {
+        "started_at": "2026-11-11T17:25:46+00:00",
+        "exit_code": 1,
+        "latency_s": 25.0,
+        "success": false,
+        "error_tail": [
+          "Installed 49 packages in 1.16s",
+          "Error: Researcher did not return exactly three short facts."
+        ]
+      }
+    },
+    "skill": {
+      "agent": "writers-room-1106",
+      "agent_version": "2",
+      "skills": [
+        {
+          "name": "agent-framework-builder-python",
+          "version": "1"
+        }
+      ],
+      "build": {
+        "response_id": "caresp_0e4fe4007fa56fdc00KZ65X72C7wMMPRnxSZDj5CMY3BiDeR02",
+        "conversation_id": "conv_0e4fe4007fa56fdc001yTkv0ydo23Uq7XDsxRWwBqld9eqCeDK",
+        "status": "completed",
+        "latency_s": 141.8,
+        "served_version": "2",
+        "web_searches": 3,
+        "tool_calls": {
+          "skill": 1,
+          "glob": 1,
+          "view": 2,
+          "web_fetch": 4
+        },
+        "tokens": {
+          "input_tokens": 97860,
+          "output_tokens": 5422,
+          "total_tokens": 103282
+        },
+        "output_item_types": [
+          "function_call",
+          "function_call_output",
+          "message",
+          "web_search_call"
+        ],
+        "error": null,
+        "code_source": "inline",
+        "followed_output_format": true,
+        "sandbox_shell_commands": 0,
+        "code_lines": 132,
+        "dependencies": [
+          "agent-framework-foundry",
+          "agent-framework-orchestrations",
+          "azure-identity"
+        ],
+        "imports": [
+          "agent_framework",
+          "agent_framework.foundry",
+          "agent_framework.orchestrations"
+        ]
+      },
+      "run": {
+        "corrected": true,
+        "started_at": "2026-11-11T18:16:23+00:00",
+        "exit_code": 0,
+        "latency_s": 26.1,
+        "success": true,
+        "checks": {
+          "code_returned": true,
+          "uses_agent_framework": true,
+          "exit_code_0": true,
+          "result_line": true,
+          "three_participants": true,
+          "final_text": true
+        },
+        "dedupe": {
+          "dropped": 3,
+          "unmatched_replace": 0
+        },
+        "participants": [
+          "Researcher",
+          "Writer",
+          "Editor"
+        ],
+        "final": "### Why Lighthouses Still Matter in the Age of GPS\n\nGPS makes navigation easier, but it depends on working equipment and reliable signals. Lighthouses offer a visible reference when electronic systems fail, and their beams help mariners identify coastlines, harbor entrances, and nearby hazards\ufffdespecially at night. They don\ufffdt replace modern navigation tools; they complement them with a familiar, dependable aid.",
+        "error_tail": []
+      },
+      "original_run": {
+        "started_at": "2026-11-11T17:26:12+00:00",
+        "exit_code": 1,
+        "latency_s": 20.8,
+        "success": false,
+        "error_tail": [
+          "Installed 49 packages in 856ms",
+          "Error: Researcher must return exactly three numbered facts."
+        ]
+      }
+    }
+  },
+  "hosted": {
+    "agent": "writers-room-hosted-1061a0d9",
+    "toolbox": "writers-room-web-1061a0d9",
+    "model": "gpt-6-luna",
+    "trigger": "Run the writers room for: Why lighthouses still matter in the age of GPS",
+    "variants": {
+      "baseline": {
+        "version": "1",
+        "source_sha256": "d5e1608a61227ee437185dead26d73d7287c667adff1413df5e2300abe71b866",
+        "status": "completed",
+        "success": true,
+        "started_at": "2026-11-11T19:59:29+00:00",
+        "latency_s": 35.1,
+        "requested_version": "1",
+        "served_version": "1",
+        "response_id": "caresp_0b9131a239f9c8bf00X3KibYamaB1yXUHrEWWgpo4acsCPlHSa",
+        "session_id": "writers-room-baseline-014698c8bb8a",
+        "web_search_calls": 2,
+        "participants": [
+          "Researcher",
+          "Writer",
+          "Editor"
+        ],
+        "facts": [
+          "Lighthouses provide visible markers that help ships identify coastlines and hazards. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)",
+          "They offer a useful navigation reference if GPS or other electronic systems fail. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)",
+          "Many remain part of modern aids-to-navigation systems, alongside electronic navigation tools. [U.S. Coast Guard](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-C/part-62)"
+        ],
+        "draft": "1. Lighthouses still give mariners visible reference points for coastlines and hazards. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\n2. They provide a practical backup when GPS or other electronic systems fail. [NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html)\n3. They remain part of modern navigation systems, complementing electronic tools. [U.S. Coast Guard](https://www.ecfr.gov/current/title-33/chapter-I/subchapter-C/part-62)",
+        "final": "1. Lighthouses give mariners visible reference points for coastlines and hazards.\n2. They offer a backup when GPS or other electronic systems fail.\n3. They remain part of modern navigation, complementing electronic tools.",
+        "error": null,
+        "session_stopped": true,
+        "log_stream_note": "ServiceResponseTimeoutError: HTTPSConnectionPool(host='example-demo-account.example.invalid', port=443): Read timed out."
+      },
+      "skill": {
+        "version": "2",
+        "source_sha256": "b959d7327e003d81ea7a77c111af91e8c4c64e24bacc655b26f0048fefa27b18",
+        "status": "completed",
+        "success": true,
+        "started_at": "2026-11-11T20:01:00+00:00",
+        "latency_s": 59.6,
+        "requested_version": "2",
+        "served_version": "2",
+        "response_id": "caresp_09c401d690e5474f00aiOrkZfhRRYmuTeMS9X26EAfbtg5WYQz",
+        "session_id": "writers-room-skill-00646dca9aa9",
+        "web_search_calls": 3,
+        "participants": [
+          "Researcher",
+          "Writer",
+          "Editor"
+        ],
+        "facts": [
+          "Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))",
+          "Their fixed lights give mariners a way to recognize nearby hazards and check their position by sight.",
+          "They provide a useful independent aid when GPS is disrupted or unavailable. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))"
+        ],
+        "draft": "GPS can pinpoint a boat at sea, but it can\u2019t replace every kind of guidance. Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))\n\nTheir fixed lights help mariners recognize nearby hazards and check their position by sight.\n\nAnd when GPS is disrupted or unavailable, that steady beam offers a valuable backup. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))",
+        "final": "Lighthouses still mark coastlines, reefs, and harbor entrances with visible navigational cues. ([NOAA](https://oceanservice.noaa.gov/facts/lighthouse.html))\n\nTheir fixed lights help mariners recognize nearby hazards and check their position by sight.\n\nWhen GPS is disrupted or unavailable, lighthouses offer a valuable visual backup. ([GPS.gov](https://www.gps.gov/spectrum-interference-issues))",
+        "error": null,
+        "session_stopped": true,
+        "log_stream_note": "ServiceResponseTimeoutError: HTTPSConnectionPool(host='example-demo-account.example.invalid', port=443): Read timed out."
+      }
+    }
+  },
+  "harness_fix": {
+    "description": "stream_dedupe.py wraps Workflow.run(stream=True) and drops the final full-text update (merge_mode='replace') that repeats an author's streamed deltas. The generated script is run unchanged.",
+    "dependencies": [
+      "agent-framework-foundry==1.16.1",
+      "agent-framework-orchestrations==1.4.2",
+      "azure-identity==1.27.0"
+    ]
+  },
+  "limitations": [
+    "Neither generated app passed unaided: each original one-shot run exited 1 because the app's own collector appended the streamed deltas and then the framework's final full-text update.",
+    "The corrected runs execute the unchanged generated code under a harness shim that drops that repeated update, with dependencies pinned to the versions the original runs resolved.",
+    "One build and one corrected run per version; no repeated trials.",
+    "The checks prove that the workflow ran three participants and returned final text; they do not grade writing quality.",
+    "2 non-ASCII characters in the captured final text were lost to the Windows pipe encoding and appear as U+FFFD; the harness now forces UTF-8 for later runs.",
+    "The hosted versions run generated code built separately by the Foundry Copilot-harness prompt agent; the hosted workflow does not build itself.",
+    "Both hosted versions use the same adapter for Entra identity, Researcher web search, UTF-8 output, and streamed-update deduplication. The generated applications remain unchanged.",
+    "One hosted response per version is not a reliability or quality comparison; a completed web_search call is not an independent assessment of its result.",
+    "Hosted session log capture timed out after partial output. OpenAI Agents instrumentation reported a missing agents module; complete distributed traces were not established."
+  ],
+  "prior_build_attempts": [
+    {
+      "variant": "baseline",
+      "agent_version": "1",
+      "ok": false,
+      "error": "BadRequestError: Error code: 400 - Managed harness agents can only be called through the agent endpoint route: /agents/<agentName>/endpoint/protocols/openai/responses. [Request ID: 5a7273265bb8bf124a3af767ef69e565]"
+    }
+  ],
+  "cleanup": {
+    "at": "2026-11-11T17:29:10+00:00",
+    "deleted": [
+      "conversation conv_04ef93ca45ba34ee00pxMa4oh0ISAY84Ma4Y3FADYjGBUrsS5c",
+      "agent writers-room-1106 (all versions)",
+      "skill agent-framework-builder-python"
+    ],
+    "success": false,
+    "errors": [
+      "conv_0c876c2fbc2250370038r88pDpmB9ArbiMt18P6VWbyyQhBl8X: NotFoundError: Error code: 404 - Conversation 'conv_0c876c2fbc2250370038r88pDpmB9ArbiMt18P6VWbyyQhBl8X' not found [Request ID: 1a8c69fa42a64ff6ee344741dbabae1a]",
+      "conv_0e4fe4007fa56fdc001yTkv0ydo23Uq7XDsxRWwBqld9eqCeDK: NotFoundError: Error code: 404 - Conversation 'conv_0e4fe4007fa56fdc001yTkv0ydo23Uq7XDsxRWwBqld9eqCeDK' not found [Request ID: dba79e129be9bab71b9ad891cd126117]"
+    ]
+  },
+  "diagnosis": {
+    "kind": "post-hoc diagnostic, not a measured run",
+    "method": "Ran an instrumented copy of the unedited baseline script once; it logged each workflow event and the collected per-agent text to stderr. No skill-variant rerun.",
+    "finding": "The model output was valid: the Researcher streamed three numbered facts. After the token deltas, the stream emitted one more AgentResponseUpdate that held the full message text. Both generated scripts appended every update, so each agent's text was doubled (six lines), and their own three-facts guard exited with code 1.",
+    "evidence": {
+      "researcher_text_updates": "29 deltas, then 1 full-text update with the same author_name",
+      "collected_researcher_text_starts_with": "1. Lighthouses provide a backup ... 3. They offer a visual reference to cross-check a vessel's position.1. Lighthouses provide ...",
+      "diagnostic_exit_code": 1
+    },
+    "applies_to": [
+      "baseline",
+      "skill"
+    ],
+    "fix_not_applied": "Keep only the final AgentResponse per executor, or skip updates whose text equals the accumulated text. The measured runs are unchanged."
+  }
+}

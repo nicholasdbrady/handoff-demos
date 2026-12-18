@@ -1,0 +1,2 @@
+Installed 49 packages in 1.16s
+Error: Researcher did not return exactly three short facts.

@@ -1,0 +1,47 @@
+{
+  "model": "qwen2.5-7b-instruct-vitis-npu:2",
+  "codeChanged": false,
+  "presentationWrapperRemoved": true,
+  "followedNoMarkdownInstruction": false,
+  "generatedCodeSha256": "b01a053f726758dfaf3245a3e041a2b86d4aa9eb234d3956e1a9e5aac476fec4",
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "input": "Hello, Foundry!",
+      "expected": "hello-foundry",
+      "actual": "hello-foundry",
+      "passed": true
+    },
+    {
+      "input": "  A   B  ",
+      "expected": "a-b",
+      "actual": "a-b",
+      "passed": true
+    },
+    {
+      "input": "already-slugged",
+      "expected": "already-slugged",
+      "actual": "already-slugged",
+      "passed": true
+    },
+    {
+      "input": "Version 2.3",
+      "expected": "version-2-3",
+      "actual": "version-2-3",
+      "passed": true
+    },
+    {
+      "input": "",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "input": "---",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    }
+  ]
+}

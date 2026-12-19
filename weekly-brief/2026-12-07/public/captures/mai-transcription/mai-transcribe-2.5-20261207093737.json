@@ -1,0 +1,80 @@
+{
+  "state": "CAPTURED VERIFIED",
+  "outcome": "LIVE VERIFIED",
+  "input": "SYNTHETIC INPUT \u2014 original fictional script, stock local TTS; no cloned identities",
+  "notice": "Authentic prior live attempt; outcome includes failures. Not a new request or a human-meeting accuracy benchmark.",
+  "original_execution": "LIVE INFERENCE",
+  "source_receipt_sha256": "0b9d5b7eda59aa3c9ac08f2cfe972a93e288dc9c46370fdf2938d669236c7d50",
+  "input_sha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+  "fixture_provenance": {
+    "rights": "Original generated fictional script, dedicated to CC0-1.0; local Windows TTS, no voice cloning.",
+    "script_sha256": "a2e30f6abd2a2f9db4defe0f7fae60b59b78a8e01d6c908cdf311bbb27297520",
+    "no_looping": true,
+    "no_silence_padding": true
+  },
+  "started_utc": "2026-12-07T09:37:37.165425+00:00",
+  "finished_utc": "2026-12-07T09:38:08.842189+00:00",
+  "model": "MAI-Transcribe-2.5",
+  "api_version": "2025-10-15",
+  "features": {
+    "diarization": true,
+    "speaker_labels": true,
+    "timestamps": "word",
+    "phrase_list": true
+  },
+  "audio": {
+    "duration_seconds": 3600.0,
+    "bytes": 6942295,
+    "sha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+    "encoding": "OGG/OPUS",
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  "request_started_utc": "2026-12-07T09:37:37.179928+00:00",
+  "response_received_utc": "2026-12-07T09:38:08.808298+00:00",
+  "timings_seconds": {
+    "browser_render": null,
+    "browser_click_to_render": null,
+    "validation_hash_and_preserve": 0.013405100005911663,
+    "request_wall": 31.62939209997421,
+    "upload_feed": 13.211294799984898,
+    "parse": 0.02463169998372905,
+    "validate_and_format": 0.009900500008370727,
+    "server_full_wait": 31.67798850001418
+  },
+  "timing_note": "Request wall time includes network/upload/service/download. Upload feed ends when HTTP reads the body, not server acknowledgement. Service-only time unavailable.",
+  "returned_metadata": {
+    "speaker_clusters": 2,
+    "phrases": 104,
+    "words": 7952,
+    "duration_seconds": 3600.0
+  },
+  "phrase_list": [
+    "Handoff",
+    "Microsoft Foundry",
+    "MAI Transcribe",
+    "Decision",
+    "Browser Automation",
+    "diarization"
+  ],
+  "phrase_hits": {
+    "Handoff": true,
+    "Microsoft Foundry": true,
+    "MAI Transcribe": true,
+    "Decision": false,
+    "Browser Automation": true,
+    "diarization": true
+  },
+  "fixture_preparation": {
+    "label": "SYNTHETIC INPUT",
+    "encoding": "Ogg-Opus mono 16 kbit/s target; lossy",
+    "encoding_seconds": 31.087290499388473,
+    "no_looping": true,
+    "no_silence_padding": true
+  },
+  "speaker_note": "Anonymous clusters, not verified people; multiple clusters are not guaranteed.",
+  "under_ten_seconds": false,
+  "target_note": "Under 10 seconds for one hour is a target, never a promise. Browser full wait is reported separately.",
+  "retries": 0,
+  "http_status": 200
+}

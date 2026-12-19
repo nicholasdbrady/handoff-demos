@@ -1,0 +1,100 @@
+@import '../../shared/handoff-theme.css';
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+.slidev-layout.default, .slidev-layout.cover { font: 24px/1.45 var(--font-sans); }
+.slidev-layout.default > p:not(.lede):not(.caption), .slidev-layout.default > ul { font-size: 24px; line-height: 1.45; }
+.slidev-layout .speech-panel :is(p:not(.caption):not(.demo-error), li) { font-size: 24px; line-height: 1.45; }
+.slidev-layout .episode-date { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 24px; color: var(--ink-soft); }
+.slidev-layout.demo-slide { display: flex; flex-direction: column; }
+.slidev-layout.demo-slide > h1 { flex: none; }
+.slidev-layout.demo-slide > :last-child { min-height: 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0; }
+.controls :is(button, .button), .demo-button { display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid var(--button-bg); border-radius: var(--radius-control); background: var(--button-bg); color: var(--button-text); font: 600 18px/1.35 var(--font-sans); cursor: pointer; text-decoration: none; transition: background var(--duration-state); }
+.controls :is(button, .button):hover, .demo-button:hover { background: var(--button-hover); }
+.controls .secondary { color: var(--ink); background: var(--surface-raised); border-color: var(--control-border); }
+.controls .secondary:hover { background: var(--surface-hover); }
+.controls button:disabled, .demo-button:disabled { cursor: not-allowed; opacity: .6; }
+.state-label { display: inline-block; font: 500 16px/1.4 var(--font-mono); color: var(--ink-soft); }
+.demo-error { padding: 16px 20px; border: 1px solid var(--control-border); background: var(--error-bg); color: var(--error-text); font-size: 20px; }
+.speech-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; margin-top: 28px; }
+.speech-primary { padding-top: 24px; border-top: 2px solid var(--accent); }
+.speech-checklist { padding: 24px 28px; background: var(--surface-raised); border: 1px solid var(--rule); border-radius: var(--radius-panel); }
+.speech-checklist ol { padding-left: 26px; margin: 0; }
+.speech-checklist li { padding-left: 4px; }
+.speech-checklist li::marker { color: var(--accent-strong); font-weight: 700; }
+.show-order { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 48px 0 32px; padding: 0; list-style: none; counter-reset: show; }
+.show-order li { margin: 0; border-top: 2px solid var(--accent); padding-top: 24px; }
+.show-order h2 { margin: 0 0 18px; font-size: 30px; }
+.show-order p { color: var(--ink-soft); }
+.flow-line { display: flex; align-items: center; gap: 16px; margin: 44px 0; }
+.flow-line > div { flex: 1; padding: 24px 16px; border-block: 1px solid var(--rule); text-align: center; }
+.flow-line > span { color: var(--accent); font-size: 30px; }
+.flow-line p { margin: 8px 0 0; font-size: 24px; }
+.flow-line strong { display: block; font-size: 30px; }
+.evidence-panel { position: relative; }
+.evidence-row { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 32px; padding: 24px 0; border-top: 1px solid var(--rule); }
+.evidence-row h2 { font-size: 26px; margin-bottom: 12px; }
+.evidence-row p { font-size: 24px; margin: 0; }
+.evidence-row .controls { margin: 12px 0 0; }
+.capture-player { position: absolute; inset: 0; min-height: 420px; padding: 24px; border: 1px solid var(--control-border); background: var(--surface-raised); z-index: 1; overflow: auto; }
+.capture-player .controls { margin-top: 0; font-size: 18px; }
+.capture-player .controls button { margin-left: auto; }
+.capture-player :is(img, video) { display: block; width: 100%; max-height: 330px; object-fit: contain; }
+.capture-player audio { display: block; width: 100%; margin: 40px 0; }
+.capture-player > a { display: inline-block; margin-top: 16px; font-size: 20px; }
+.metric-principles { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; margin: 40px 0; }
+.metric-principles > div { padding-top: 20px; border-top: 1px solid var(--rule); }
+.metric-principles p { margin: 0; }
+.contract-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; }
+.contract-terms > div { border-top: 2px solid var(--accent); padding-top: 24px; }
+.contract-terms ul { padding-left: 25px; }
+.minute-note { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.image-comparison, .browser-comparison { position: relative; min-height: 0; flex: 1; }
+.mode-controls { margin: 0 0 16px; }
+.mode-controls .state-label { margin-left: auto; }
+.mode-controls button[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-hover); }
+.fixture-controls { margin: 0 0 18px; }
+.fixture-controls label { font-size: 18px; }
+.fixture-controls select { flex: 1; min-width: 180px; padding: 10px 12px; border: 1px solid var(--control-border); border-radius: var(--radius-control); font: 20px var(--font-sans); color: var(--ink); background: var(--surface-raised); }
+.image-workbench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; }
+.image-workbench figure { margin: 0; }
+.image-workbench img { width: 100%; max-height: 355px; object-fit: contain; border: 1px solid var(--rule); background: var(--surface-raised); }
+.image-workbench figcaption { margin-top: 10px; font: 15px/1.4 var(--font-mono); color: var(--ink-soft); }
+.image-contract h2 { font-size: 26px; }
+.slidev-layout .allowed-choices { font-size: 19px; color: var(--ink-soft); }
+.image-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.image-lanes article { border-top: 2px solid var(--accent); padding-top: 14px; min-width: 0; }
+.image-lanes h3 { font-size: 24px; font-weight: 700; margin: 0 0 12px; }
+.image-lanes output { display: block; margin: 18px 0; font-size: 24px; overflow-wrap: anywhere; }
+.image-lanes dl, .browser-metrics { margin: 0; font-size: 17px; }
+.image-lanes dl > div, .browser-metrics > div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding: 8px 0; }
+.image-lanes dt, .browser-metrics dt { color: var(--ink-soft); }
+.image-lanes dd, .browser-metrics dd { margin: 0; font-family: var(--font-mono); }
+.slidev-layout .lane-empty { font-size: 20px; color: var(--ink-soft); }
+.demo-empty { border-top: 1px solid var(--rule); padding: 24px 0; }
+.browser-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.browser-lane { min-width: 0; padding: 16px 22px; background: var(--surface-raised); border: 1px solid var(--rule); border-radius: var(--radius-panel); }
+.browser-lane header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.slidev-layout .browser-lane h2 { font-size: 26px; margin: 0 0 8px; }
+.viewer-state { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 4px 0 12px; padding: 12px; border-block: 1px solid var(--rule); background: var(--surface-muted); }
+.viewer-state button { flex: none; }
+.slidev-layout .viewer-state p { font-size: 20px; margin: 0; }
+.browser-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.browser-metrics > div { display: block; padding: 8px 0 0; }
+.browser-metrics dt { font-size: 16px; }
+.browser-metrics dd { margin-top: 6px; font-size: 26px; }
+.slidev-layout .lane-step { font-size: 18px; margin: 14px 0 10px; overflow-wrap: anywhere; }
+.slidev-layout .terminal-state { margin: 0; font-size: 18px; }
+.slidev-layout .browser-blockers { margin: 14px 0 8px; font-size: 17px; color: var(--ink-soft); }
+.browser-comparison > .caption { margin-top: 14px; }
+.browser-task { margin-top: 14px; font-size: 17px; }
+.browser-task summary { cursor: pointer; }
+.browser-task[open] { position: absolute; inset: auto 0 0; max-height: 75%; overflow: auto; padding: 24px; border: 1px solid var(--control-border); background: var(--surface-raised); z-index: 1; }
+.browser-task[open] p { margin: 18px 0 0; font-size: 24px; }

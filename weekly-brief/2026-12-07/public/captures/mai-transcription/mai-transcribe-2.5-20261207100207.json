@@ -1,0 +1,74 @@
+{
+  "state": "CAPTURED VERIFIED",
+  "outcome": "LIVE VERIFIED",
+  "input": "SYNTHETIC INPUT \u2014 original fictional script, stock local TTS; no cloned identities",
+  "notice": "Authentic prior live attempt; outcome includes failures. Not a new request or a human-meeting accuracy benchmark.",
+  "original_execution": "LIVE INFERENCE",
+  "source_receipt_sha256": "f207a6b07e7e7310dc2b9f9a25a5fa229a99917616d709a638cb23c653a19305",
+  "input_sha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+  "fixture_provenance": {
+    "rights": "Original generated fictional script, dedicated to CC0-1.0; local Windows TTS, no voice cloning.",
+    "script_sha256": "a2e30f6abd2a2f9db4defe0f7fae60b59b78a8e01d6c908cdf311bbb27297520",
+    "no_looping": true,
+    "no_silence_padding": true
+  },
+  "started_utc": "2026-12-07T10:02:07.923092+00:00",
+  "finished_utc": "2026-12-07T10:02:38.285831+00:00",
+  "model": "MAI-Transcribe-2.5",
+  "api_version": "2025-10-15",
+  "features": {
+    "diarization": true,
+    "speaker_labels": true,
+    "timestamps": "word",
+    "phrase_list": true
+  },
+  "audio": {
+    "duration_seconds": 3600.0,
+    "bytes": 6942295,
+    "sha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+    "encoding": "OGG/OPUS",
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  "request_started_utc": "2026-12-07T10:02:07.941227+00:00",
+  "response_received_utc": "2026-12-07T10:02:38.247502+00:00",
+  "timings_seconds": {
+    "browser_render": 1.9752999999821186,
+    "browser_click_to_render": 33.956400000005964,
+    "validation_hash_and_preserve": 0.01831430001766421,
+    "request_wall": 30.306291199987754,
+    "upload_feed": 12.271821400005138,
+    "parse": 0.025045999995199963,
+    "validate_and_format": 0.012340600020252168,
+    "server_full_wait": 30.362762700009625
+  },
+  "timing_note": "Request wall time includes network/upload/service/download. Upload feed ends when HTTP reads the body, not server acknowledgement. Service-only time unavailable.",
+  "returned_metadata": {
+    "speaker_clusters": 2,
+    "phrases": 104,
+    "words": 7952,
+    "duration_seconds": 3600.0
+  },
+  "phrase_list": [
+    "Handoff",
+    "Microsoft Foundry",
+    "MAI Transcribe",
+    "Decision",
+    "Browser Automation",
+    "diarization"
+  ],
+  "phrase_hits": {
+    "Handoff": true,
+    "Microsoft Foundry": true,
+    "MAI Transcribe": true,
+    "Decision": false,
+    "Browser Automation": true,
+    "diarization": true
+  },
+  "speaker_note": "Anonymous clusters, not verified people; multiple clusters are not guaranteed.",
+  "under_ten_seconds": false,
+  "server_under_ten_seconds": false,
+  "target_note": "Under 10 seconds for one hour is a target, never a promise. Server wait ends before final receipt serialization; browser full wait includes rendering.",
+  "retries": 0,
+  "http_status": 200
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+exports/
+artifacts/
+.env
+.env.*
+!.env.example
+private/
+__pycache__/

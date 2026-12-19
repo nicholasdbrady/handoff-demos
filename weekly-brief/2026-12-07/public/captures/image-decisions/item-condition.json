@@ -1,0 +1,114 @@
+{
+  "execution": "CAPTURED",
+  "source_execution": "LIVE INFERENCE",
+  "captured_at": "2026-12-07T11:26:25.540Z",
+  "input_provenance": "SYNTHETIC INPUT",
+  "input_asset": "/captures/image-decisions/item-condition-input.png",
+  "browser_click_to_render_ms": 3106.3,
+  "timing_scope": "Warm runtime. Browser wait runs from automation initiating the click through two rendered frames and includes driver overhead. Call timings are separate. Service-reported cache usage is retained.",
+  "fixture": {
+    "id": "item-condition",
+    "title": "Exact cart contents?",
+    "question": "Does the cart contain exactly: Trailhead Daypack 28L, Slate, quantity 3?",
+    "choices": [
+      {
+        "id": "yes",
+        "label": "Yes"
+      },
+      {
+        "id": "no",
+        "label": "No"
+      },
+      {
+        "id": "cannot_tell",
+        "label": "Cannot tell"
+      }
+    ],
+    "sha256": "2931278d74be91ff2c5dcd51959a4e6a710098a99687234ee37980276b0a0ee6",
+    "bytes": 158570,
+    "width": 1280,
+    "height": 800
+  },
+  "receipt": {
+    "api_version": "1",
+    "execution": "LIVE INFERENCE",
+    "fixture_id": "item-condition",
+    "sha256": "2931278d74be91ff2c5dcd51959a4e6a710098a99687234ee37980276b0a0ee6",
+    "same_bytes": true,
+    "started_at": "2026-12-07T11:26:25.540Z",
+    "finished_at": "2026-12-07T11:26:28.576Z",
+    "agree": true,
+    "results": [
+      {
+        "lane": "decision",
+        "model": "microsoft-decision-1.1",
+        "deployment": "dz-decision-1.1",
+        "execution": "LIVE INFERENCE",
+        "answer": "no",
+        "answer_label": "No",
+        "probabilities": {
+          "yes": 3.7860355700824575e-05,
+          "no": 0.9999220773924857,
+          "cannot_tell": 4.006225181347284e-05
+        },
+        "latency_ms": 1727,
+        "usage": {
+          "input_tokens": 394,
+          "output_tokens": 1
+        },
+        "valid": true,
+        "correct": true,
+        "abstained": false,
+        "confidence": 0.9998831160887285,
+        "model_source": "service",
+        "retries": 0,
+        "retry_codes": [],
+        "parameters": {
+          "api": "systemone",
+          "question_type": "choice",
+          "questions_per_request": 1,
+          "images_per_request": 1,
+          "image_format": "png"
+        }
+      },
+      {
+        "lane": "luna",
+        "model": "gpt-6-luna",
+        "deployment": "dz-gpt-6-luna",
+        "execution": "LIVE INFERENCE",
+        "answer": "no",
+        "answer_label": "No",
+        "probabilities": null,
+        "latency_ms": 3034,
+        "usage": {
+          "input_tokens": 1304,
+          "output_tokens": 49
+        },
+        "valid": true,
+        "correct": true,
+        "abstained": false,
+        "confidence": null,
+        "usage_details": {
+          "cached_input_tokens": 1301,
+          "reasoning_tokens": 32
+        },
+        "model_source": "catalog",
+        "retries": 0,
+        "retry_codes": [],
+        "parameters": {
+          "api": "responses",
+          "structured_output": "json_schema_strict",
+          "image_detail": "high",
+          "store": false,
+          "service_defaults": [
+            "reasoning_effort",
+            "temperature",
+            "max_output_tokens",
+            "verbosity"
+          ],
+          "reasoning_effort_reported": "medium"
+        }
+      }
+    ]
+  }
+}

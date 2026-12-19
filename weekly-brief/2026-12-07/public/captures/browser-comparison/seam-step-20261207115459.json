@@ -1,0 +1,67 @@
+{
+  "state": "CAPTURED",
+  "original_execution": "LIVE INFERENCE",
+  "input": "SYNTHETIC INPUT - fictional storefront on the approved synthetic host",
+  "notice": "One hybrid step only: observe, one batched Decision request, validation, one code-dispatched GA browser primitive, fresh observation. Not a paired comparison and not a completed shopping task; the probe stopped after its single permitted step.",
+  "source_receipt_sha256": "9b1c8992bef9ad413ea0277109989f47d507353a5287722e6d9303c6d2f0c9a2",
+  "started_utc": "2026-12-07T11:54:59Z",
+  "finished_utc": "2026-12-07T11:55:16Z",
+  "task_sha256": "89859e8cd4d733c459bd67dbad732eaa4bb0f3186f27def65d6d06837f69191d",
+  "fixture_sha256": "ccdc6b7cbe7760ae1ae822f4a93435a59d9ab0cc617440a0ecc3dee0fbe6a5cd",
+  "decision": {
+    "model": "Microsoft-Decision-1.1",
+    "deployment": "dz-decision-1.1",
+    "service_model_id": "microsoft-decision-1.1",
+    "requests": 1,
+    "latency_ms": 3382,
+    "usage": {
+      "input_tokens": 1302,
+      "output_tokens": 2
+    },
+    "latency_note": "First request after start (cold)."
+  },
+  "terra_calls": 0,
+  "terra_note": "Not needed for this click step; Terra is used only for bounded text such as form values.",
+  "step": {
+    "page": "Shop all gear",
+    "controls_observed": 11,
+    "heads_in_one_request": [
+      "operation",
+      "click_target"
+    ],
+    "operations_offered": [
+      "click",
+      "done",
+      "blocked"
+    ],
+    "answer_types": {
+      "click_target": "choice",
+      "operation": "choice"
+    },
+    "selected_operation": "click",
+    "operation_probability": 0.9885,
+    "selected_target": "link \"Trailhead Daypack 28L\"",
+    "target_probability": 0.9975,
+    "confidence": 0.9827,
+    "single_use_ticket_consumed": true,
+    "revalidated_on_fresh_observation": true,
+    "executed_by": "code",
+    "primitive": "browser_click",
+    "mutations": 1,
+    "page_after": "Trailhead Daypack 28L"
+  },
+  "browser_calls": {
+    "total": 7,
+    "errors": 0,
+    "by_primitive": {
+      "create_browser_session": 1,
+      "browser_navigate": 1,
+      "browser_snapshot": 3,
+      "browser_click": 1,
+      "close_browser_session": 1
+    },
+    "total_ms": 13006,
+    "note": "Includes session create, initial navigation and close; setup is not task time."
+  },
+  "session_closed": true
+}

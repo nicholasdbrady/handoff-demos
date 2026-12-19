@@ -1,0 +1,114 @@
+{
+  "execution": "CAPTURED",
+  "source_execution": "LIVE INFERENCE",
+  "captured_at": "2026-12-07T11:26:15.856Z",
+  "input_provenance": "SYNTHETIC INPUT",
+  "input_asset": "/captures/image-decisions/validation-error-input.png",
+  "browser_click_to_render_ms": 2946.4,
+  "timing_scope": "Warm runtime. Browser wait runs from automation initiating the click through two rendered frames and includes driver overhead. Call timings are separate. Service-reported cache usage is retained.",
+  "fixture": {
+    "id": "validation-error",
+    "title": "Is there a form error?",
+    "question": "Is a form validation error visible on this page?",
+    "choices": [
+      {
+        "id": "yes",
+        "label": "Yes"
+      },
+      {
+        "id": "no",
+        "label": "No"
+      },
+      {
+        "id": "cannot_tell",
+        "label": "Cannot tell"
+      }
+    ],
+    "sha256": "f119e52e052a2d895b4421709392664bfa8c067df1f9e2986582f4a2adceca2e",
+    "bytes": 156106,
+    "width": 1280,
+    "height": 800
+  },
+  "receipt": {
+    "api_version": "1",
+    "execution": "LIVE INFERENCE",
+    "fixture_id": "validation-error",
+    "sha256": "f119e52e052a2d895b4421709392664bfa8c067df1f9e2986582f4a2adceca2e",
+    "same_bytes": true,
+    "started_at": "2026-12-07T11:26:15.856Z",
+    "finished_at": "2026-12-07T11:26:18.739Z",
+    "agree": true,
+    "results": [
+      {
+        "lane": "decision",
+        "model": "microsoft-decision-1.1",
+        "deployment": "dz-decision-1.1",
+        "execution": "LIVE INFERENCE",
+        "answer": "yes",
+        "answer_label": "Yes",
+        "probabilities": {
+          "yes": 0.688204025755045,
+          "no": 0.2941609078500846,
+          "cannot_tell": 0.017635066394870367
+        },
+        "latency_ms": 1675,
+        "usage": {
+          "input_tokens": 362,
+          "output_tokens": 1
+        },
+        "valid": true,
+        "correct": true,
+        "abstained": false,
+        "confidence": 0.5323060386325675,
+        "model_source": "service",
+        "retries": 0,
+        "retry_codes": [],
+        "parameters": {
+          "api": "systemone",
+          "question_type": "choice",
+          "questions_per_request": 1,
+          "images_per_request": 1,
+          "image_format": "png"
+        }
+      },
+      {
+        "lane": "luna",
+        "model": "gpt-6-luna",
+        "deployment": "dz-gpt-6-luna",
+        "execution": "LIVE INFERENCE",
+        "answer": "yes",
+        "answer_label": "Yes",
+        "probabilities": null,
+        "latency_ms": 2881,
+        "usage": {
+          "input_tokens": 1274,
+          "output_tokens": 32
+        },
+        "valid": true,
+        "correct": true,
+        "abstained": false,
+        "confidence": null,
+        "usage_details": {
+          "cached_input_tokens": 1271,
+          "reasoning_tokens": 15
+        },
+        "model_source": "catalog",
+        "retries": 0,
+        "retry_codes": [],
+        "parameters": {
+          "api": "responses",
+          "structured_output": "json_schema_strict",
+          "image_detail": "high",
+          "store": false,
+          "service_defaults": [
+            "reasoning_effort",
+            "temperature",
+            "max_output_tokens",
+            "verbosity"
+          ],
+          "reasoning_effort_reported": "medium"
+        }
+      }
+    ]
+  }
+}

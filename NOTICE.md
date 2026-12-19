@@ -36,6 +36,14 @@ those materials.
 - Foundry weekly brief (Nov 9, 2026): created in this repository. The archived
   replays retain measured results, with deployment identifiers and local paths
   redacted; raw hosted log streams are not included.
+- The Handoff: vision, browser automation, and speech (Dec 7, 2026): created in
+  this repository. Its bundled captures are authentic runs on synthetic inputs:
+  the fictional "Lumen & Pine" storefront with dummy customer details, and an
+  original fictional script dedicated to CC0-1.0 and read by stock local TTS
+  with no voice cloning. Browser Live View recordings are cropped to page
+  content; receipts are redacted to model and deployment aliases. The private
+  runtime source, credentials, audio fixtures, raw logs and UI test screenshots
+  are not included.
 
 ## Artwork and dependencies
 

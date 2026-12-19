@@ -1,0 +1,54 @@
+{
+  "state": "CAPTURED VERIFIED",
+  "outcome": "ERROR",
+  "input": "SYNTHETIC INPUT \u2014 original fictional script, stock local TTS; no cloned identities",
+  "notice": "Authentic prior live attempt; outcome includes failures. Not a new request or a human-meeting accuracy benchmark.",
+  "original_execution": "LIVE INFERENCE",
+  "source_receipt_sha256": "f591c94a2d313de804bf68ecd8572c0bc8c915e462af0f2142083ea7c878879d",
+  "input_sha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+  "fixture_provenance": {
+    "rights": "Original generated fictional script, dedicated to CC0-1.0; local Windows TTS, no voice cloning.",
+    "script_sha256": "a2e30f6abd2a2f9db4defe0f7fae60b59b78a8e01d6c908cdf311bbb27297520",
+    "no_looping": true,
+    "no_silence_padding": true
+  },
+  "started_utc": "2026-12-07T10:10:26.337486+00:00",
+  "finished_utc": "2026-12-07T10:15:49.721402+00:00",
+  "model": "MAI-Transcribe-2.5",
+  "api_version": "2025-10-15",
+  "features": {
+    "diarization": true,
+    "speaker_labels": true,
+    "timestamps": "word",
+    "phrase_list": true
+  },
+  "audio": {
+    "duration_seconds": 3600.0,
+    "bytes": 6942295,
+    "sha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+    "encoding": "OGG/OPUS",
+    "sample_rate": 48000,
+    "channels": 1
+  },
+  "request_started_utc": "2026-12-07T10:10:26.354293+00:00",
+  "timings_seconds": {
+    "browser_render": 0.015299999982118607,
+    "browser_click_to_render": 323.54619999998806,
+    "validation_hash_and_preserve": 0.013198600005125627,
+    "server_full_wait": 323.3806387000077
+  },
+  "timing_note": "Request wall time includes network/upload/service/download. Upload feed ends when HTTP reads the body, not server acknowledgement. Service-only time unavailable.",
+  "phrase_list": [
+    "Handoff",
+    "Microsoft Foundry",
+    "MAI Transcribe",
+    "Decision",
+    "Browser Automation",
+    "diarization"
+  ],
+  "under_ten_seconds": false,
+  "server_under_ten_seconds": false,
+  "target_note": "Under 10 seconds for one hour is a target, never a promise. Server wait ends before final receipt serialization; browser full wait includes rendering.",
+  "retries": 0,
+  "error": "Speech timed out. The request may still be billable. Audio is preserved; no automatic retry."
+}

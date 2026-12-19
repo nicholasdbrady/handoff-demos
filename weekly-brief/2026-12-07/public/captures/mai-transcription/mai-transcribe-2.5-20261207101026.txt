@@ -1,0 +1,5 @@
+CAPTURED VERIFIED | SYNTHETIC INPUT | prior live inference
+Bounded transcript excerpt; truncation is intentional. Not a complete transcript.
+
+This attempt failed. No verified transcript is available.
+Speech timed out. The request may still be billable. Audio is preserved; no automatic retry.

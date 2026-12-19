@@ -1,0 +1,124 @@
+{
+  "execution": "CAPTURED",
+  "source_execution": "LIVE INFERENCE",
+  "captured_at": "2026-12-07T11:26:05.486Z",
+  "input_provenance": "SYNTHETIC INPUT",
+  "input_asset": "/captures/image-decisions/cart-state-input.png",
+  "browser_click_to_render_ms": 3512.3,
+  "timing_scope": "Warm runtime. Browser wait runs from automation initiating the click through two rendered frames and includes driver overhead. Call timings are separate. Service-reported cache usage is retained.",
+  "fixture": {
+    "id": "cart-state",
+    "title": "Which page is this?",
+    "question": "Which page of the demo store is shown?",
+    "choices": [
+      {
+        "id": "product",
+        "label": "Product page"
+      },
+      {
+        "id": "cart",
+        "label": "Cart"
+      },
+      {
+        "id": "checkout",
+        "label": "Checkout"
+      },
+      {
+        "id": "review",
+        "label": "Order review"
+      },
+      {
+        "id": "cannot_tell",
+        "label": "Cannot tell"
+      }
+    ],
+    "sha256": "09b85872e29454a11ba9379b113cd887056e28d018b195145744106cc05ba7f5",
+    "bytes": 167770,
+    "width": 1280,
+    "height": 800
+  },
+  "receipt": {
+    "api_version": "1",
+    "execution": "LIVE INFERENCE",
+    "fixture_id": "cart-state",
+    "sha256": "09b85872e29454a11ba9379b113cd887056e28d018b195145744106cc05ba7f5",
+    "same_bytes": true,
+    "started_at": "2026-12-07T11:26:05.486Z",
+    "finished_at": "2026-12-07T11:26:08.899Z",
+    "agree": true,
+    "results": [
+      {
+        "lane": "decision",
+        "model": "microsoft-decision-1.1",
+        "deployment": "dz-decision-1.1",
+        "execution": "LIVE INFERENCE",
+        "answer": "review",
+        "answer_label": "Order review",
+        "probabilities": {
+          "product": 2.734536001576246e-05,
+          "cart": 4.835406882468317e-05,
+          "checkout": 5.459215384171436e-05,
+          "review": 0.9995500012891054,
+          "cannot_tell": 0.00031970712821229096
+        },
+        "latency_ms": 1941,
+        "usage": {
+          "input_tokens": 404,
+          "output_tokens": 1
+        },
+        "valid": true,
+        "correct": true,
+        "abstained": false,
+        "confidence": 0.9994375016113817,
+        "model_source": "service",
+        "retries": 0,
+        "retry_codes": [],
+        "parameters": {
+          "api": "systemone",
+          "question_type": "choice",
+          "questions_per_request": 1,
+          "images_per_request": 1,
+          "image_format": "png"
+        }
+      },
+      {
+        "lane": "luna",
+        "model": "gpt-6-luna",
+        "deployment": "dz-gpt-6-luna",
+        "execution": "LIVE INFERENCE",
+        "answer": "review",
+        "answer_label": "Order review",
+        "probabilities": null,
+        "latency_ms": 3411,
+        "usage": {
+          "input_tokens": 1320,
+          "output_tokens": 15
+        },
+        "valid": true,
+        "correct": true,
+        "abstained": false,
+        "confidence": null,
+        "usage_details": {
+          "cached_input_tokens": 1317,
+          "reasoning_tokens": 0
+        },
+        "model_source": "catalog",
+        "retries": 0,
+        "retry_codes": [],
+        "parameters": {
+          "api": "responses",
+          "structured_output": "json_schema_strict",
+          "image_detail": "high",
+          "store": false,
+          "service_defaults": [
+            "reasoning_effort",
+            "temperature",
+            "max_output_tokens",
+            "verbosity"
+          ],
+          "reasoning_effort_reported": "medium"
+        }
+      }
+    ]
+  }
+}

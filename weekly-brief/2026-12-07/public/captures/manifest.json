@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T14:45:00Z",
+  "demos": [
+    {
+      "id": "image-decisions",
+      "title": "Image decisions",
+      "readiness": "LIVE VERIFIED",
+      "detail": "Four synthetic inputs; both models returned correct typed answers, including abstention. Timings are warm-run examples.",
+      "captures": [
+        {
+          "id": "images-page-state",
+          "title": "Page state",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T11:26:05.486Z",
+          "model": "Microsoft-Decision-1.1 + gpt-6-luna",
+          "deployment": "dz-decision-1.1 + dz-gpt-6-luna",
+          "fixtureSha256": "09b85872e29454a11ba9379b113cd887056e28d018b195145744106cc05ba7f5",
+          "receipt": "/captures/image-decisions/cart-state.json",
+          "media": "/captures/image-decisions/cart-state.webm",
+          "mediaType": "video"
+        },
+        {
+          "id": "images-ambiguous",
+          "title": "Ambiguous",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T11:26:35.777Z",
+          "model": "Microsoft-Decision-1.1 + gpt-6-luna",
+          "deployment": "dz-decision-1.1 + dz-gpt-6-luna",
+          "fixtureSha256": "5b8bbd5b4b0bc965079f410dfc3007218d3ce9da66d711bde701c61ab62df14c",
+          "receipt": "/captures/image-decisions/ambiguous.json",
+          "media": "/captures/image-decisions/ambiguous.webm",
+          "mediaType": "video"
+        }
+      ]
+    },
+    {
+      "id": "browser-comparison",
+      "title": "Browser automation comparison",
+      "readiness": "LIVE VERIFIED",
+      "detail": "Four paired runs verified in both lanes; start skew at most 1 ms. Stop drains to STOPPED; reset returns to IDLE. Small shared-capacity sample, not a benchmark.",
+      "captures": [
+        {
+          "id": "browser-paired-a9f274",
+          "title": "Paired run 1",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T14:31:34.235678+00:00",
+          "model": "Microsoft-Decision-1.1 + gpt-6.1-terra",
+          "deployment": "dz-decision-1.1 + dz-gpt-6.1-terra",
+          "fixtureSha256": "ccdc6b7cbe7760ae1ae822f4a93435a59d9ab0cc617440a0ecc3dee0fbe6a5cd",
+          "receipt": "/captures/browser-comparison/browser-paired-a9f274.json",
+          "media": "/captures/browser-comparison/browser-paired-a9f274-live-views.webm",
+          "mediaType": "video"
+        },
+        {
+          "id": "browser-paired-ea16f1",
+          "title": "Paired run 2",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T14:36:33.657596+00:00",
+          "model": "Microsoft-Decision-1.1 + gpt-6.1-terra",
+          "deployment": "dz-decision-1.1 + dz-gpt-6.1-terra",
+          "fixtureSha256": "ccdc6b7cbe7760ae1ae822f4a93435a59d9ab0cc617440a0ecc3dee0fbe6a5cd",
+          "receipt": "/captures/browser-comparison/browser-paired-ea16f1.json",
+          "media": "/captures/browser-comparison/browser-paired-ea16f1-live-views.webm",
+          "mediaType": "video"
+        },
+        {
+          "id": "browser-stop-91f1a0",
+          "title": "Stop + reset",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T14:34:47.685918+00:00",
+          "model": "Microsoft-Decision-1.1 + gpt-6.1-terra",
+          "deployment": "dz-decision-1.1 + dz-gpt-6.1-terra",
+          "fixtureSha256": "ccdc6b7cbe7760ae1ae822f4a93435a59d9ab0cc617440a0ecc3dee0fbe6a5cd",
+          "receipt": "/captures/browser-comparison/browser-stop-91f1a0.json",
+          "media": "/captures/browser-comparison/browser-stop-91f1a0-deck.webm",
+          "mediaType": "video"
+        },
+        {
+          "id": "browser-seam-step",
+          "title": "Seam step",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T11:54:59Z",
+          "model": "Microsoft-Decision-1.1",
+          "deployment": "dz-decision-1.1",
+          "fixtureSha256": "ccdc6b7cbe7760ae1ae822f4a93435a59d9ab0cc617440a0ecc3dee0fbe6a5cd",
+          "receipt": "/captures/browser-comparison/seam-step-20261207115459.json"
+        },
+        {
+          "id": "browser-multihead",
+          "title": "Speculative heads",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T13:05:26Z",
+          "model": "Microsoft-Decision-1.1",
+          "deployment": "dz-decision-1.1",
+          "fixtureSha256": "ccdc6b7cbe7760ae1ae822f4a93435a59d9ab0cc617440a0ecc3dee0fbe6a5cd",
+          "receipt": "/captures/browser-comparison/multihead-20261207130526.json"
+        }
+      ]
+    },
+    {
+      "id": "mai-transcription",
+      "title": "Live and fast transcription",
+      "readiness": "CAPTURED VERIFIED",
+      "detail": "File-fed speech verified. Hour runs took 31-37 seconds; a timeout is retained. Program-audio routing still needs the operator.",
+      "captures": [
+        {
+          "id": "mai-hour-browser",
+          "title": "Hour run",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T11:05:20.532150+00:00",
+          "model": "MAI-Transcribe-2.5",
+          "deployment": "N/A: explicit Speech API model selection",
+          "fixtureSha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+          "receipt": "/captures/mai-transcription/mai-transcribe-2.5-20261207110520.json",
+          "media": "/captures/mai-transcription/hour-browser-run.webm",
+          "mediaType": "video"
+        },
+        {
+          "id": "mai-hour-stream",
+          "title": "Stream rotation",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T09:53:39.271469+00:00",
+          "model": "MAI-Transcribe-2-Streaming",
+          "deployment": "Existing deployment: private server binding",
+          "fixtureSha256": "63d2773b28a3e25cab4fb58c58acc6959086e477fb188aacfbef6c0b2354d753",
+          "receipt": "/captures/mai-transcription/mai-transcribe-2-streaming-20261207095339.json"
+        },
+        {
+          "id": "mai-hour-timeout",
+          "title": "Timeout",
+          "execution": "CAPTURED",
+          "capturedAt": "2026-12-07T10:10:26.337486+00:00",
+          "model": "MAI-Transcribe-2.5",
+          "deployment": "N/A: explicit Speech API model selection",
+          "fixtureSha256": "6fa7bb7e575af5dfc9d9f978a4670e27248810aa14326528965913245ee8c41c",
+          "receipt": "/captures/mai-transcription/mai-transcribe-2.5-20261207101026.json"
+        }
+      ]
+    }
+  ]
+}

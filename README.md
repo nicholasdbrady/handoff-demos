@@ -25,6 +25,7 @@ the exact checks run in code. The live model button is disabled.*
 | [Copilot harness](copilot-harness/README.md) | 20-slide deck with synthetic chat fixtures | Optional live recipe calls use Entra. Hosted runtimes and Fusion backend are not included. |
 | [Open model to working agent](open-model-to-agent/README.md) | 20-slide **draft** deck for the Dec 14, 2026 show | hf-azure deployments and Freehand runs are unrehearsed runbook steps; live values are placeholders. SDK snippets are checked offline only. |
 | [Foundry weekly brief: Nov 9, 2026](weekly-brief/2026-11-06/README.md) | Archived 23-slide deck with recorded demos and presenter notes | Replay requires no cloud credentials. Optional live Azure demos require explicit setup and can incur charges. |
+| [Vision, browser automation, and speech: Dec 7, 2026](weekly-brief/2026-12-07/README.md) | Archived 11-slide deck with captured runs and presenter notes | Captured replay requires no cloud credentials. Live controls need a private loopback runtime that is not included. |
 
 Synthetic examples illustrate the interface. They are not measurements, service
 recordings, completed agent work, or evidence that cloud access is configured.

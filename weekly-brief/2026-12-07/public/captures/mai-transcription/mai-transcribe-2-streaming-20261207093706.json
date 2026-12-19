@@ -1,0 +1,37 @@
+{
+  "state": "CAPTURED VERIFIED",
+  "outcome": "LIVE VERIFIED",
+  "input": "SYNTHETIC INPUT \u2014 original fictional script, stock local TTS; no cloned identities",
+  "notice": "Authentic prior live attempt; outcome includes failures. Not a new request or a human-meeting accuracy benchmark.",
+  "original_execution": "LIVE INFERENCE",
+  "source_receipt_sha256": "0a96f3ed682cf244d58701a428d11853be6fb1063204b7a190ad2f1ee0a17dfb",
+  "input_sha256": "925eedf11404fcb213f4671f30fff7dcef449b64b865d393493f764a6d872e47",
+  "fixture_provenance": {
+    "rights": "Original generated fictional script, dedicated to CC0-1.0; local Windows TTS, no voice cloning.",
+    "script_sha256": "a2e30f6abd2a2f9db4defe0f7fae60b59b78a8e01d6c908cdf311bbb27297520",
+    "no_looping": true,
+    "no_silence_padding": true
+  },
+  "started_utc": "2026-12-07T09:37:06.423273+00:00",
+  "finished_utc": "2026-12-07T09:37:31.385757+00:00",
+  "model": "MAI-Transcribe-2-Streaming",
+  "duration_seconds": 90.0,
+  "events": {
+    "session.created": 5,
+    "session.updated": 5,
+    "conversation.item.input_audio_transcription.intermediate": 81,
+    "conversation.item.input_audio_transcription.delta": 46,
+    "input_audio_buffer.committed": 3,
+    "conversation.item.added": 3,
+    "conversation.item.done": 3,
+    "conversation.item.input_audio_transcription.completed": 3
+  },
+  "transcript_gap": true,
+  "wall_seconds": 24.963357000000542,
+  "recorded_frames": 2160000,
+  "last_chunk_and_all_frames_equal": true,
+  "accelerated_rotation_seconds": 30,
+  "simulated_transport_disconnect": true,
+  "microphone_used": false,
+  "host_and_remote_routing": "UNVERIFIED"
+}

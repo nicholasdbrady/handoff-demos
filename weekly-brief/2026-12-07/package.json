@@ -1,0 +1,27 @@
+{
+  "name": "handoff-vision-browser-speech",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --port 3087 --bind 127.0.0.1",
+    "build": "slidev build slides.md",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/contracts.test.ts",
+    "export": "slidev export slides.md --output exports\\handoff.pdf"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@slidev/cli": "53.0.0",
+    "@slidev/theme-default": "^0.25.0",
+    "vue": "^3.5.0",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "playwright-chromium": "^1.65.1",
+    "typescript": "^5.9.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

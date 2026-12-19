@@ -1,0 +1,495 @@
+{
+  "execution": "CAPTURED",
+  "source_execution": "LIVE INFERENCE",
+  "captured_at": "2026-12-07T14:34:47.685918+00:00",
+  "input_provenance": "SYNTHETIC INPUT: fictional storefront and dummy customer details",
+  "viewer_route": "Official Live View of each managed GA Browser Automation session, opened by the runtime in its own InPrivate Edge app window; each window recorded from its own client area",
+  "timing_scope": "Lane elapsed time runs from the shared start-barrier release to that lane runner's terminal return. The one read-only verification snapshot (about 1 s) follows and is excluded; session setup and Live View launch happen before Run and are excluded.",
+  "media_scope": "Live View replay is cropped to each lane's page content (left: Decision-1.1 + Terra, right: Terra); the dashboard sidebar and remote address bar are removed for presentation. Recorded frames are otherwise unedited and play at 2x scale.",
+  "status": {
+    "api_version": "1",
+    "state": "STOPPED",
+    "execution": "LIVE INFERENCE",
+    "task": "storefront-daypack-review",
+    "start_skew_ms": 0,
+    "setup_ms": 11140,
+    "lanes": [
+      {
+        "id": "b",
+        "label": "Decision-1.1 + Terra",
+        "model": "Microsoft-Decision-1.1 + gpt-6.1-terra",
+        "state": "STOPPED",
+        "execution": "LIVE INFERENCE",
+        "elapsed_ms": 21848,
+        "terra_calls": 1,
+        "decision_calls": 7,
+        "browser_calls": 19,
+        "actions": 6,
+        "verified": null,
+        "outcome": "stopped",
+        "modalities": [
+          "text"
+        ],
+        "events": [
+          {
+            "t": 2502,
+            "kind": "decide",
+            "summary": "click: link \"Trailhead Daypack 28L\" (99%/100%)"
+          },
+          {
+            "t": 4185,
+            "kind": "act",
+            "summary": "browser_click: link \"Trailhead Daypack 28L\""
+          },
+          {
+            "t": 5365,
+            "kind": "decide",
+            "summary": "click: radio \"Moss\" (99%/97%)"
+          },
+          {
+            "t": 5365,
+            "kind": "unused",
+            "summary": "not executable: type_target"
+          },
+          {
+            "t": 7178,
+            "kind": "act",
+            "summary": "browser_click: radio \"Moss\""
+          },
+          {
+            "t": 8211,
+            "kind": "decide",
+            "summary": "click: button \"Increase quantity\" (100%/99%)"
+          },
+          {
+            "t": 8211,
+            "kind": "unused",
+            "summary": "not executable: type_target"
+          },
+          {
+            "t": 10087,
+            "kind": "act",
+            "summary": "browser_click: button \"Increase quantity\""
+          },
+          {
+            "t": 11284,
+            "kind": "decide",
+            "summary": "click: button \"Add to cart\" (99%/98%)"
+          },
+          {
+            "t": 11284,
+            "kind": "unused",
+            "summary": "not executable: type_target"
+          },
+          {
+            "t": 13084,
+            "kind": "act",
+            "summary": "browser_click: button \"Add to cart\""
+          },
+          {
+            "t": 14312,
+            "kind": "decide",
+            "summary": "click: link \"View cart\" (99%/76%)"
+          },
+          {
+            "t": 14312,
+            "kind": "unused",
+            "summary": "not executable: type_target"
+          },
+          {
+            "t": 15898,
+            "kind": "act",
+            "summary": "browser_click: link \"View cart\""
+          },
+          {
+            "t": 17124,
+            "kind": "decide",
+            "summary": "click: link \"Proceed to checkout\" (100%/100%)"
+          },
+          {
+            "t": 18769,
+            "kind": "act",
+            "summary": "browser_click: link \"Proceed to checkout\""
+          },
+          {
+            "t": 19779,
+            "kind": "decide",
+            "summary": "type_text: textbox \"Full name\" (100%/77%)"
+          },
+          {
+            "t": 19779,
+            "kind": "unused",
+            "summary": "not executable: click_target, select_target"
+          },
+          {
+            "t": 20388,
+            "kind": "stop",
+            "summary": "stop requested; no new actions"
+          },
+          {
+            "t": 21848,
+            "kind": "terra",
+            "summary": "field text for textbox \"Full name\" accepted (11 chars)"
+          },
+          {
+            "t": 21848,
+            "kind": "end",
+            "summary": "stopped: stopped by operator"
+          },
+          {
+            "t": 21848,
+            "kind": "verify",
+            "summary": "stopped; final page not verified"
+          }
+        ]
+      },
+      {
+        "id": "a",
+        "label": "Terra",
+        "model": "gpt-6.1-terra",
+        "state": "STOPPED",
+        "execution": "LIVE INFERENCE",
+        "elapsed_ms": 20391,
+        "terra_calls": 1,
+        "decision_calls": 0,
+        "browser_calls": 6,
+        "actions": 4,
+        "verified": null,
+        "outcome": "stopped",
+        "modalities": [
+          "text"
+        ],
+        "events": [
+          {
+            "t": 4134,
+            "kind": "call",
+            "summary": "1 browser_snapshot"
+          },
+          {
+            "t": 6816,
+            "kind": "call",
+            "summary": "2 browser_click"
+          },
+          {
+            "t": 9845,
+            "kind": "call",
+            "summary": "3 browser_snapshot"
+          },
+          {
+            "t": 12355,
+            "kind": "call",
+            "summary": "4 browser_click"
+          },
+          {
+            "t": 14843,
+            "kind": "call",
+            "summary": "5 browser_click"
+          },
+          {
+            "t": 17704,
+            "kind": "call",
+            "summary": "6 browser_click"
+          },
+          {
+            "t": 20388,
+            "kind": "stop",
+            "summary": "stop requested; no new actions"
+          },
+          {
+            "t": 20392,
+            "kind": "verify",
+            "summary": "stopped; final page not verified; a remote action may still finish"
+          }
+        ]
+      }
+    ]
+  },
+  "run_marker": "Run 91F1A0",
+  "viewer_preflight": {
+    "b": "available",
+    "a": "available"
+  },
+  "viewer_order": "a,b",
+  "results": {
+    "api_version": "1",
+    "execution": "LIVE INFERENCE",
+    "limitations": [
+      "Lane A: prompt binding and post-execution stream checks are NOT pre-execution authorisation; closing the stream does not cancel a remote action.",
+      "Lane B claims pre-dispatch validation only for its own dispatch path (policy tickets plus fresh-gate revalidation).",
+      "Request counts are API requests, not internal model turns; internal turns are N/A.",
+      "Counters: setup and keepalive calls are separate from post-start run calls; verification is one read-only snapshot per lane.",
+      "Fields not provided by a service are N/A."
+    ],
+    "run": {
+      "started_at": "2026-12-07T14:34:47+00:00",
+      "task_id": "storefront-daypack-review",
+      "task_version": "1",
+      "task_hash": "89859e8cd4d733c459bd67dbad732eaa4bb0f3186f27def65d6d06837f69191d",
+      "fixture_hash": "ccdc6b7cbe7760ae1ae822f4a93435a59d9ab0cc617440a0ecc3dee0fbe6a5cd",
+      "execution": "LIVE INFERENCE",
+      "state": "STOPPED",
+      "start_skew_ms": 0,
+      "setup_ms": 11140,
+      "warmup": {
+        "client_construction_ms": 0,
+        "token_prefetch_ms": 0,
+        "model_requests": 0
+      },
+      "models": {
+        "terra": {
+          "label": "gpt-6.1-terra",
+          "version": "2026-10-26"
+        },
+        "decision": {
+          "label": "Microsoft-Decision-1.1",
+          "service_id": "microsoft-decision-1.1",
+          "version": "1"
+        }
+      },
+      "counter_scope": "terra_calls, decision_calls, browser_calls and actions count activity after the shared start only; setup_calls (preparing the sessions) and keepalive_calls (read-only checks while parked) are separate and verify_calls is the single read-only check after the run. A Terra call is one Responses API request, not one inference pass; internal_turns stays N/A unless the service reports it.",
+      "lanes": [
+        {
+          "id": "b",
+          "label": "Decision-1.1 + Terra",
+          "model": "Microsoft-Decision-1.1 + gpt-6.1-terra",
+          "state": "STOPPED",
+          "outcome": "stopped",
+          "verified": null,
+          "uncertain": true,
+          "verification": null,
+          "elapsed_ms": 21848,
+          "first_request_ms": 0,
+          "terra_calls": 1,
+          "decision_calls": 7,
+          "browser_calls": 19,
+          "actions": 6,
+          "keepalive_calls": 0,
+          "verify_calls": 0,
+          "setup_calls": 3,
+          "modalities": [
+            "text"
+          ],
+          "max_output_tokens": 12000,
+          "usage": {
+            "decision_input_tokens": 8887,
+            "decision_output_tokens": 20,
+            "terra_input_tokens": 250,
+            "terra_output_tokens": 29,
+            "terra_total_tokens": 279,
+            "terra_reasoning_tokens": 11
+          },
+          "internal_turns": "N/A",
+          "stray_session": false,
+          "forbidden_primitive": false,
+          "detail": "stopped by operator",
+          "steps": [
+            {
+              "step": 1,
+              "controls": 11,
+              "page": "Shop all gear",
+              "decision_ms": 915,
+              "operation": "click",
+              "operation_probability": 0.9916,
+              "target_probability": 0.9978,
+              "unused_heads": [],
+              "target": "link \"Trailhead Daypack 28L\"",
+              "dispatched": "browser_click",
+              "act_ms": 941,
+              "result": "dispatched"
+            },
+            {
+              "step": 2,
+              "controls": 11,
+              "page": "Trailhead Daypack 28L",
+              "decision_ms": 290,
+              "operation": "click",
+              "operation_probability": 0.9936,
+              "target_probability": 0.9665,
+              "unused_heads": [
+                "type_target"
+              ],
+              "target": "radio \"Moss\"",
+              "dispatched": "browser_click",
+              "act_ms": 902,
+              "result": "dispatched"
+            },
+            {
+              "step": 3,
+              "controls": 11,
+              "page": "Trailhead Daypack 28L",
+              "decision_ms": 313,
+              "operation": "click",
+              "operation_probability": 0.9954,
+              "target_probability": 0.9927,
+              "unused_heads": [
+                "type_target"
+              ],
+              "target": "button \"Increase quantity\"",
+              "dispatched": "browser_click",
+              "act_ms": 926,
+              "result": "dispatched"
+            },
+            {
+              "step": 4,
+              "controls": 11,
+              "page": "Trailhead Daypack 28L",
+              "decision_ms": 296,
+              "operation": "click",
+              "operation_probability": 0.9942,
+              "target_probability": 0.9819,
+              "unused_heads": [
+                "type_target"
+              ],
+              "target": "button \"Add to cart\"",
+              "dispatched": "browser_click",
+              "act_ms": 900,
+              "result": "dispatched"
+            },
+            {
+              "step": 5,
+              "controls": 12,
+              "page": "Trailhead Daypack 28L",
+              "decision_ms": 288,
+              "operation": "click",
+              "operation_probability": 0.9901,
+              "target_probability": 0.7626,
+              "unused_heads": [
+                "type_target"
+              ],
+              "target": "link \"View cart\"",
+              "dispatched": "browser_click",
+              "act_ms": 711,
+              "result": "dispatched"
+            },
+            {
+              "step": 6,
+              "controls": 6,
+              "page": "Your cart",
+              "decision_ms": 291,
+              "operation": "click",
+              "operation_probability": 0.9992,
+              "target_probability": 0.9997,
+              "unused_heads": [],
+              "target": "link \"Proceed to checkout\"",
+              "dispatched": "browser_click",
+              "act_ms": 948,
+              "result": "dispatched"
+            },
+            {
+              "step": 7,
+              "controls": 13,
+              "page": "Shipping details",
+              "decision_ms": 282,
+              "operation": "type_text",
+              "operation_probability": 0.9972,
+              "target_probability": 0.7705,
+              "unused_heads": [
+                "click_target",
+                "select_target"
+              ],
+              "target": "textbox \"Full name\"",
+              "terra_ms": 2069,
+              "terra_cached": false
+            }
+          ],
+          "toolbox": {
+            "calls": 19,
+            "mutations": 6,
+            "reads": 13,
+            "errors": 0,
+            "total_ms": 17080
+          }
+        },
+        {
+          "id": "a",
+          "label": "Terra",
+          "model": "gpt-6.1-terra",
+          "state": "STOPPED",
+          "outcome": "stopped",
+          "verified": null,
+          "uncertain": true,
+          "verification": null,
+          "elapsed_ms": 20391,
+          "first_request_ms": 1,
+          "terra_calls": 1,
+          "decision_calls": 0,
+          "browser_calls": 6,
+          "actions": 4,
+          "keepalive_calls": 0,
+          "verify_calls": 0,
+          "setup_calls": 3,
+          "modalities": [
+            "text"
+          ],
+          "max_output_tokens": 12000,
+          "usage": {},
+          "internal_turns": "N/A",
+          "stray_session": false,
+          "forbidden_primitive": false,
+          "detail": "STOP: the stream was closed but a remote browser action may still complete (clos"
+        }
+      ],
+      "limitations": [
+        "Lane A: prompt binding and post-execution stream checks are NOT pre-execution authorisation; closing the stream does not cancel a remote action.",
+        "Lane B claims pre-dispatch validation only for its own dispatch path (policy tickets plus fresh-gate revalidation).",
+        "Request counts are API requests, not internal model turns; internal turns are N/A.",
+        "Counters: setup and keepalive calls are separate from post-start run calls; verification is one read-only snapshot per lane.",
+        "Fields not provided by a service are N/A."
+      ]
+    }
+  },
+  "stop": {
+    "clicked_after_run_ms": 20395.0,
+    "http": 202,
+    "before": {
+      "b": {
+        "state": "RUNNING",
+        "actions": 6,
+        "browser_calls": 19
+      },
+      "a": {
+        "state": "RUNNING",
+        "actions": 4,
+        "browser_calls": 6
+      }
+    },
+    "response_state": "DRAINING",
+    "response_lanes": {
+      "b": "DRAINING",
+      "a": "DRAINING"
+    }
+  },
+  "reset": {
+    "http": 200,
+    "at_ms": 59288.6,
+    "viewer_windows_before": 2,
+    "state": "IDLE",
+    "idle_ms": 62302.1,
+    "viewer_windows_after": 0,
+    "lanes": {
+      "b": [
+        "IDLE",
+        "none"
+      ],
+      "a": [
+        "IDLE",
+        "none"
+      ]
+    }
+  },
+  "recorder": {
+    "size": [
+      1884,
+      1114
+    ],
+    "fps": 15,
+    "frames": 513,
+    "late_slots": 1,
+    "print_failures": 0,
+    "blank_frames": 0,
+    "duration_s": 34.2
+  },
+  "issues": [],
+  "privacy_review": "Harness pattern flag reviewed before export: matches were the local artifact-folder GUID, SHA-256 hashes and usage-token field names. None are exported.",
+  "source_report_sha256": "326c158424a2e4c419248060c71b39db0fbdc2dc808095c58f82080cab727d19"
+}
